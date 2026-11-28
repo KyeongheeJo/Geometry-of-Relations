@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>셋이 함께 있을 때 퍼지는 것</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 강의실의 칠판 옆 실험대. 차분하고 정확하게.
+   IDEA: 그림 13.3이 살아 움직이는 실험 노트. 세로선 위에서 점이 오르내린다.
+   PICTURE: 왼쪽 쌍갈림 그림(머무는 자리), 오른쪽 시간 그래프. 같은 점이 두 그림에 동시에.
+   COLOUR and TYPE: 책 그림의 파랑 #2E74B5, 빨강 #B33A3A, 분홍 띠. 흰 바탕, 밤에는 먹색. Noto Sans KR.
+   LAYOUT: 제목 한 줄, 두 그림 나란히, 아래에 손잡이 세 개와 단추. 600px 아래에서 세로로. */
+:root{color-scheme:light dark;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance;font-weight:700}
+.lede{color:var(--mute);max-width:70ch;margin:0}
+.figs{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;margin-top:22px}
+.card{background:var(--panel);border-radius:10px;padding:14px 14px 8px}
+.card h2{font-size:15px;margin:0 0 4px;color:var(--navy)}
+.card p{font-size:13px;color:var(--mute);margin:0 0 6px}
+.fig{position:relative;min-height:330px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 26px;margin-top:22px}
+.ctrl label{display:block;font-weight:500;font-size:15px}
+.ctrl output{float:right;font-variant-numeric:tabular-nums;color:var(--navy);font-weight:700}
+.ctrl small{display:block;color:var(--mute);font-size:13px;line-height:1.4;margin-top:2px}
+input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button.main{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.status{margin-top:14px;min-height:48px;padding:12px 14px;border-left:4px solid var(--red);background:var(--panel);font-size:15px}
+.note{color:var(--mute);font-size:13px;margin-top:22px;max-width:80ch}
+@media(max-width:820px){.figs{grid-template-columns:minmax(0,1fr)}.ctrl{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+/* fallback-colors: older browsers without light-dark() */
+:root{--bg:#ffffff;--ink:#1d2430;--mute:#5d6672;--rule:#d9dee5;--blue:#2E74B5;--red:#B33A3A;--pink:#f6e4e4;--panel:#f6f7f9;--navy:#1F4E79}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--blue:#6aa6dc;--red:#e07a7a;--pink:#3a2326;--panel:#1a1e23;--navy:#a9c7e6}}
+:root[data-theme=dark]{--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--blue:#6aa6dc;--red:#e07a7a;--pink:#3a2326;--panel:#1a1e23;--navy:#a9c7e6}
+@supports (color:light-dark(#000,#fff)){:root,:root[data-theme=dark]{--bg:light-dark(#ffffff,#121417);--ink:light-dark(#1d2430,#e6e9ee);--mute:light-dark(#5d6672,#9aa3ae);--rule:light-dark(#d9dee5,#2c333c);--blue:light-dark(#2E74B5,#6aa6dc);--red:light-dark(#B33A3A,#e07a7a);--pink:light-dark(#f6e4e4,#3a2326);--panel:light-dark(#f6f7f9,#1a1e23);--navy:light-dark(#1F4E79,#a9c7e6)}}
+</style>
+</head>
+<body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
+<main class="band">
+<h1>셋이 함께 있을 때 퍼지는 것</h1>
+<p class="lede">『관계의 기하학』 13장의 그림 13.3을 직접 돌려 보는 실험대입니다. 세기와 처음 시작하는 사람을 정하고 ‘한 번 돌리기’를 누르면, 오른쪽에서는 시간에 따라, 왼쪽에서는 그 세기의 세로선 위에서 같은 점이 오르내립니다.</p>
+
+<section class="figs">
+  <div class="card">
+    <h2>결국 머무는 자리</h2>
+    <p>세기마다 머물 수 있는 자리. 움직임은 세로선 위에서만 일어납니다.</p>
+    <div class="fig" id="bfig"><svg id="bsvg" role="img" aria-label="쌍갈림 그림"></svg></div>
+  </div>
+  <div class="card">
+    <h2>시간에 따라</h2>
+    <p>사람 1000명, 셋이 함께 있는 모임 약 2000개의 연결망에서 돌린 결과.</p>
+    <div class="fig" id="tfig"><svg id="tsvg" role="img" aria-label="시간 그래프"></svg></div>
+  </div>
+</section>
+
+<section class="ctrl">
+  <div><label for="lam">둘씩 옮는 세기 <output id="lamo"></output></label>
+    <input id="lam" type="range" min="0.30" max="2.00" step="0.01" value="0.75">
+    <small>1이 원래 문턱입니다. 선으로만 옮을 때는 이보다 커야 퍼집니다.</small></div>
+  <div><label for="rho">처음 시작하는 사람 <output id="rhoo"></output></label>
+    <input id="rho" type="range" min="0.01" max="0.80" step="0.01" value="0.10">
+    <small>왼쪽 그림의 빈 원(넘어야 할 선)보다 위인지 아래인지 보세요.</small></div>
+  <div><label for="lamd">셋이 함께 있는 면으로 옮는 몫 <output id="lamdo"></output></label>
+    <input id="lamd" type="range" min="0" max="4" step="0.1" value="2.5">
+    <small>0이면 선으로만 옮습니다. 1을 넘어야 새 문턱과 분홍 구간이 생깁니다.</small></div>
+</section>
+<div class="btns">
+  <button class="main" id="run">한 번 돌리기</button>
+  <button id="many">시작 인원 여덟 가지로 비교</button>
+  <button id="sweep">세기를 올렸다 내리기</button>
+  <button id="clear">지우기</button>
+</div>
+<div class="status" id="status" aria-live="polite"></div>
+
+<p class="note">모형: 이아코피니 외(2019)의 단체 전염 모형. 선으로 이어진 둘 사이, 그리고 셋이 함께 있는 모임에서 나머지 둘이 모두 받아들였을 때 따로 옮고, 받아들인 사람은 일정한 확률로 되돌아갑니다. 왼쪽 곡선은 모두가 고르게 섞였다고 보는 평균장 식에서 나온 이상적인 자리이고, 오른쪽은 실제 연결망에서 우연이 섞여 돌아간 결과라 갈림 지점이 조금 다를 수 있습니다. ‘세기를 올렸다 내리기’는 평균장 식으로 천천히 따라간 길입니다.</p>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const S={lam:0.75,rho:0.10,lamd:2.5,traces:[],path:[],dot:null,busy:false};
+
+/* ---------- 평균장 ---------- */
+function roots(l,ld){
+  if(ld===0) return l>1?[1-1/l]:[];
+  const a=ld,b=-(ld-l),c=-(l-1),D=b*b-4*a*c; if(D<0) return [];
+  return [(-b-Math.sqrt(D))/(2*a),(-b+Math.sqrt(D))/(2*a)].filter(r=>r>1e-9&&r<=1);
+}
+const lamc=ld=>ld>1?2*Math.sqrt(ld)-ld:1;
+
+/* ---------- 연결망 ---------- */
+function rng(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+const N=1000,K=20,KD=6;
+const NET=(()=>{const R=rng(11);const nT=Math.round(N*KD/3);const T=[];const adj=Array.from({length:N},()=>new Set());const tri=Array.from({length:N},()=>[]);
+  for(let i=0;i<nT;i++){let a=R()*N|0,b=R()*N|0,c=R()*N|0;if(a===b||b===c||a===c){i--;continue}T.push([a,b,c]);tri[a].push([b,c]);tri[b].push([a,c]);tri[c].push([a,b]);adj[a].add(b);adj[b].add(a);adj[a].add(c);adj[c].add(a);adj[b].add(c);adj[c].add(b)}
+  let deg=0;for(const s of adj)deg+=s.size;const need=Math.max(0,(K*N-deg)/2);
+  for(let i=0;i<need;i++){const a=R()*N|0,b=R()*N|0;if(a===b||adj[a].has(b)){i--;continue}adj[a].add(b);adj[b].add(a)}
+  const A=adj.map(s=>Int32Array.from(s));let k=0;for(const a of A)k+=a.length;return{A,tri,k:k/N,kd:3*T.length/N}})();
+
+function simulate(l,ld,r0,seed,steps=900,mu=0.05){
+  const R=rng(seed),b=l*mu/NET.k,bd=ld*mu/NET.kd;let x=new Uint8Array(N);
+  const idx=[...Array(N).keys()];for(let i=N-1;i>0;i--){const j=R()*(i+1)|0;[idx[i],idx[j]]=[idx[j],idx[i]]}
+  for(let i=0;i<Math.round(r0*N);i++)x[idx[i]]=1;
+  const out=[r0];
+  for(let t=0;t<steps;t++){const y=new Uint8Array(N);let n=0;
+    for(let i=0;i<N;i++){
+      if(x[i]){y[i]=R()<mu?0:1}
+      else{let ni=0;for(const j of NET.A[i])ni+=x[j];let nt=0;for(const[p,q]of NET.tri[i])nt+=x[p]&x[q];
+        const pi=1-Math.pow(1-b,ni)*Math.pow(1-bd,nt);y[i]=R()<pi?1:0}
+      n+=y[i]}
+    x=y;out.push(n/N);if(n===0){while(out.length<=steps)out.push(0);break}}
+  return out;
+}
+
+/* ---------- 그리기 ---------- */
+function bifDraw(){
+  const s=$('bsvg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const m={l:46,r:12,t:12,b:40},x0=0.3,x1=2.0,X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-v*(H-m.t-m.b);
+  const blue=css('--blue'),red=css('--red'),pink=css('--pink'),mute=css('--mute'),rule=css('--rule'),ink=css('--ink');
+  const ld=S.lamd,lc=lamc(ld);let h='';
+  if(ld>1)h+=`<rect x="${X(lc)}" y="${m.t}" width="${X(1)-X(lc)}" height="${H-m.t-m.b}" fill="${pink}"/>`;
+  for(const v of[0,0.5,1])h+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${rule}"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="${mute}">${v}</text>`;
+  let pb='',pu='',pl='';
+  for(let i=0;i<=300;i++){const l=x0+(x1-x0)*i/300;const s0=l>1?1-1/l:0;pb+=(i?'L':'M')+X(l).toFixed(1)+','+Y(s0).toFixed(1);
+    if(ld>0){const r=roots(l,ld);if(r.length){const up=Math.max(...r);pu+=(pu?'L':'M')+X(l).toFixed(1)+','+Y(up).toFixed(1);
+      if(r.length===2)pl+=(pl?'L':'M')+X(l).toFixed(1)+','+Y(Math.min(...r)).toFixed(1);}}}
+  if(ld>1)pl+='L'+X(1)+','+Y(0);
+  h+=`<path d="${pb}" fill="none" stroke="${blue}" stroke-width="2.6"/>`;
+  if(pu)h+=`<path d="${pu}" fill="none" stroke="${red}" stroke-width="2.8"/>`;
+  if(pl&&ld>1)h+=`<path d="${pl}" fill="none" stroke="${red}" stroke-width="2" stroke-dasharray="6 5"/>`;
+  // 지금 세기의 세로선
+  h+=`<line x1="${X(S.lam)}" x2="${X(S.lam)}" y1="${m.t}" y2="${H-m.b}" stroke="${ink}" stroke-opacity=".35" stroke-dasharray="2 4"/>`;
+  const r=ld>0?roots(S.lam,ld):[];
+  if(r.length===2)h+=`<circle cx="${X(S.lam)}" cy="${Y(Math.min(...r))}" r="6" fill="var(--bg)" stroke="${red}" stroke-width="2"/>`;
+  h+=`<rect x="${X(S.lam)-5}" y="${Y(S.rho)-1.5}" width="10" height="3" fill="${ink}" opacity=".6"/>`;
+  // 쓸기 경로
+  if(S.path.length>1){let d='';S.path.forEach((p,i)=>d+=(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1));
+    h+=`<path d="${d}" fill="none" stroke="${ink}" stroke-width="2" opacity=".75"/>`;
+    const p=S.path[S.path.length-1];h+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="${ink}"/>`;}
+  if(S.dot)h+=`<circle cx="${X(S.lam)}" cy="${Y(S.dot.v)}" r="6.5" fill="${S.dot.c}" stroke="var(--bg)" stroke-width="2"/>`;
+  const tk=[[1,'원래 문턱']];if(ld>1)tk.unshift([lc,'새 문턱']);
+  for(const[v,t]of tk)h+=`<text x="${X(v)}" y="${H-m.b+18}" text-anchor="middle" font-size="12" fill="${mute}">${W<520?'':t}</text>`;
+  h+=`<text x="${(m.l+W-m.r)/2}" y="${H-6}" text-anchor="middle" font-size="13" font-weight="700" fill="${css('--navy')}">둘씩 옮는 세기 →</text>`;
+  s.innerHTML=h;
+}
+function timeDraw(){
+  const s=$('tsvg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const m={l:40,r:10,t:12,b:40},T=900,X=t=>m.l+t/T*(W-m.l-m.r),Y=v=>H-m.b-v*(H-m.t-m.b)/0.85;
+  const mute=css('--mute'),rule=css('--rule');let h='';
+  for(const v of[0,0.2,0.4,0.6,0.8])h+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${rule}"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="${mute}">${v}</text>`;
+  for(const tr of S.traces){let d='';const st=Math.max(1,Math.floor(tr.d.length/300));
+    for(let i=0;i<tr.d.length;i+=st)d+=(i?'L':'M')+X(i).toFixed(1)+','+Y(tr.d[i]).toFixed(1);
+    h+=`<path d="${d}" fill="none" stroke="${tr.c}" stroke-width="1.8" opacity=".9"/>`;}
+  h+=`<text x="${(m.l+W-m.r)/2}" y="${H-6}" text-anchor="middle" font-size="13" font-weight="700" fill="${css('--navy')}">시간 →</text>`;
+  s.innerHTML=h;
+}
+const draw=()=>{bifDraw();timeDraw()};
+const ro=new ResizeObserver(draw);ro.observe($('bfig'));ro.observe($('tfig'));
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---------- 손잡이 ---------- */
+function sync(){S.lam=+$('lam').value;S.rho=+$('rho').value;S.lamd=+$('lamd').value;
+  $('lamo').textContent=S.lam.toFixed(2);$('rhoo').textContent=Math.round(S.rho*100)+'%';$('lamdo').textContent=S.lamd.toFixed(1);
+  S.dot=null;bifDraw();explain();}
+function explain(){const r=S.lamd>0?roots(S.lam,S.lamd):[];let t;
+  if(S.lamd<=1&&S.lam<1)t='이 세기에서는 결국 사라집니다. 아직 원래 문턱 앞이고, 면의 몫도 새 문턱을 만들 만큼 크지 않습니다.';
+  else if(r.length===2)t=`분홍 구간 안입니다. 처음에 약 ${Math.round(Math.min(...r)*100)}%보다 많이 시작하면 약 ${Math.round(Math.max(...r)*100)}%에서 자리 잡고, 적으면 사라집니다(식으로 계산한 값).`;
+  else if(S.lam<lamc(S.lamd))t='새 문턱보다 앞입니다. 얼마나 많이 시작하든 결국 사라집니다.';
+  else{const v=S.lamd>0?Math.max(...roots(S.lam,S.lamd)):1-1/S.lam;t=`원래 문턱을 넘었습니다. 몇 사람으로 시작해도 약 ${Math.round(v*100)}%에서 자리 잡습니다(식으로 계산한 값).`}
+  $('status').textContent=t;}
+for(const id of['lam','rho','lamd'])$(id).addEventListener('input',sync);
+
+function animate(trace,col){return new Promise(res=>{const tr={d:[],c:col};S.traces.push(tr);let i=0;
+  const step=()=>{const n=Math.min(trace.length,i+12);for(;i<n;i++)tr.d.push(trace[i]);S.dot={v:trace[i-1],c:col};draw();
+    if(i<trace.length)requestAnimationFrame(step);else res(trace[trace.length-1])};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){tr.d=trace;S.dot={v:trace.at(-1),c:col};draw();res(trace.at(-1))}else step();})}
+const colOf=v=>v>0.05?css('--red'):css('--blue');
+async function guard(fn){if(S.busy)return;S.busy=true;document.querySelectorAll('button').forEach(b=>b.disabled=true);
+  try{await fn()}finally{S.busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=false)}}
+
+$('run').addEventListener('click',()=>guard(async()=>{S.path=[];
+  const tr=simulate(S.lam,S.lamd,S.rho,Date.now()&0xffff);const end=tr.at(-1);
+  await animate(tr,colOf(end));
+  $('status').textContent=end>0.05?`${Math.round(S.rho*100)}%로 시작해 약 ${Math.round(end*100)}%에서 자리 잡았습니다. 왼쪽 점이 세로선을 따라 올라간 자리를 보세요.`:`${Math.round(S.rho*100)}%로 시작해 사라졌습니다. 왼쪽 점이 바닥으로 내려갔습니다.`;}));
+
+$('many').addEventListener('click',()=>guard(async()=>{S.traces=[];S.path=[];draw();
+  const R0=[0.05,0.10,0.15,0.20,0.25,0.35,0.50,0.70];let up=[],down=[];
+  for(const r of R0){const tr=simulate(S.lam,S.lamd,r,(r*1000)|0);const e=tr.at(-1);await animate(tr,colOf(e));(e>0.05?up:down).push(Math.round(r*100))}
+  $('status').textContent=up.length&&down.length?`${down.join(', ')}%로 시작한 경우는 사라지고, ${up.join(', ')}%로 시작한 경우는 자리 잡았습니다. 그 사이 어딘가에서 갈립니다.`:
+    (up.length?'모두 자리 잡았습니다. 이 세기에서는 시작 인원이 결과를 가르지 않습니다.':'모두 사라졌습니다. 이 세기에서는 시작 인원이 결과를 가르지 않습니다.');}));
+
+$('sweep').addEventListener('click',()=>guard(async()=>{S.traces=[];S.dot=null;S.path=[];timeDraw();
+  const ld=S.lamd;let r=0.01;const go=l=>{for(let k=0;k<400;k++)r+=0.05*(-r+l*r*(1-r)+ld*r*r*(1-r));r=Math.max(r,0.005)};
+  const ls=[];for(let l=0.4;l<=1.6001;l+=0.01)ls.push(l);const all=[...ls,...ls.slice().reverse()];
+  for(let i=0;i<all.length;i++){go(all[i]);S.path.push([all[i],r<0.006?0:r]);
+    if(i%3===0){bifDraw();await new Promise(q=>requestAnimationFrame(q))}}
+  bifDraw();$('status').textContent=ld>1?'적게 시작해 세기를 올리면 원래 문턱에서 뛰어오르고, 다시 내리면 새 문턱까지 버티다 떨어집니다. 같은 세기라도 어느 길로 왔느냐에 따라 결과가 다릅니다(이력 현상).':'면의 몫이 1 이하라서 올라갈 때와 내려올 때의 길이 같습니다. 이력 현상이 생기지 않습니다.';}));
+
+$('clear').addEventListener('click',()=>{if(S.busy)return;S.traces=[];S.path=[];S.dot=null;draw();explain()});
+sync();draw();
+}
+</script>
+</body>
+</html>

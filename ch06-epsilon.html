@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ε 다이얼 실험대</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 강의실 실험대. 차분하고 정확하게, 숫자는 책과 똑같이.
+   IDEA: 라디오 다이얼. ε 손잡이를 돌리면 원이 부풀고, 옆의 바코드 위로 눈금선이 미끄러진다.
+   PICTURE: 왼쪽 점구름(원·선·칠한 삼각형), 오른쪽 바코드. 지금 살아 있는 막대만 진하게.
+   COLOUR and TYPE: 책 그림의 짙은 파랑 #1F4E79, 파랑 #2E74B5, 옅은 파랑 원, 빨강 #B33A3A 고리 막대, 회색 덩어리 막대. Noto Sans KR.
+   LAYOUT: 제목, 두 그림 나란히, 아래 다이얼과 예시 단추. 820px 아래에서 세로로. */
+:root{color-scheme:light dark;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+.lede{color:var(--mute);max-width:72ch;margin:0}
+.figs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:22px}
+.card{background:var(--panel);border-radius:10px;padding:14px 14px 10px}
+.card h2{font-size:15px;margin:0 0 4px;color:var(--navy)}
+.card p{font-size:13px;color:var(--mute);margin:0 0 6px}
+.fig{position:relative;min-height:380px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+#psvg{cursor:crosshair}
+.dial{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:center}
+.dial label{font-weight:700;font-size:17px}
+.dial output{font-variant-numeric:tabular-nums;color:var(--navy);font-size:22px;font-weight:700;margin-left:8px}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue);grid-column:1/-1}
+.count{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
+.count b{font-size:20px;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button.main{background:var(--navy);border-color:var(--navy);color:var(--bg);font-weight:700}
+button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.status{margin-top:14px;padding:12px 14px;border-left:4px solid var(--blue);background:var(--panel);font-size:15px;min-height:48px}
+.note{color:var(--mute);font-size:13px;margin-top:20px;max-width:82ch}
+@media(max-width:820px){.figs{grid-template-columns:minmax(0,1fr)}.fig{min-height:320px}}
+
+/* fallback-colors: older browsers without light-dark() */
+:root{--bg:#ffffff;--ink:#1d2430;--mute:#5d6672;--rule:#d9dee5;--navy:#1F4E79;--blue:#2E74B5;--sky:#7FA8D4;--red:#B33A3A;--gray:#9aa3ad;--panel:#f6f7f9}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--sky:#4f7fae;--red:#e07a7a;--gray:#6b7480;--panel:#1a1e23}}
+:root[data-theme=dark]{--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--sky:#4f7fae;--red:#e07a7a;--gray:#6b7480;--panel:#1a1e23}
+@supports (color:light-dark(#000,#fff)){:root,:root[data-theme=dark]{--bg:light-dark(#ffffff,#121417);--ink:light-dark(#1d2430,#e6e9ee);--mute:light-dark(#5d6672,#9aa3ae);--rule:light-dark(#d9dee5,#2c333c);--navy:light-dark(#1F4E79,#a9c7e6);--blue:light-dark(#2E74B5,#6aa6dc);--sky:light-dark(#7FA8D4,#4f7fae);--red:light-dark(#B33A3A,#e07a7a);--gray:light-dark(#9aa3ad,#6b7480);--panel:light-dark(#f6f7f9,#1a1e23)}}
+</style>
+</head>
+<body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
+<main class="band">
+<h1>ε 다이얼을 돌리면</h1>
+<p class="lede">『관계의 기하학』 6장의 실험대입니다. 점마다 반지름 ε인 원을 그리고 ε을 키워 가면, 두 원이 겹칠 때 선이 생기고 세 점이 서로 모두 이어지면 삼각형이 칠해집니다. 오른쪽 바코드에서는 덩어리와 고리가 언제 태어나 언제 사라지는지가 막대로 쌓입니다. 왼쪽 빈자리를 누르면 점이 더해집니다.</p>
+
+<section class="figs">
+  <div class="card">
+    <h2>점과 원</h2>
+    <p id="phint">빈자리를 누르면 점이 생깁니다.</p>
+    <div class="fig" id="pfig"><svg id="psvg" role="img" aria-label="점구름과 원"></svg></div>
+  </div>
+  <div class="card">
+    <h2>바코드</h2>
+    <p>막대의 시작이 태어난 ε, 끝이 사라진 ε. 세로선이 지금의 ε입니다.</p>
+    <div class="fig" id="bfig"><svg id="bsvg" role="img" aria-label="지속 바코드"></svg></div>
+  </div>
+</section>
+
+<section class="dial">
+  <label for="eps">ε (반지름)<output id="epso">0.00</output></label>
+  <div class="count"><span>덩어리 <b id="c0">0</b>개</span><span>고리 <b id="c1">0</b>개</span></div>
+  <input id="eps" type="range" min="0" max="2.2" step="0.005" value="0">
+</section>
+<div class="btns">
+  <button class="main" id="play">처음부터 천천히 돌리기</button>
+  <button data-preset="book">책의 점 19개 (그림 6.1)</button>
+  <button data-preset="ring">고리 하나</button>
+  <button data-preset="two">고리 둘</button>
+  <button data-preset="blobs">덩어리 셋</button>
+  <button data-preset="noise">흩어진 점</button>
+  <button id="erase" aria-pressed="false">점 지우기</button>
+  <button id="clear">모두 지우기</button>
+</div>
+<div class="status" id="status" aria-live="polite"></div>
+<p class="note">계산 방식은 책의 그림과 같습니다. 두 점 사이 거리가 2ε 이하이면 선으로 잇고(원이 겹침), 세 점이 서로 모두 이어지면 삼각형을 칠합니다(비에토리스–립스 복합체). ε은 반지름이고, 막대 값도 반지름 단위입니다. ‘책의 점 19개’에서는 작은 고리 0.34~0.47, 큰 고리 0.59~1.72가 나옵니다. 점은 60개까지 찍을 수 있습니다.</p>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const BOOK=[[.1395,.8874],[-.1206,.8561],[-.4434,.8292],[.3502,.7305],[-.6361,.6185],[.4891,.5333],[-.8155,.4346],[.6192,.2643],[-.7393,.1432],[.4847,.0087],[-.6406,-.2558],[.4309,-.2782],[-.4568,-.4306],[-.2147,-.4306],[.1081,-.4889],[.4398,-.7131],[.2202,-.7714],[.5026,-.9372],[.2829,-1]].map(([x,y])=>[x*2.878,y*2.878]);
+function rng(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+const R=rng(7),gauss=()=>Math.sqrt(-2*Math.log(R()+1e-12))*Math.cos(2*Math.PI*R());
+const circ=(cx,cy,r,n,j)=>Array.from({length:n},(_,i)=>{const a=2*Math.PI*i/n+R()*0.2;return[cx+(r+gauss()*j)*Math.cos(a),cy+(r+gauss()*j)*Math.sin(a)]});
+const PRESETS={book:()=>BOOK.map(p=>p.slice()),ring:()=>circ(0,0,2.2,24,0.15),
+  two:()=>[...circ(-1.6,0,1.25,16,0.08),...circ(1.9,0,0.85,12,0.06)],
+  blobs:()=>[[-1.8,1.2],[1.8,1.0],[0,-1.8]].flatMap(([x,y])=>Array.from({length:9},()=>[x+gauss()*0.3,y+gauss()*0.3])),
+  noise:()=>Array.from({length:28},()=>[(R()*2-1)*2.8,(R()*2-1)*2.8])};
+const S={pts:PRESETS.book(),eps:0,bars:{0:[],1:[]},erase:false,anim:0};
+
+/* ---------- 지속 호몰로지 (Z2, 립스, 2차원 단체까지) ---------- */
+function persistence(P){
+  const n=P.length,E=[];
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)E.push([Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1])/2,i,j]);
+  E.sort((a,b)=>a[0]-b[0]);
+  const eid=new Map();E.forEach((e,k)=>eid.set(e[1]*n+e[2],k));
+  const par=[...Array(n).keys()],f=x=>{while(par[x]!==x)x=par[x]=par[par[x]];return x};
+  const b0=[],pos=new Uint8Array(E.length);
+  E.forEach(([v,i,j],k)=>{const a=f(i),b=f(j);if(a!==b){par[a]=b;b0.push([0,v])}else pos[k]=1});
+  if(n)b0.push([0,Infinity]);
+  const T=[];
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++){
+    const a=eid.get(i*n+j),b=eid.get(i*n+k),c=eid.get(j*n+k);T.push([Math.max(E[a][0],E[b][0],E[c][0]),[a,b,c].sort((x,y)=>x-y)])}
+  T.sort((x,y)=>x[0]-y[0]||x[1][2]-y[1][2]);
+  const pivot=new Map(),b1=[];
+  for(const[v,col0]of T){let col=col0.slice();
+    while(col.length){const low=col[col.length-1];const other=pivot.get(low);if(!other)break;
+      const out=[];let i=0,j=0;while(i<col.length||j<other.length){
+        if(j>=other.length||(i<col.length&&col[i]<other[j]))out.push(col[i++]);else if(i>=col.length||other[j]<col[i])out.push(other[j++]);else{i++;j++}}
+      col=out}
+    if(col.length){const low=col[col.length-1];pivot.set(low,col);const bv=E[low][0];if(v-bv>1e-9)b1.push([bv,v])}}
+  b0.sort((a,b)=>b[1]-a[1]);b1.sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]));
+  return{0:b0,1:b1};
+}
+
+/* ---------- 왼쪽: 점·원·선·삼각형 ---------- */
+let view={k:1,ox:0,oy:0};
+function ptsDraw(){
+  const s=$('psvg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const span=8.2,k=Math.min(W,H)/span;view={k,ox:W/2,oy:H/2};
+  const X=x=>W/2+x*k,Y=y=>H/2-y*k,e=S.eps,P=S.pts;
+  let h='';
+  if(e>0){for(const[x,y]of P)h+=`<circle cx="${X(x)}" cy="${Y(y)}" r="${e*k}" fill="${css('--sky')}" fill-opacity=".22"/>`;
+    const n=P.length,A=[];for(let i=0;i<n;i++)A.push([]);
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1])<=2*e){A[i].push(j)}
+    const has=(i,j)=>A[Math.min(i,j)].includes(Math.max(i,j));
+    let tri='',lin='';
+    for(let i=0;i<n;i++)for(const j of A[i]){lin+=`M${X(P[i][0]).toFixed(1)},${Y(P[i][1]).toFixed(1)}L${X(P[j][0]).toFixed(1)},${Y(P[j][1]).toFixed(1)}`;
+      for(const k2 of A[j])if(has(i,k2))tri+=`M${X(P[i][0]).toFixed(1)},${Y(P[i][1]).toFixed(1)}L${X(P[j][0]).toFixed(1)},${Y(P[j][1]).toFixed(1)}L${X(P[k2][0]).toFixed(1)},${Y(P[k2][1]).toFixed(1)}Z`}
+    h+=`<path d="${tri}" fill="${css('--blue')}" fill-opacity=".10"/><path d="${lin}" stroke="${css('--blue')}" stroke-width="1.2" fill="none"/>`}
+  for(const[x,y]of P)h+=`<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="${css('--navy')}"/>`;
+  s.innerHTML=h;
+}
+/* ---------- 오른쪽: 바코드 ---------- */
+function barDraw(){
+  const s=$('bsvg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const m={l:12,r:14,t:16,b:34},xmax=+$('eps').max,X=v=>m.l+Math.min(v,xmax)/xmax*(W-m.l-m.r);
+  const b1=S.bars[1],b0=S.bars[0],rows=b1.length+b0.length+1,rh=Math.min(16,(H-m.t-m.b)/Math.max(rows,1));
+  const e=S.eps,red=css('--red'),gray=css('--gray'),mute=css('--mute'),rule=css('--rule'),ink=css('--ink');
+  let h='',y=m.t;
+  for(const t of[0,0.5,1,1.5,2])if(t<=xmax)h+=`<line x1="${X(t)}" x2="${X(t)}" y1="${m.t}" y2="${H-m.b}" stroke="${rule}"/><text x="${X(t)}" y="${H-m.b+16}" text-anchor="middle" font-size="12" fill="${mute}">${t}</text>`;
+  const bar=(b,d,col,lab)=>{const alive=b<=e&&e<d;const x1=X(b),x2=d===Infinity?W-m.r:X(d);
+    h+=`<rect x="${x1}" y="${y+rh*0.15}" width="${Math.max(2,x2-x1)}" height="${rh*0.7}" rx="2" fill="${col}" opacity="${alive?1:.35}"/>`;
+    if(d===Infinity)h+=`<path d="M${W-m.r-1},${y+rh*0.5}l-7,-5v10z" fill="${col}" opacity="${alive?1:.35}"/>`;
+    if(lab&&W>420)h+=`<text x="${x2+6}" y="${y+rh*0.5+4}" font-size="12" fill="${col}">${b.toFixed(2)}~${d===Infinity?'∞':d.toFixed(2)}</text>`;
+    y+=rh};
+  if(b1.length){h+=`<text x="${m.l}" y="${y+10}" font-size="12" font-weight="700" fill="${red}">고리 (1차원)</text>`;y+=14;
+    b1.forEach(([b,d],i)=>bar(b,d,red,i<4))}
+  y+=6;h+=`<text x="${m.l}" y="${y+10}" font-size="12" font-weight="700" fill="${mute}">덩어리 (0차원)</text>`;y+=14;
+  b0.forEach(([b,d])=>bar(b,d,gray,false));
+  h+=`<line x1="${X(e)}" x2="${X(e)}" y1="${m.t-6}" y2="${H-m.b}" stroke="${ink}" stroke-width="1.5"/>`;
+  h+=`<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle" font-size="13" font-weight="700" fill="${css('--navy')}">ε →</text>`;
+  s.innerHTML=h;
+}
+function counts(){const e=S.eps,al=b=>b.filter(([x,y])=>x<=e&&e<y).length;
+  const c0=al(S.bars[0]),c1=al(S.bars[1]);$('c0').textContent=c0;$('c1').textContent=c1;$('epso').textContent=e.toFixed(2);
+  let t;const L=S.bars[1];
+  if(!S.pts.length)t='점이 없습니다. 왼쪽을 눌러 점을 찍거나 예시를 고르세요.';
+  else if(!L.length)t='이 점들에서는 고리가 한 번도 생기지 않습니다. 덩어리만 차례로 합쳐집니다.';
+  else{const[b,d]=L[0],len=d-b,second=L[1]?L[1][1]-L[1][0]:0;
+    t=`가장 오래 버틴 고리는 ε ${b.toFixed(2)}에서 태어나 ${d.toFixed(2)}에서 사라집니다(길이 ${len.toFixed(2)}).`+(L.length>1?` 다음으로 긴 고리의 길이는 ${second.toFixed(2)}이니 ${second>0?(len/second).toFixed(1)+'배 차이입니다.':''}`:'')}
+  $('status').textContent=t;}
+function recompute(){S.bars=persistence(S.pts);const mx=Math.max(1,...S.bars[1].map(b=>b[1]),...S.bars[0].filter(b=>b[1]<Infinity).map(b=>b[1]));
+  $('eps').max=(Math.ceil(mx*1.15*10)/10).toFixed(1);if(S.eps>+$('eps').max)S.eps=+$('eps').max;$('eps').value=S.eps;draw()}
+const draw=()=>{ptsDraw();barDraw();counts()};
+const ro=new ResizeObserver(draw);ro.observe($('pfig'));ro.observe($('bfig'));
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+$('eps').addEventListener('input',()=>{cancelAnimationFrame(S.anim);S.eps=+$('eps').value;draw()});
+$('psvg').addEventListener('click',ev=>{const r=$('psvg').getBoundingClientRect();
+  const x=(ev.clientX-r.left-view.ox)/view.k,y=-(ev.clientY-r.top-view.oy)/view.k;
+  if(S.erase){let best=-1,bd=0.35;S.pts.forEach(([px,py],i)=>{const d=Math.hypot(px-x,py-y);if(d<bd){bd=d;best=i}});if(best>=0)S.pts.splice(best,1)}
+  else{if(S.pts.length>=60){$('status').textContent='점은 60개까지 찍을 수 있습니다.';return}S.pts.push([x,y])}
+  recompute()});
+document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{S.pts=PRESETS[b.dataset.preset]();S.eps=0;recompute()}));
+$('erase').addEventListener('click',()=>{S.erase=!S.erase;$('erase').setAttribute('aria-pressed',S.erase);$('phint').textContent=S.erase?'지울 점을 누르세요.':'빈자리를 누르면 점이 생깁니다.'});
+$('clear').addEventListener('click',()=>{S.pts=[];S.eps=0;recompute()});
+$('play').addEventListener('click',()=>{cancelAnimationFrame(S.anim);const mx=+$('eps').max,dur=matchMedia('(prefers-reduced-motion: reduce)').matches?1:9000,t0=performance.now();
+  const step=t=>{const u=Math.min(1,(t-t0)/dur);S.eps=u*mx;$('eps').value=S.eps;draw();if(u<1)S.anim=requestAnimationFrame(step)};S.anim=requestAnimationFrame(step)});
+recompute();
+}
+</script>
+</body>
+</html>

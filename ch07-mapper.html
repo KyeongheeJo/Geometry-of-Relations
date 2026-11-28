@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>매퍼 실험대</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 강의실 실험대. 차분하고 정확하게, 숫자는 책과 같게.
+   IDEA: 베이글 썰기. 렌즈로 썰고, 조각마다 덩이를 세고, 맞닿은 덩이끼리 잇는다.
+   PICTURE: 왼쪽 점구름 위의 겹치는 띠(구간), 오른쪽 매퍼 그래프. 아래에 구간 수를 바꿔 가며 센 고리 수의 띠.
+   COLOUR and TYPE: 책 그림의 짙은 파랑 #1F4E79, 파랑 #2E74B5, 빨강 #B33A3A. 구간마다 옅은 색 띠. Noto Sans KR.
+   LAYOUT: 제목, 두 그림 나란히, 아래 손잡이와 예시, 맨 아래 고리 수 띠. 820px 아래에서 세로로. */
+:root{color-scheme:light dark;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+.lede{color:var(--mute);max-width:74ch;margin:0}
+.figs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:22px}
+.card{background:var(--panel);border-radius:10px;padding:14px 14px 10px}
+.card h2{font-size:15px;margin:0 0 4px;color:var(--navy)}
+.card p{font-size:13px;color:var(--mute);margin:0 0 6px}
+.fig{position:relative;min-height:360px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 24px;margin-top:20px}
+.ctrl label{display:block;font-weight:500;font-size:15px}
+.ctrl output{float:right;font-variant-numeric:tabular-nums;color:var(--navy);font-weight:700}
+.ctrl small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
+select{font:inherit;font-size:16px;min-height:44px;width:100%;margin-top:4px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:0 8px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on{background:var(--navy);border-color:var(--navy);color:var(--bg);font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.status{margin-top:14px;padding:12px 14px;border-left:4px solid var(--navy);background:var(--panel);font-size:15px;min-height:48px}
+.strip{margin-top:18px;background:var(--panel);border-radius:10px;padding:14px}
+.strip h2{font-size:15px;margin:0 0 6px;color:var(--navy)}
+.cells{display:flex;flex-wrap:wrap;gap:4px}
+.cells button{min-width:44px;padding:0 6px;font-variant-numeric:tabular-nums;font-size:14px;line-height:1.1}
+.cells button small{display:block;font-size:11px;color:var(--mute)}
+.cells button.cur{outline:2px solid var(--ink)}
+.note{color:var(--mute);font-size:13px;margin-top:20px;max-width:84ch}
+@media(max-width:820px){.figs{grid-template-columns:minmax(0,1fr)}.ctrl{grid-template-columns:minmax(0,1fr)}}
+
+/* fallback-colors: older browsers without light-dark() */
+:root{--bg:#ffffff;--ink:#1d2430;--mute:#5d6672;--rule:#d9dee5;--navy:#1F4E79;--blue:#2E74B5;--red:#B33A3A;--panel:#f6f7f9}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--panel:#1a1e23}}
+:root[data-theme=dark]{--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--panel:#1a1e23}
+@supports (color:light-dark(#000,#fff)){:root,:root[data-theme=dark]{--bg:light-dark(#ffffff,#121417);--ink:light-dark(#1d2430,#e6e9ee);--mute:light-dark(#5d6672,#9aa3ae);--rule:light-dark(#d9dee5,#2c333c);--navy:light-dark(#1F4E79,#a9c7e6);--blue:light-dark(#2E74B5,#6aa6dc);--red:light-dark(#B33A3A,#e07a7a);--panel:light-dark(#f6f7f9,#1a1e23)}}
+</style>
+</head>
+<body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
+<main class="band">
+<h1>렌즈로 썰고, 무리 짓고, 잇는다</h1>
+<p class="lede">『관계의 기하학』 7장의 매퍼 실험대입니다. 렌즈 값으로 점들을 겹치는 구간에 나누고, 구간마다 가까운 점끼리 무리 지은 뒤, 같은 점을 나눠 가진 무리끼리 선으로 잇습니다. 구간 수, 겹침, 무리 짓는 거리를 바꾸면 오른쪽 그림이 어떻게 달라지는지 보세요.</p>
+
+<section class="figs">
+  <div class="card"><h2>점과 구간</h2><p>색 띠 하나가 구간 하나입니다. 띠가 겹치는 곳의 점은 두 구간에 모두 속합니다.</p>
+    <div class="fig" id="pfig"><svg id="psvg" role="img" aria-label="점과 구간"></svg></div></div>
+  <div class="card"><h2>매퍼가 그린 그래프</h2><p>노드 하나가 (구간, 무리) 하나. 크기는 점의 수, 자리는 그 무리의 무게중심.</p>
+    <div class="fig" id="gfig"><svg id="gsvg" role="img" aria-label="매퍼 그래프"></svg></div></div>
+</section>
+
+<section class="ctrl">
+  <div><label for="lens">렌즈 (손전등을 비추는 쪽)</label>
+    <select id="lens"><option value="y">높이 (y좌표)</option><option value="x">가로 위치 (x좌표)</option><option value="r">가운데에서의 거리</option></select></div>
+  <div><label for="n">구간 수 <output id="no"></output></label><input id="n" type="range" min="2" max="25" step="1" value="5"></div>
+  <div><label for="ov">겹침 <output id="ovo"></output></label><input id="ov" type="range" min="0" max="0.5" step="0.01" value="0.40"><small>50%를 넘으면 한 칸 건너 구간끼리도 겹쳐 버립니다.</small></div>
+  <div><label for="cut">무리 짓는 거리 <output id="cuto"></output></label><input id="cut" type="range" min="0.2" max="3" step="0.01" value="1"><small>이 거리 안의 점끼리 이어 한 무리로 봅니다(기본값의 배수).</small></div>
+</section>
+<div class="btns">
+  <button data-p="book" class="on">책의 점 19개 (그림 7.2)</button>
+  <button data-p="rings">큰 고리와 작은 고리 (그림 7.3 방식)</button>
+  <button data-p="flare">갈래가 있는 흐름</button>
+  <button data-p="bagel">가운데가 빈 원판 (베이글)</button>
+</div>
+<div class="status" id="status" aria-live="polite"></div>
+
+<section class="strip">
+  <h2>구간 수만 바꿔 가며 센 고리 수 (겹침과 무리 짓는 거리는 그대로)</h2>
+  <div class="cells" id="cells"></div>
+  <p class="note" style="margin-top:8px">칸을 누르면 그 구간 수로 바뀝니다. 고리 수가 여러 칸에 걸쳐 그대로인 것은 데이터 쪽에서 온 구조이고, 한 칸에서만 나타나는 것은 값이 만든 것일 수 있습니다.</p>
+</section>
+
+<p class="note">계산 방식은 책의 그림과 같습니다. 구간의 길이 L은 구간들이 렌즈 값의 범위를 정확히 덮도록 정하고, 이웃 구간은 L×(1−겹침)씩 밀립니다. 무리 짓기는 단일 연결(정한 거리 안의 점끼리 이으면 한 무리)입니다. 고리 수 = 선의 수 − 노드의 수 + 덩어리 수. ‘책의 점 19개’의 기본값(구간 5, 겹침 40%, 거리 1.73)에서는 노드 7개·고리 1개, 구간 4에서는 노드 5개·고리 0개가 나옵니다. ‘큰 고리와 작은 고리’는 그림 7.3과 같은 방식으로 새로 뽑은 점이라 칸마다의 결과가 책의 그림과 조금 다를 수 있습니다.</p>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function rng(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+const R=rng(5),g=()=>Math.sqrt(-2*Math.log(R()+1e-12))*Math.cos(2*Math.PI*R());
+const BOOK=[[.1395,.8874],[-.1206,.8561],[-.4434,.8292],[.3502,.7305],[-.6361,.6185],[.4891,.5333],[-.8155,.4346],[.6192,.2643],[-.7393,.1432],[.4847,.0087],[-.6406,-.2558],[.4309,-.2782],[-.4568,-.4306],[-.2147,-.4306],[.1081,-.4889],[.4398,-.7131],[.2202,-.7714],[.5026,-.9372],[.2829,-1]].map(([x,y])=>[x*2.878,y*2.878]);
+function mstMax(P){const n=P.length,inT=new Uint8Array(n),d=new Array(n).fill(Infinity);d[0]=0;let mx=0;
+  for(let k=0;k<n;k++){let u=-1;for(let i=0;i<n;i++)if(!inT[i]&&(u<0||d[i]<d[u]))u=i;inT[u]=1;mx=Math.max(mx,d[u]);for(let v=0;v<n;v++)if(!inT[v]){const w=Math.hypot(P[u][0]-P[v][0],P[u][1]-P[v][1]);if(w<d[v])d[v]=w}}return mx}
+const DATA={
+  book:()=>({P:BOOK.map(p=>p.slice()),cut:0.60*2.878}),
+  rings:()=>{const P=[];for(let i=0;i<500;i++){const t=2*Math.PI*R(),r=1+0.022*g();P.push([r*Math.cos(t),r*Math.sin(t)])}
+    for(let i=0;i<70;i++){const t=2*Math.PI*R(),r=0.44*(1+0.05*g());P.push([1.44+r*Math.cos(t),r*Math.sin(t)])}return{P,cut:1.8*mstMax(P)}},
+  flare:()=>{const P=[];for(let i=0;i<220;i++){const t=R();P.push([-1.6+2.2*t+0.06*g(),-0.9+1.0*t+0.06*g()])}
+    for(let i=0;i<120;i++){const t=R();P.push([0.6+1.0*t+0.06*g(),0.1+0.9*t+0.06*g()])}for(let i=0;i<120;i++){const t=R();P.push([0.6+1.1*t+0.06*g(),0.1-0.7*t+0.06*g()])}return{P,cut:1.8*mstMax(P)}},
+  bagel:()=>{const P=[];while(P.length<600){const x=2*R()-1,y=2*R()-1,r=Math.hypot(x,y);if(r<1&&r>0.45)P.push([x*1.6,y*1.6])}return{P,cut:2.5*mstMax(P)}}};
+const S={key:'book',P:[],cut0:1,res:null};
+function lensVals(){const L=$('lens').value;return S.P.map(([x,y])=>L==='y'?y:L==='x'?x:Math.hypot(x,y))}
+function mapper(n,ov,cut){const f=lensVals(),lo=Math.min(...f),hi=Math.max(...f),L=(hi-lo)/(n-(n-1)*ov),ivs=[],nodes=[];
+  for(let i=0;i<n;i++){const a=lo+i*L*(1-ov),b=a+L;ivs.push([a,b]);const idx=[];f.forEach((v,k)=>{if(v>=a-1e-9&&v<=b+1e-9)idx.push(k)});
+    const par=new Map(idx.map(k=>[k,k])),fd=x=>{while(par.get(x)!==x)x=par.get(x);return x};
+    for(let p=0;p<idx.length;p++)for(let q=p+1;q<idx.length;q++){const u=idx[p],v=idx[q];if(Math.hypot(S.P[u][0]-S.P[v][0],S.P[u][1]-S.P[v][1])<=cut){const A=fd(u),B=fd(v);if(A!==B)par.set(A,B)}}
+    const gr=new Map();idx.forEach(k=>{const r=fd(k);if(!gr.has(r))gr.set(r,[]);gr.get(r).push(k)});for(const m of gr.values())nodes.push({iv:i,m})}
+  const E=[];for(let a=0;a<nodes.length;a++){const s=new Set(nodes[a].m);for(let b=a+1;b<nodes.length;b++)if(nodes[b].m.some(k=>s.has(k)))E.push([a,b])}
+  const par=nodes.map((_,i)=>i),fd=x=>{while(par[x]!==x)x=par[x]=par[par[x]];return x};E.forEach(([a,b])=>{const A=fd(a),B=fd(b);if(A!==B)par[A]=B});
+  const comp=new Set(nodes.map((_,i)=>fd(i))).size;return{ivs,nodes,E,loops:E.length-nodes.length+comp,comp,f,lo,hi}}
+const hue=(i,n)=>`hsl(${(i/Math.max(1,n))*300+200},55%,55%)`;
+function view(W,H){const xs=S.P.map(p=>p[0]),ys=S.P.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const k=Math.min((W-40)/(x1-x0||1),(H-40)/(y1-y0||1)),cx=(x0+x1)/2,cy=(y0+y1)/2;return{X:x=>W/2+(x-cx)*k,Y:y=>H/2-(y-cy)*k,k}}
+function drawPts(){const s=$('psvg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const{X,Y,k}=view(W,H),r=S.res,L=$('lens').value,n=r.ivs.length;let h='';
+  if(L==='r'){const c=[X(0),Y(0)];r.ivs.forEach(([a,b],i)=>{const ra=Math.max(0,a)*k,rb=b*k;h+=`<path d="M${c[0]-rb},${c[1]}a${rb},${rb} 0 1,0 ${2*rb},0a${rb},${rb} 0 1,0 ${-2*rb},0M${c[0]-ra},${c[1]}a${ra},${ra} 0 1,1 ${2*ra},0a${ra},${ra} 0 1,1 ${-2*ra},0" fill="${hue(i,n)}" fill-opacity=".14" fill-rule="evenodd"/>`})}
+  else r.ivs.forEach(([a,b],i)=>{h+=L==='y'?`<rect x="0" width="${W}" y="${Y(b)}" height="${Y(a)-Y(b)}" fill="${hue(i,n)}" fill-opacity=".14"/>`:`<rect y="0" height="${H}" x="${X(a)}" width="${X(b)-X(a)}" fill="${hue(i,n)}" fill-opacity=".14"/>`});
+  const rad=S.P.length>100?2.4:5;S.P.forEach((p,j)=>{const v=r.f[j];let iv=0;r.ivs.forEach(([a,b],i)=>{if(v>=a-1e-9&&v<=b+1e-9)iv=i});h+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${rad}" fill="${hue(iv,n)}"/>`});
+  s.innerHTML=h}
+function drawGraph(){const s=$('gsvg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const{X,Y}=view(W,H),r=S.res,n=r.ivs.length;
+  const C=r.nodes.map(nd=>{let x=0,y=0;nd.m.forEach(k=>{x+=S.P[k][0];y+=S.P[k][1]});return[X(x/nd.m.length),Y(y/nd.m.length)]});
+  const mx=Math.max(...r.nodes.map(nd=>nd.m.length));let h='';
+  r.E.forEach(([a,b])=>h+=`<line x1="${C[a][0]}" y1="${C[a][1]}" x2="${C[b][0]}" y2="${C[b][1]}" stroke="${css('--ink')}" stroke-opacity=".55" stroke-width="2"/>`);
+  r.nodes.forEach((nd,i)=>h+=`<circle cx="${C[i][0]}" cy="${C[i][1]}" r="${6+10*Math.sqrt(nd.m.length/mx)}" fill="${hue(nd.iv,n)}" stroke="${css('--bg')}" stroke-width="2"/>`);
+  s.innerHTML=h}
+function cellsDraw(){const ov=+$('ov').value,cut=S.cut0*+$('cut').value,cur=+$('n').value;let h='';
+  for(let n=2;n<=25;n++){const m=mapper(n,ov,cut);h+=`<button data-n="${n}" class="${n===cur?'cur':''}" aria-label="구간 ${n}개, 고리 ${m.loops}개" style="background:${m.loops>0?'var(--panel)':'var(--bg)'}"><small>${n}</small>${m.loops}</button>`}
+  $('cells').innerHTML=h;$('cells').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{$('n').value=b.dataset.n;update(false)}))}
+function update(cells=true){const n=+$('n').value,ov=+$('ov').value,cut=S.cut0*+$('cut').value;
+  $('no').textContent=n;$('ovo').textContent=Math.round(ov*100)+'%';$('cuto').textContent=cut.toFixed(2);
+  S.res=mapper(n,ov,cut);drawPts();drawGraph();if(cells)cellsDraw();else $('cells').querySelectorAll('button').forEach(b=>b.classList.toggle('cur',+b.dataset.n===n));
+  const r=S.res;$('status').textContent=`노드 ${r.nodes.length}개, 선 ${r.E.length}개, 덩어리 ${r.comp}개, 고리 ${r.loops}개.`+(r.loops===0&&S.key!=='flare'?' 고리가 닫히지 않았습니다. 겹치는 띠에 이어 줄 점이 없거나, 렌즈가 구멍을 비추지 못했을 수 있습니다.':'')}
+function load(key){S.key=key;const d=DATA[key]();S.P=d.P;S.cut0=d.cut;$('cut').value=1;$('n').value=key==='book'?5:9;$('ov').value=0.4;$('lens').value='y';
+  document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===key));update()}
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>load(b.dataset.p)));
+$('n').addEventListener('input',()=>update(false));for(const id of['ov','cut'])$(id).addEventListener('input',()=>update(false));for(const id of['ov','cut'])$(id).addEventListener('change',()=>update(true));
+$('lens').addEventListener('change',()=>update(true));
+const ro=new ResizeObserver(()=>{if(S.res){drawPts();drawGraph()}});ro.observe($('pfig'));ro.observe($('gfig'));
+new MutationObserver(()=>{if(S.res){drawPts();drawGraph()}}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+load('book');
+}
+</script>
+</body>
+</html>

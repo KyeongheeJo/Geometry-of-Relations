@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>관계의 기하학 · 직접 해 보는 실험</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#1d2430;--mute:#5d6672;--rule:#d9dee5;--navy:#1F4E79;--blue:#2E74B5;--red:#B33A3A;--panel:#f6f7f9}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--panel:#1a1e23}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,18px)}
+.kicker{color:var(--blue);font-weight:700;font-size:14px;letter-spacing:.04em;margin:0 0 6px}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.15;margin:0 0 12px}
+.lede{color:var(--mute);max-width:62ch;margin:0 0 32px}
+ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+li a{display:block;height:100%;padding:18px 18px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--rule);color:inherit;text-decoration:none;transition:border-color .15s}
+li a:hover{border-color:var(--blue)}
+li a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ch{font-size:13px;font-weight:700;color:var(--red)}
+h2{font-size:19px;margin:2px 0 6px;color:var(--navy)}
+li p{margin:0;font-size:14.5px;color:var(--mute)}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">관계의 기하학 · 직접 해 보는 실험</p>
+<h1>손으로 돌려 보는 모양의 수학</h1>
+<p class="lede">책에서 그림으로만 본 내용을 브라우저에서 직접 움직여 볼 수 있게 만든 페이지들입니다. 설치할 것은 없고, 휴대전화에서도 열립니다. 모든 계산은 여러분의 브라우저 안에서 이루어집니다.</p>
+<ol>
+<li><a href="ch06-epsilon.html"><span class="ch">6장</span><h2>ε 다이얼</h2><p>점마다 원을 키워 가며 선과 삼각형이 생기고, 고리가 태어났다 사라지는 순간을 바코드로 지켜봅니다.</p></a></li>
+<li><a href="ch07-mapper.html"><span class="ch">7장</span><h2>매퍼 실험대</h2><p>구간 수와 겹침을 바꾸면 같은 점구름에서 나오는 매퍼 그래프가 어떻게 달라지는지 봅니다.</p></a></li>
+<li><a href="ch10-folding.html"><span class="ch">10장</span><h2>고리를 접는 신경망</h2><p>작은 신경망을 직접 학습시키고, 층을 지날 때마다 데이터의 고리가 풀리는지 확인합니다.</p></a></li>
+<li><a href="ch12-projection.html"><span class="ch">12장</span><h2>축을 지우면 남는 것</h2><p>여러 차원의 점을 낮은 차원으로 비추면 무엇이 남고 무엇이 사라지는지 실험합니다.</p></a></li>
+<li><a href="ch13-contagion.html"><span class="ch">13장</span><h2>셋이 함께 있을 때 퍼지는 것</h2><p>둘씩 옮을 때와 셋이 함께 있을 때 옮을 때, 퍼짐의 문턱이 어떻게 바뀌는지 봅니다.</p></a></li>
+<li><a href="ch13-fairness.html"><span class="ch">13장</span><h2>함께 설 수 없는 두 공정성</h2><p>두 집단의 기준율이 다르면 두 가지 공정성 기준을 동시에 맞출 수 없다는 것을 숫자로 확인합니다.</p></a></li>
+</ol>
+<footer>조경희 · 국립목포해양대학교. 실험에 쓰인 데이터는 개념을 보여 주기 위해 만든 예시 데이터입니다.</footer>
+</main>
+</body>
+</html>
