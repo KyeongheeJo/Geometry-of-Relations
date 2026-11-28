@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>안과 밖이 사라지는 공간</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 강의실 실험대. 차분하고 정확하게, 숫자는 책과 같게.
+   IDEA: 종이띠 한 장. 반 바퀴 비틀어 붙이면 면이 하나가 된다. 가위로 잘라 보고, 개미를 걷게 해 본다.
+   COLOUR: 종이 앞면 하늘색, 뒷면 금빛, 칠 빨강 #B33A3A, 짙은 파랑 #1F4E79. Noto Sans KR. 820px 아래에서 세로로. */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#1d2430;--mute:#5d6672;--rule:#d9dee5;--navy:#1F4E79;--blue:#2E74B5;--red:#B33A3A;--grn:#3E8E5E;--gold:#C8961E;--panel:#f6f7f9;--pa:#bcd6ee;--pb:#f0d79a;--hi:#fdf1d8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--grn:#7cc49a;--gold:#e2b84f;--panel:#1a1e23;--pa:#4f7396;--pb:#8a7337;--hi:#3a3020}}
+:root[data-theme=dark]{--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--grn:#7cc49a;--gold:#e2b84f;--panel:#1a1e23;--pa:#4f7396;--pb:#8a7337;--hi:#3a3020}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h2.sec{font-size:clamp(20px,2.4vw,26px);margin:36px 0 6px;color:var(--navy)}
+.lede{color:var(--mute);max-width:76ch;margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;margin-top:16px;align-items:start}
+.card{background:var(--panel);border-radius:10px;padding:14px}
+.card h3{font-size:15px;margin:0 0 4px;color:var(--navy)}
+.card p{font-size:13px;color:var(--mute);margin:0 0 6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on,button.main{background:var(--navy);border-color:var(--navy);color:var(--bg);font-weight:700}
+button.sm{min-height:36px;min-width:36px;padding:0 8px}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+label.rg{display:block;font-weight:500;font-size:15px;margin-top:8px}
+label.rg output{float:right;color:var(--navy);font-weight:700}
+input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
+.fig{position:relative;height:420px;touch-action:none;cursor:grab}.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.fig .hint{position:absolute;left:8px;bottom:6px;font-size:12px;color:var(--mute);pointer-events:none}
+.sq{position:relative;height:380px}.sq>svg{position:absolute;inset:0;width:100%;height:100%}
+.pres{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.pres button{min-height:40px;font-size:14px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin-top:8px}
+.tbl th,.tbl td{padding:6px 6px;border-bottom:1px solid var(--rule);text-align:center}
+.tbl th{font-size:12.5px;color:var(--mute);font-weight:500}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.status{margin-top:12px;padding:12px 14px;border-left:4px solid var(--navy);background:var(--bg);font-size:15px}
+.pad{display:grid;grid-template-columns:repeat(3,52px);gap:6px;justify-content:start;margin-top:10px}
+.pad button{min-width:52px;padding:0}
+.note{color:var(--mute);font-size:13px;margin-top:22px;max-width:86ch}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.fig{height:340px}.sq{height:320px}}
+</style>
+</head>
+<body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
+<main class="band">
+<h1>안과 밖이 사라지는 공간</h1>
+<p class="lede">『관계의 기하학』 2장의 실험대입니다. 종이띠를 몇 번 비틀어 붙이느냐에 따라 면이 하나가 되기도 하고 둘이 되기도 하는 것, 가위로 자르면 무엇이 나오는지, 그리고 같은 ‘이어 붙이기 문법’으로 토러스와 클라인의 병을 만드는 것을 확인합니다.</p>
+
+<h2 class="sec">실험 하나 · 면이 하나뿐인 띠 (그림 2.1)</h2>
+<p class="lede">종이의 앞면은 하늘색, 뒷면은 금빛입니다. 반 바퀴씩 비튼 횟수를 고르고, 개미에게 한쪽 면을 빨갛게 칠하며 걷게 해 보세요. 그림은 끌어서 돌려 볼 수 있습니다.</p>
+<div class="two">
+  <div class="card"><div class="fig" id="f1"><canvas id="cv1"></canvas><span class="hint">끌어서 돌려 보기</span></div></div>
+  <div class="card">
+    <h3>비튼 횟수 (반 바퀴 단위)</h3>
+    <div class="pres" id="tw1"><button data-k="0">0 (원기둥)</button><button data-k="1">1 (뫼비우스의 띠)</button><button data-k="2">2</button><button data-k="3">3</button></div>
+    <div class="btns"><button class="main" id="walk">개미가 칠하며 걷기</button><button id="wstop">처음으로</button></div>
+    <div class="status" id="st1" aria-live="polite"></div>
+  </div>
+</div>
+
+<h2 class="sec">실험 둘 · 가위로 잘라 보기</h2>
+<p class="lede">띠를 길이 방향으로 자릅니다. 자르기 전에 결과를 먼저 점쳐 보세요. 폭이 절반인 띠 두 개가 나올까요? 조각마다 다른 색으로 칠하고, 사이를 조금 벌려 그립니다.</p>
+<div class="two">
+  <div class="card"><div class="fig" id="f2"><canvas id="cv2"></canvas><span class="hint">끌어서 돌려 보기</span></div></div>
+  <div class="card">
+    <h3>비튼 횟수 (반 바퀴 단위)</h3>
+    <div class="pres" id="tw2"><button data-k="0">0</button><button data-k="1">1 (뫼비우스)</button><button data-k="2">2</button><button data-k="3">3</button></div>
+    <h3 style="margin-top:12px">자르는 선</h3>
+    <div class="pres" id="cut"><button data-c="0">자르지 않기</button><button data-c="2">가운데 (이등분선)</button><button data-c="3">삼등분선 두 줄</button></div>
+    <table class="tbl" id="t2"></table>
+    <div class="status" id="st2" aria-live="polite"></div>
+  </div>
+</div>
+
+<h2 class="sec">실험 셋 · 이어 붙이는 문법 (그림 2.2)</h2>
+<p class="lede">네모 한 장의 마주 보는 변을 화살표 방향이 맞도록 이어 붙입니다. 화살표가 서로 반대면 뒤집어 붙인 것입니다. 개미(‘F’ 모양 표지)를 걷게 해서, 변을 넘어 돌아왔을 때 표지가 거울에 비친 모양이 되는지 보세요.</p>
+<div class="two">
+  <div class="card"><div class="sq" id="sq"></div></div>
+  <div class="card">
+    <div class="pres" id="gl"><button data-g="cyl">원기둥</button><button data-g="mob">뫼비우스의 띠</button><button data-g="tor">토러스</button><button data-g="kle">클라인의 병</button></div>
+    <div class="pad"><span></span><button id="mu" aria-label="위로">↑</button><span></span><button id="ml" aria-label="왼쪽으로">←</button><button id="md" aria-label="아래로">↓</button><button id="mr" aria-label="오른쪽으로">→</button></div>
+    <div class="btns"><button class="main" id="run">오른쪽으로 쭉 한 바퀴</button><button id="runu">위로 쭉 한 바퀴</button><button id="reset3">처음 자리로</button></div>
+    <table class="tbl" id="t3"></table>
+    <div class="status" id="st3" aria-live="polite"></div>
+  </div>
+</div>
+
+<p class="note">실험 하나와 둘의 띠는 반지름 1인 원을 따라 폭 0.6인 띠를 돌리며, 한 바퀴에 반 바퀴씩 k번 비틀어 그렸습니다. 종이의 앞뒤 색은 붙이기 전의 종이 기준이라, 비튼 횟수가 홀수면 이음매에서 하늘색과 금빛이 맞닿습니다.<br>
+실험 둘의 표는 알려진 결과를 정리한 것입니다. 이등분선으로 자를 때, 비튼 횟수 k가 짝수면 비튼 횟수가 k인 띠 두 개가 서로 k/2번 걸려 나오고, 홀수면 길이가 두 배이고 반 바퀴 비틀기가 2k + 2번인 띠 하나가 나옵니다(k = 3이면 그 띠가 세잎매듭으로 묶입니다). 삼등분선으로 자르면 가운데 조각은 처음 띠와 같은 종류이고, 바깥 두 조각은 k가 홀수일 때 길이가 두 배인 띠 하나로 이어집니다. 비튼 횟수는 띠를 평면에 눕혔을 때의 반 바퀴 수입니다.<br>
+실험 셋의 클라인의 병은 3차원 안에서는 몸통을 뚫지 않고 만들 수 없습니다. 네모 위에서는 아무 문제 없이 걸을 수 있는 까닭은, 네모 그림이 어느 공간에도 놓지 않은 ‘이어 붙이는 규칙’만 담고 있기 때문입니다.</p>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function hex(c){c=c.replace('#','');if(c.length===3)c=c.split('').map(x=>x+x).join('');const n=parseInt(c,16);return[n>>16&255,n>>8&255,n&255]}
+const rgb=(a,f=1)=>`rgb(${a.map(v=>Math.round(Math.max(0,Math.min(255,v*f)))).join(',')})`;
+const R0=1,W0=0.3;
+const P=(k,t,s)=>{const a=k*t/2,r=R0+W0*s*Math.sin(a);return[r*Math.cos(t),r*Math.sin(t),W0*s*Math.cos(a)]};
+
+/* 3차원 보기 */
+function View(cv,draw){const V={yaw:-0.5,pitch:0.6,cv,draw};let drag=null;
+  cv.parentElement.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,V.yaw,V.pitch];cv.parentElement.setPointerCapture(e.pointerId);cv.parentElement.style.cursor='grabbing'});
+  cv.parentElement.addEventListener('pointermove',e=>{if(!drag)return;V.yaw=drag[2]+(e.clientX-drag[0])*0.01;V.pitch=Math.max(-1.5,Math.min(1.5,drag[3]+(e.clientY-drag[1])*0.01));draw()});
+  const up=()=>{drag=null;cv.parentElement.style.cursor=''};cv.parentElement.addEventListener('pointerup',up);cv.parentElement.addEventListener('pointercancel',up);
+  V.prep=()=>{const r=cv.parentElement.getBoundingClientRect(),dpr=window.devicePixelRatio||1;cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,r.width,r.height);V.W=r.width;V.H=r.height;V.sc=Math.min(r.width,r.height)*0.36;return g};
+  V.tf=p=>{const ca=Math.cos(V.yaw),sa=Math.sin(V.yaw),cb=Math.cos(V.pitch),sb=Math.sin(V.pitch);const x1=p[0]*ca-p[1]*sa,y1=p[0]*sa+p[1]*ca,z1=p[2];const y2=y1*cb-z1*sb,z2=y1*sb+z1*cb;return[V.W/2+x1*V.sc,V.H/2-z2*V.sc,y2]};
+  return V}
+/* 조각을 사각형들로 */
+function quads(k,a,b,laps,N=110,M=3){const Q=[];for(let i=0;i<N*laps;i++){const t0=2*Math.PI*i/N,t1=2*Math.PI*(i+1)/N;for(let j=0;j<M;j++){const s0=a+(b-a)*j/M,s1=a+(b-a)*(j+1)/M;Q.push({p:[P(k,t0,s0),P(k,t1,s0),P(k,t1,s1),P(k,t0,s1)],t:(t0+t1)/2})}}return Q}
+function render(V,g,items){/* items: {p, front:[r,g,b], back:[r,g,b]} */
+  const L=[0.3,-0.5,0.8];const arr=items.map(q=>{const v=q.p.map(V.tf);const d=(v[0][2]+v[1][2]+v[2][2]+v[3][2])/4;return{q,v,d}});arr.sort((x,y)=>y.d-x.d);
+  for(const {q,v} of arr){const ax=v[1][0]-v[0][0],ay=v[1][1]-v[0][1],bx=v[3][0]-v[0][0],by=v[3][1]-v[0][1];const cz=ax*by-ay*bx;const front=cz<0;
+    const w=[q.p[1][0]-q.p[0][0],q.p[1][1]-q.p[0][1],q.p[1][2]-q.p[0][2]],u=[q.p[3][0]-q.p[0][0],q.p[3][1]-q.p[0][1],q.p[3][2]-q.p[0][2]];const n=[w[1]*u[2]-w[2]*u[1],w[2]*u[0]-w[0]*u[2],w[0]*u[1]-w[1]*u[0]],nl=Math.hypot(...n)||1;const lit=0.72+0.28*Math.abs((n[0]*L[0]+n[1]*L[1]+n[2]*L[2])/nl);
+    const c=q.col?q.col(front):(front?q.front:q.back);g.fillStyle=rgb(c,lit);g.strokeStyle=rgb(c,lit*0.97);g.lineWidth=0.6;g.beginPath();v.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();g.stroke()}}
+
+/* 실험 하나 */
+let K1=1,T=0,anim=null;
+const V1=View($('cv1'),draw1);
+function sideAt(t){return (K1%2===1&&Math.floor(t/(2*Math.PI))%2===1)?-1:1}
+function draw1(){const g=V1.prep(),A=hex(css('--pa')),B=hex(css('--pb')),Rd=hex(css('--red'));
+  const Q=quads(K1,-1,1,1).map(q=>({...q,col:front=>{const side=front?1:-1;let painted=false;for(let l=0;l<2;l++){const sl=(K1%2===1&&l===1)?-1:1;if(sl===side&&q.t+2*Math.PI*l<=T)painted=true}return painted?Rd:(side===1?A:B)}}));
+  render(V1,g,Q);
+  const s0=V1.tf(P(K1,0,-1)),s1=V1.tf(P(K1,0,1));g.setLineDash([4,3]);g.strokeStyle=css('--ink');g.lineWidth=1.5;g.beginPath();g.moveTo(s0[0],s0[1]);g.lineTo(s1[0],s1[1]);g.stroke();g.setLineDash([]);
+  g.fillStyle=css('--mute');g.font='12px "Noto Sans KR",sans-serif';g.fillText('이음매',s1[0]+6,s1[1]);
+  if(T>0&&T<4*Math.PI){const a=V1.tf(P(K1,T,0));g.fillStyle=css('--ink');g.beginPath();g.arc(a[0],a[1],6,0,7);g.fill();g.strokeStyle=css('--bg');g.lineWidth=2;g.stroke()}
+  document.querySelectorAll('#tw1 button').forEach(b=>b.classList.toggle('on',+b.dataset.k===K1));
+  let t;if(T===0)t=K1===0?'비틀지 않고 붙인 원기둥입니다. 개미를 바깥 면에 올려 걷게 해 보세요.':`반 바퀴 ${K1}번 비틀어 붙였습니다. 이음매에서 ${K1%2?'하늘색과 금빛이 맞닿습니다. 앞면과 뒷면이 이어 붙은 것입니다.':'같은 색끼리 맞닿습니다.'} 개미를 걷게 해 보세요.`;
+  else if(T<2*Math.PI)t='개미가 테두리를 넘지 않고 한쪽 면을 따라 걷고 있습니다.';
+  else if(K1%2===0)t=`한 바퀴를 돌아 출발점의 <b>같은 면</b>으로 돌아왔습니다. 금빛 면은 한 군데도 칠해지지 않았습니다. <b>면이 둘</b>입니다${K1?' (비틀었어도 반 바퀴씩 두 번이면 면은 둘입니다)':''}.`;
+  else if(T<4*Math.PI)t='한 바퀴를 돌자 테두리를 한 번도 넘지 않았는데 출발점의 <b>반대쪽 면</b>에 닿았습니다. 계속 걷습니다.';
+  else t='두 바퀴를 돌아서야 제자리입니다. 앞면이라 부르고 싶던 곳과 뒷면이라 부르고 싶던 곳이 <b>모두 빨갛게</b> 칠해졌습니다. <b>면이 하나</b>뿐입니다.';
+  $('st1').innerHTML=t}
+function walk(){if(anim)cancelAnimationFrame(anim);T=0;const end=K1%2?4*Math.PI:2*Math.PI,t0=performance.now(),dur=K1%2?7000:3500;
+  const step=n=>{T=Math.min(end,(n-t0)/dur*end);if(T>=end)T=K1%2?4*Math.PI:2*Math.PI+1e-6;draw1();if((n-t0)<dur)anim=requestAnimationFrame(step);else{anim=null;if(K1%2===0){T=2*Math.PI+0.001;draw1()}}};anim=requestAnimationFrame(step)}
+document.querySelectorAll('#tw1 button').forEach(b=>b.addEventListener('click',()=>{if(anim)cancelAnimationFrame(anim);anim=null;K1=+b.dataset.k;T=0;draw1()}));
+$('walk').addEventListener('click',walk);$('wstop').addEventListener('click',()=>{if(anim)cancelAnimationFrame(anim);anim=null;T=0;draw1()});
+
+/* 실험 둘 */
+let K2=1,C2=0;const V2=View($('cv2'),draw2);
+function pieces(){const k=K2,cuts=C2===0?[-1,1]:C2===2?[-1,0,1]:[-1,-1/3,1/3,1],ints=[];for(let i=0;i+1<cuts.length;i++)ints.push([cuts[i],cuts[i+1]]);
+  const out=[],used=new Set();ints.forEach((I,i)=>{if(used.has(i))return;used.add(i);let laps=1;if(k%2===1&&Math.abs(I[0]+I[1])>1e-9){laps=2;const j=ints.findIndex(J=>Math.abs(J[0]+I[1])<1e-9&&Math.abs(J[1]+I[0])<1e-9);used.add(j)}out.push({I,laps})});return out}
+const PC=['--blue','--grn','--gold'];
+function draw2(){const g=V2.prep(),ps=pieces(),e=C2?0.07:0;
+  let items=[];ps.forEach((pc,i)=>{const c=hex(css(PC[i])),a=pc.I[0]+(pc.I[0]>-1?e:0),b=pc.I[1]-(pc.I[1]<1?e:0);items=items.concat(quads(K2,a,b,pc.laps,110,2).map(q=>({...q,front:c,back:c.map(v=>v*0.78)})))});
+  render(V2,g,items);
+  document.querySelectorAll('#tw2 button').forEach(b=>b.classList.toggle('on',+b.dataset.k===K2));document.querySelectorAll('#cut button').forEach(b=>b.classList.toggle('on',+b.dataset.c===C2));
+  const k=K2,info=ps.map(pc=>{const ht=pc.laps===1?k:2*k+2;return{...pc,ht,side:ht%2?'하나':'둘',knot:pc.laps===2&&k===3?'세잎매듭':'없음'}});
+  $('t2').innerHTML='<thead><tr><th>조각</th><th>길이</th><th>반 바퀴 비틀기</th><th>면</th><th>매듭</th></tr></thead><tbody>'+info.map((p,i)=>`<tr><td><span class="sw" style="background:var(${PC[i]})"></span>${i+1}</td><td>${p.laps===1?'처음과 같음':'두 배'}</td><td>${p.ht}번</td><td>${p.side}</td><td>${p.knot}</td></tr>`).join('')+'</tbody>';
+  let t;
+  if(C2===0)t=`반 바퀴 ${k}번 비튼 띠, 면이 ${k%2?'하나':'둘'}입니다. 가운데로 자르면 몇 조각이 나올지 먼저 점쳐 보세요.`;
+  else{const n=info.length;t=`조각이 <b>${n}개</b> 나왔습니다. `;
+    if(C2===2){if(k%2)t+=`폭이 절반인 띠 두 개가 아니라 <b>길이가 두 배인 띠 하나</b>입니다. 반 바퀴 비틀기가 ${2*k+2}번이라 면이 둘인 띠입니다${k===3?'. 게다가 이 띠는 세잎매듭으로 묶여 있습니다':''}. 가운데 선은 처음 띠를 두 바퀴 돌아야 제자리에 오기 때문입니다.`;else t+=k===0?'원기둥은 예상대로 폭이 절반인 원기둥 두 개로 갈라집니다. 서로 걸려 있지 않습니다.':`두 띠가 서로 ${k/2}번 걸려 있어 떼어 낼 수 없습니다.`}
+    else{if(k%2)t+=`가운데 조각은 폭이 좁아진 ${k===1?'뫼비우스의 띠':'면이 하나인 띠'}(처음과 같은 길이), 바깥 두 조각은 하나로 이어진 길이 두 배의 띠입니다. 두 조각은 <b>사슬처럼 서로 걸려</b> 있습니다.`;else t+=k===0?'원기둥 세 개로 갈라지고, 서로 걸려 있지 않습니다.':`세 띠가 둘씩 서로 ${k/2}번씩 걸려 있습니다.`}}
+  $('st2').innerHTML=t}
+document.querySelectorAll('#tw2 button').forEach(b=>b.addEventListener('click',()=>{K2=+b.dataset.k;draw2()}));
+document.querySelectorAll('#cut button').forEach(b=>b.addEventListener('click',()=>{C2=+b.dataset.c;draw2()}));
+
+/* 실험 셋 */
+const GL={cyl:{name:'원기둥',h:'s',v:null},mob:{name:'뫼비우스의 띠',h:'f',v:null},tor:{name:'토러스',h:'s',v:'s'},kle:{name:'클라인의 병',h:'s',v:'f'}};
+const PROP={cyl:['2개','정할 수 있다','만들 수 있다'],mob:['1개','정할 수 없다','만들 수 있다'],tor:['0개 (닫힌 곡면)','정할 수 있다','만들 수 있다'],kle:['0개 (닫힌 곡면)','정할 수 없다','몸통을 뚫어야 한다 (4차원에서는 만들 수 있다)']};
+let G3='mob';const A={};
+function reset3(){A.x=0.15;A.y=0.35;A.M=[1,0,0,1];A.trail=[[[A.x,A.y]]];A.msg='';A.flips=0;draw3()}
+function move(dx,dy){let x=A.x+dx*0.1,y=A.y+dy*0.1,cross=false;const g=GL[G3];if(A.msg==='wall')A.msg='';
+  if(x>1||x<0){x=x>1?x-1:x+1;cross=true;if(g.h==='f'){y=1-y;A.M=[A.M[0],A.M[1],-A.M[2],-A.M[3]];A.flips++;A.msg='h'}else A.msg='hs'}
+  if(y>1||y<0){if(!g.v){A.msg='wall';draw3();return false}y=y>1?y-1:y+1;cross=true;if(g.v==='f'){x=1-x;A.M=[-A.M[0],-A.M[1],A.M[2],A.M[3]];A.flips++;A.msg='v'}else A.msg='vs'}
+  if(cross)A.trail.push([]);A.x=Math.round(x*1000)/1000;A.y=Math.round(y*1000)/1000;A.trail[A.trail.length-1].push([A.x,A.y]);if(A.trail.length>12)A.trail.shift();draw3();return true}
+function draw3(){const el=$('sq'),r=el.getBoundingClientRect(),W=Math.max(260,r.width),H=Math.max(260,r.height),S=Math.min(W,H)-70,ox=(W-S)/2,oy=(H-S)/2,X=x=>ox+x*S,Y=y=>oy+(1-y)*S;
+  const ink=css('--ink'),mu=css('--mute'),nv=css('--navy'),rd=css('--red'),gd=css('--gold'),g=GL[G3];
+  let h=`<svg viewBox="0 0 ${W} ${H}"><rect x="${ox}" y="${oy}" width="${S}" height="${S}" fill="var(--pa)" opacity=".45"/>`;
+  const arrow=(x1,y1,x2,y2,c,n)=>{let s=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="3"/>`;const mx=(x1+x2)/2,my=(y1+y2)/2,dx=Math.sign(x2-x1),dy=Math.sign(y2-y1);for(let i=0;i<n;i++){const cx=mx+dx*i*12,cy=my+dy*i*12;s+=`<path d="M${cx-dx*9-dy*7},${cy-dy*9-dx*7} L${cx},${cy} L${cx-dx*9+dy*7},${cy-dy*9+dx*7}" fill="none" stroke="${c}" stroke-width="3"/>`}return s};
+  h+=arrow(X(0),Y(0),X(0),Y(1),nv,1)+(g.h==='f'?arrow(X(1),Y(1),X(1),Y(0),nv,1):arrow(X(1),Y(0),X(1),Y(1),nv,1));
+  if(g.v){h+=arrow(X(0),Y(0),X(1),Y(0),gd,2)+(g.v==='f'?arrow(X(1),Y(1),X(0),Y(1),gd,2):arrow(X(0),Y(1),X(1),Y(1),gd,2))}
+  else h+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(0)}" stroke="${ink}" stroke-width="5"/><line x1="${X(0)}" y1="${Y(1)}" x2="${X(1)}" y2="${Y(1)}" stroke="${ink}" stroke-width="5"/><text x="${X(.5)}" y="${Y(1)-10}" text-anchor="middle" font-size="12" fill="${mu}">테두리</text><text x="${X(.5)}" y="${Y(0)+20}" text-anchor="middle" font-size="12" fill="${mu}">테두리</text>`;
+  A.trail.forEach(seg=>{if(seg.length>1)h+=`<polyline points="${seg.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="${rd}" stroke-width="2.5" stroke-dasharray="5 4" opacity=".8"/>`});
+  h+=`<g transform="translate(${X(A.x)},${Y(A.y)}) matrix(${A.M[0]},${-A.M[1]},${-A.M[2]},${A.M[3]},0,0)"><circle r="17" fill="var(--bg)" stroke="${rd}" stroke-width="2"/><text y="8" text-anchor="middle" font-size="24" font-weight="700" fill="${rd}">F</text></g>`;
+  el.innerHTML=h+'</svg>';
+  document.querySelectorAll('#gl button').forEach(b=>b.classList.toggle('on',b.dataset.g===G3));
+  const p=PROP[G3];$('t3').innerHTML=`<tbody><tr><td style="text-align:left">테두리</td><td>${p[0]}</td></tr><tr><td style="text-align:left">방향(안과 밖)을</td><td>${p[1]}</td></tr><tr><td style="text-align:left">3차원 안에</td><td>${p[2]}</td></tr></tbody>`;
+  const mir=A.M[0]*A.M[3]-A.M[1]*A.M[2]<0;let t;
+  if(A.msg==='wall')t='여기는 이어 붙이지 않은 테두리라 더 갈 수 없습니다.';
+  else if(A.msg==='h'||A.msg==='v')t=`뒤집어 붙인 변을 넘었습니다. 위치가 ${A.msg==='h'?'위아래로':'좌우로'} 뒤바뀌어 나타나고, 표지 F가 <b>거울에 비친 모양</b>이 되었습니다.`;
+  else if(A.msg==='hs'||A.msg==='vs')t='그대로 붙인 변을 넘었습니다. 반대편에서 같은 높이로 나타나고, 표지 F는 그대로입니다.';
+  else t=`${g.name}의 네모입니다. 개미를 변 너머로 걷게 해 보세요.`;
+  t+=mir?' 지금 개미는 출발할 때의 거울상입니다. 이렇게 돌아올 수 있는 곡면에서는 안과 밖(방향)을 정할 수 없습니다.':(A.flips?' 지금은 출발할 때와 같은 모양입니다.':'');
+  $('st3').innerHTML=t}
+const runN=(dx,dy)=>{let i=0;const f=()=>{if(i++<10&&move(dx,dy))setTimeout(f,140)};f()};
+$('mr').addEventListener('click',()=>move(1,0));$('ml').addEventListener('click',()=>move(-1,0));$('mu').addEventListener('click',()=>move(0,1));$('md').addEventListener('click',()=>move(0,-1));
+$('run').addEventListener('click',()=>runN(1,0));$('runu').addEventListener('click',()=>runN(0,1));$('reset3').addEventListener('click',reset3);
+document.querySelectorAll('#gl button').forEach(b=>b.addEventListener('click',()=>{G3=b.dataset.g;reset3()}));
+
+const ro=new ResizeObserver(()=>{draw1();draw2();draw3()});[$('f1'),$('f2'),$('sq')].forEach(e=>ro.observe(e));
+new MutationObserver(()=>{draw1();draw2();draw3()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+draw1();draw2();reset3();
+}
+</script>
+</body>
+</html>

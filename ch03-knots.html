@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>경계를 넘어서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 강의실 실험대. 차분하고 정확하게, 숫자는 책과 같게.
+   IDEA: 벽은 자기 차원의 방향만 막는다. 매듭은 세 색으로 칠해 보면 정체가 드러나고, 네 번째 방향으로 한 가닥을 들어 올리면 풀린다.
+   COLOUR: 짙은 파랑 #1F4E79, 빨강 #B33A3A, 금색 #C8961E, 파랑 #2E74B5(세 색), 보라 #7B4FA0(네 번째 방향). Noto Sans KR. 820px 아래에서 세로로. */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#1d2430;--mute:#5d6672;--rule:#d9dee5;--navy:#1F4E79;--blue:#2E74B5;--red:#B33A3A;--grn:#3E8E5E;--gold:#C8961E;--panel:#f6f7f9;--pa:#bcd6ee;--pb:#f0d79a;--vio:#7B4FA0;--hi:#fdf1d8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--grn:#7cc49a;--gold:#e2b84f;--panel:#1a1e23;--pa:#4f7396;--pb:#8a7337;--vio:#b493d6;--hi:#3a3020}}
+:root[data-theme=dark]{--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--grn:#7cc49a;--gold:#e2b84f;--panel:#1a1e23;--pa:#4f7396;--pb:#8a7337;--vio:#b493d6;--hi:#3a3020}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h2.sec{font-size:clamp(20px,2.4vw,26px);margin:36px 0 6px;color:var(--navy)}
+.lede{color:var(--mute);max-width:76ch;margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;margin-top:16px;align-items:start}
+.card{background:var(--panel);border-radius:10px;padding:14px}
+.card h3{font-size:15px;margin:0 0 4px;color:var(--navy)}
+.card p{font-size:13px;color:var(--mute);margin:0 0 6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on,button.main{background:var(--navy);border-color:var(--navy);color:var(--bg);font-weight:700}
+button.sm{min-height:36px;min-width:36px;padding:0 8px}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+label.rg{display:block;font-weight:500;font-size:15px;margin-top:8px}
+label.rg output{float:right;color:var(--navy);font-weight:700}
+input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
+.fig{position:relative;height:420px;touch-action:none;cursor:grab}.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.fig .hint{position:absolute;left:8px;bottom:6px;font-size:12px;color:var(--mute);pointer-events:none}
+.sq{position:relative;height:380px}.sq>svg{position:absolute;inset:0;width:100%;height:100%}
+.pres{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.pres button{min-height:40px;font-size:14px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin-top:8px}
+.tbl th,.tbl td{padding:6px 6px;border-bottom:1px solid var(--rule);text-align:center}
+.tbl th{font-size:12.5px;color:var(--mute);font-weight:500}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.status{margin-top:12px;padding:12px 14px;border-left:4px solid var(--navy);background:var(--bg);font-size:15px}
+.pad{display:grid;grid-template-columns:repeat(3,52px);gap:6px;justify-content:start;margin-top:10px}
+.pad button{min-width:52px;padding:0}
+.note{color:var(--mute);font-size:13px;margin-top:22px;max-width:86ch}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.fig{height:340px}.sq{height:320px}}
+.kn{position:relative;height:440px}.kn>svg{position:absolute;inset:0;width:100%;height:100%}
+.esc{position:relative;height:260px}.esc>svg{position:absolute;inset:0;width:100%;height:100%}
+.arc{cursor:pointer}
+@media(max-width:820px){.kn{height:360px}}
+</style>
+</head>
+<body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
+<main class="band">
+<h1>경계를 넘어서</h1>
+<p class="lede">『관계의 기하학』 3장의 실험대입니다. 평면에서는 완벽한 감옥인 원이 한 차원 위에서는 선 하나에 불과한 것, 세 가지 색으로 칠해 보아 매듭이 풀린 매듭과 다르다는 것을 가리는 법, 그리고 교차 하나를 네 번째 방향으로 들어 올려 바꾸면 세잎매듭이 풀리는 것을 확인합니다.</p>
+
+<h2 class="sec">실험 하나 · 원 안에 갇힌 점 (그림 3.3)</h2>
+<p class="lede">평면 위의 원 안에 점이 있습니다. 평면 안에서만 움직여 나가 보고, 그다음 세 번째 방향(위)을 써서 나가 보세요.</p>
+<div class="two">
+  <div class="card"><div class="esc" id="esc"></div></div>
+  <div class="card">
+    <div class="btns" style="margin-top:0"><button class="main" id="e2">평면 안에서 나가 보기</button><button class="main" id="e3">위로 떠올라 넘기</button><button id="e0">처음 자리로</button></div>
+    <div class="status" id="st1" aria-live="polite"></div>
+  </div>
+</div>
+
+<h2 class="sec">실험 둘 · 세 가지 색으로 칠하기 (그림 3.1, 3.2)</h2>
+<p class="lede">매듭 그림의 구간(아래로 지나가는 곳에서 끊기는 한 줄기)을 눌러 색을 바꿉니다. 규칙은 하나입니다. 한 교차점에서 만나는 세 구간은 색이 전부 같거나 전부 달라야 합니다. 그러면서 두 가지 이상의 색을 써야 합니다.</p>
+<div class="two">
+  <div class="card"><div class="kn" id="kn"></div></div>
+  <div class="card">
+    <div class="pres" id="ks"><button data-k="u8">풀린 매듭 (8자로 비튼 고리)</button><button data-k="tre">세잎매듭</button><button data-k="fig8">8자 매듭</button><button data-k="t25">다섯잎 매듭</button></div>
+    <div class="btns"><button class="main" id="count">올바른 색칠 모두 세기</button><button id="ex">세 색 칠하기 예 보기</button><button id="clr">색 지우기</button></div>
+    <h3 style="margin-top:16px">실험 셋 · 네 번째 방향으로 교차 바꾸기</h3>
+    <p>켜면 교차점을 눌러 위아래를 맞바꿉니다. 3차원에서는 가닥이 가닥을 뚫어야 하는 일이지만, 네 번째 방향으로 한 가닥을 잠깐 들어 올리면(보라색) 아무것도 뚫지 않고 지나갑니다.</p>
+    <div class="btns" style="margin-top:6px"><button id="flipm">교차 바꾸기 끄기</button><button id="unflip">원래 매듭으로</button></div>
+    <table class="tbl" id="tk"></table>
+    <div class="status" id="st2" aria-live="polite"></div>
+  </div>
+</div>
+
+<p class="note">매듭 그림은 잘 알려진 매개변수 곡선을 평면에 비춘 것이고, 교차점과 구간은 페이지가 그림에서 직접 찾습니다(풀린 매듭 1개, 세잎매듭 3개, 8자 매듭 4개, 다섯잎 매듭 5개). ‘올바른 색칠 모두 세기’는 구간마다 세 색을 넣는 모든 경우를 다 시험해 규칙을 지키는 것을 셉니다. 한 색만 쓰는 3가지는 늘 올바르고, 그 밖에 하나라도 있으면 삼색칠하기가 됩니다.<br>
+삼색칠하기는 그림을 어떻게 비틀어도 되는지 안 되는지가 바뀌지 않는 성질입니다(책의 미주 10). 그래서 되는 매듭은 풀린 매듭과 다르다는 것이 증명됩니다. 거꾸로 안 된다고 풀린 매듭이라는 뜻은 아닙니다. 8자 매듭과 다섯잎 매듭은 칠해지지 않지만 풀린 매듭이 아닙니다.<br>
+교차를 바꾼 뒤의 매듭 이름은 알려진 결과를 따랐습니다. 세잎매듭과 다섯잎 매듭의 그림은 두 가닥을 같은 방향으로 거듭 꼬은 모양이라, 바꾼 교차 수가 f이면 꼬임이 (교차 수 − 2f)번 남은 것과 같습니다. 8자 매듭은 교차 하나만 바꾸면 어느 것을 바꾸든 풀린 매듭이 됩니다. 4차원에서는 어떤 매듭이든 풀린다는 사실(책의 미주 11)을 교차 바꾸기로 보인 것입니다.</p>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function size(el){const r=el.getBoundingClientRect();return[Math.max(260,r.width),Math.max(200,r.height)]}
+
+/* 실험 하나 */
+const E={x:0.15,y:0.1,h:0,msg:'',tm:null};
+function drawE(){const el=$('esc'),[W,H]=size(el),cx=W/2,cy=H*0.62,S=Math.min(W*0.3,150),sx=x=>cx+x*S,sy=y=>cy+y*S*0.38;
+  const mu=css('--mute'),nv=css('--navy'),rd=css('--red'),ink=css('--ink');
+  let h=`<svg viewBox="0 0 ${W} ${H}"><polygon points="${cx-2.2*S},${cy+0.9*S*0.38*2} ${cx+1.6*S},${cy+0.9*S*0.38*2} ${cx+2.2*S},${cy-0.9*S*0.38*2} ${cx-1.6*S},${cy-0.9*S*0.38*2}" fill="var(--pa)" opacity=".35"/>`;
+  h+=`<ellipse cx="${cx}" cy="${cy}" rx="${S}" ry="${S*0.38}" fill="none" stroke="${nv}" stroke-width="4"/><text x="${cx-S-8}" y="${cy-S*0.38}" text-anchor="end" font-size="12" fill="${mu}">원 (벽)</text>`;
+  const px=sx(E.x),py=sy(E.y);if(E.h>0.01)h+=`<ellipse cx="${px}" cy="${py}" rx="8" ry="3" fill="${ink}" opacity=".25"/><line x1="${px}" y1="${py}" x2="${px}" y2="${py-E.h*90}" stroke="${mu}" stroke-dasharray="3 3"/>`;
+  h+=`<circle cx="${px}" cy="${py-E.h*90}" r="9" fill="${rd}"/>`;
+  h+=`<text x="${W-10}" y="${H-10}" text-anchor="end" font-size="12" fill="${mu}">${E.h>0.01?'위로 '+Math.round(E.h*100)+'만큼 떠 있음':'평면 위'}</text>`;
+  el.innerHTML=h+'</svg>';
+  const out=Math.hypot(E.x,E.y)>1;
+  $('st1').innerHTML=E.msg||(out?'점이 원 <b>밖</b>에 있습니다. 원에는 손끝 하나 대지 않았습니다.':'점이 원 안에 있습니다.')}
+function stopE(){if(E.tm){cancelAnimationFrame(E.tm);E.tm=null}}
+function anim(dur,f,done){stopE();const t0=performance.now();const st=n=>{const u=Math.min(1,(n-t0)/dur);f(u);drawE();if(u<1)E.tm=requestAnimationFrame(st);else{E.tm=null;done&&done()}};E.tm=requestAnimationFrame(st)}
+$('e2').addEventListener('click',()=>{E.x=0.15;E.y=0.1;E.h=0;E.msg='평면 안에서 오른쪽, 위, 왼쪽으로 나가 봅니다…';const dirs=[[1,0],[0.3,-1],[-1,0.4]];let k=0;
+  const go=()=>{if(k>=dirs.length){E.msg='어느 방향으로 가든 원이 가로막습니다. 평면에서 갈 수 있는 방향은 앞뒤와 좌우뿐이고, 원은 그 모두를 막습니다. 2차원의 존재에게 이 원은 사방을 두른 벽입니다.';drawE();return}
+    const [dx,dy]=dirs[k++],n=Math.hypot(dx,dy),ux=dx/n,uy=dy/n,x0=E.x,y0=E.y;let L=0;while(Math.hypot(x0+ux*L,y0+uy*L)<0.9)L+=0.01;
+    anim(700,u=>{const s=u<0.6?L*u/0.6:L*(1-(u-0.6)/0.4);E.x=x0+ux*s;E.y=y0+uy*s},go)};go()});
+$('e3').addEventListener('click',()=>{E.x=0.15;E.y=0.1;E.h=0;E.msg='세 번째 방향(위)으로 떠오릅니다…';anim(2200,u=>{E.x=0.15+1.45*u;E.y=0.1+0.05*u;E.h=0.8*Math.sin(Math.PI*u)},()=>{E.h=0;E.msg='위로 살짝 떠올라 원을 넘은 뒤 바깥에 내려앉았습니다. 원은 사라지지도 뚫리지도 않았습니다. 벽은 자기가 세워진 평면의 방향만 막을 수 있어서, 새로 열린 방향 앞에서는 아무 힘이 없습니다. 3차원의 매듭에게 네 번째 방향이 해 주는 일이 바로 이것입니다.';drawE()})});
+$('e0').addEventListener('click',()=>{stopE();E.x=0.15;E.y=0.1;E.h=0;E.msg='';drawE()});
+
+/* 매듭 */
+const CURVE={u8:t=>[Math.cos(t),Math.sin(2*t)/2,Math.sin(t)],tre:t=>[Math.sin(t)+2*Math.sin(2*t),Math.cos(t)-2*Math.cos(2*t),-Math.sin(3*t)],fig8:t=>{const r=2+Math.cos(2*t);return[r*Math.cos(3*t),r*Math.sin(3*t),Math.sin(4*t)]},t25:t=>{const r=2+Math.cos(5*t);return[r*Math.cos(2*t),r*Math.sin(2*t),-Math.sin(5*t)]}};
+const NAME={u8:'풀린 매듭',tre:'세잎매듭',fig8:'8자 매듭',t25:'다섯잎 매듭'};
+const N=720;let KN='tre',PTS=[],CR=[],ARCS=0,COL=[],MODE=false,AN=null,MSG='';
+function build(){PTS=[];for(let i=0;i<N;i++)PTS.push(CURVE[KN](2*Math.PI*i/N));CR=[];
+  for(let i=0;i<N;i++){const a=PTS[i],b=PTS[(i+1)%N];for(let j=i+2;j<N;j++){if((j+1)%N===i)continue;const c=PTS[j],d=PTS[(j+1)%N];const rx=b[0]-a[0],ry=b[1]-a[1],sx=d[0]-c[0],sy=d[1]-c[1],den=rx*sy-ry*sx;if(Math.abs(den)<1e-12)continue;
+    const u=((c[0]-a[0])*sy-(c[1]-a[1])*sx)/den,v=((c[0]-a[0])*ry-(c[1]-a[1])*rx)/den;if(u>=0&&u<1&&v>=0&&v<1){const za=a[2]+(b[2]-a[2])*u,zb=c[2]+(d[2]-c[2])*v;CR.push({ta:(i+u)/N,tb:(j+v)/N,x:a[0]+rx*u,y:a[1]+ry*u,aOver:za>zb,flip:false})}}}
+  topo()}
+const ov=c=>(c.aOver!==c.flip)?c.ta:c.tb,un=c=>(c.aOver!==c.flip)?c.tb:c.ta;
+let U=[];
+function arcOf(t){t=((t%1)+1)%1;let k=U.length-1;for(let i=0;i<U.length;i++)if(U[i]<t)k=i;return k}
+function topo(){U=CR.map(un).sort((a,b)=>a-b);ARCS=U.length;CR.forEach(c=>{c.o=arcOf(ov(c));c.u1=arcOf(un(c)-1e-4);c.u2=arcOf(un(c)+1e-4)});COL=new Array(ARCS).fill(0)}
+const okC=(c,col)=>{const a=col[c.o],b=col[c.u1],d=col[c.u2];return (a===b&&b===d)||(a!==b&&b!==d&&a!==d)};
+function enumerate(){let v=0,ex=null;const tot=3**ARCS;for(let m=0;m<tot;m++){const col=[];let x=m;for(let i=0;i<ARCS;i++){col.push(x%3+1);x=Math.floor(x/3)}if(CR.every(c=>okC(c,col))){v++;if(!ex&&new Set(col).size>1)ex=col}}return{v,ex}}
+function knotName(){const f=CR.filter(c=>c.flip).length;if(KN==='u8')return '풀린 매듭';
+  if(KN==='tre'||KN==='t25'){const n=KN==='tre'?3:5,e=n-2*f;if(Math.abs(e)<=1)return '풀린 매듭';const nm=Math.abs(e)===3?'세잎매듭':'다섯잎 매듭';return e>0?nm:nm+' (거울상)'}
+  if(f===0||f===4)return '8자 매듭';if(f%2)return '풀린 매듭';return '바꾼 교차에 따라 다름'}
+const CC=['--rule','--red','--blue','--gold'];
+function drawK(){const el=$('kn'),[W,H]=size(el);let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;PTS.forEach(p=>{mnx=Math.min(mnx,p[0]);mxx=Math.max(mxx,p[0]);mny=Math.min(mny,p[1]);mxy=Math.max(mxy,p[1])});
+  const sc=Math.min((W-60)/(mxx-mnx),(H-60)/(mxy-mny)),X=x=>W/2+(x-(mnx+mxx)/2)*sc,Y=y=>H/2-(y-(mny+mxy)/2)*sc;
+  const scr=PTS.map(p=>[X(p[0]),Y(p[1])]);const near=(t1,t2)=>{const d=Math.abs(t1-t2);return Math.min(d,1-d)};
+  const skip=new Array(N).fill(false),lift=new Array(N).fill(false);
+  CR.forEach((c,ci)=>{const tu=un(c),px=X(c.x),py=Y(c.y);for(let i=0;i<N;i++){const t=i/N;if(near(t,tu)<0.06){const d=Math.hypot(scr[i][0]-px,scr[i][1]-py);if(AN&&AN.c===ci){if(d<40)lift[i]=true}else if(d<13)skip[i]=true}}});
+  const start=Math.ceil((U.length?U[0]:0)*N)+1;let h=`<svg viewBox="0 0 ${W} ${H}">`;const polys=[];let cur=null;
+  for(let s=0;s<=N;s++){const i=(start+s)%N,k=arcOf(i/N);if(skip[i]){cur=null;continue}if(!cur||cur.k!==k){cur={k,p:[]};polys.push(cur);if(s>0&&!skip[(i-1+N)%N]&&arcOf(((i-1+N)%N)/N)===k)cur.p.push(scr[(i-1+N)%N])}cur.p.push(scr[i])}
+  polys.forEach(pl=>{if(pl.p.length<2)return;const c=COL[pl.k]?css(CC[COL[pl.k]]):css('--ink');const pts=pl.p.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');h+=`<g class="arc" data-a="${pl.k}"><polyline points="${pts}" fill="none" stroke="transparent" stroke-width="18"/><polyline points="${pts}" fill="none" stroke="${c}" stroke-width="${COL[pl.k]?6:4}" stroke-linecap="round" stroke-linejoin="round"/></g>`});
+  if(AN){let seg=[];for(let i=0;i<N;i++)if(lift[i])seg.push(scr[i]);if(seg.length)h+=`<polyline points="${seg.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${css('--vio')}" stroke-width="7" stroke-linecap="round" opacity="${0.4+0.6*Math.sin(Math.PI*AN.u)}"/>`}
+  const all=COL.every(x=>x>0);
+  CR.forEach((c,ci)=>{const px=X(c.x),py=Y(c.y);if(MODE)h+=`<circle class="arc" data-c="${ci}" cx="${px}" cy="${py}" r="15" fill="transparent" stroke="${css('--vio')}" stroke-width="2.5" stroke-dasharray="4 3"/>`;
+    else if(all){const ok=okC(c,COL);h+=`<circle cx="${px}" cy="${py}" r="4.5" fill="${ok?css("--grn"):css("--red")}"/>`}});
+  el.innerHTML=h+'</svg>';
+  el.querySelectorAll('[data-a]').forEach(g=>g.addEventListener('click',()=>{if(MODE)return;const k=+g.dataset.a;COL[k]=COL[k]%3+1;MSG='';drawK()}));
+  el.querySelectorAll('[data-c]').forEach(g=>g.addEventListener('click',()=>flipC(+g.dataset.c)));
+  document.querySelectorAll('#ks button').forEach(b=>b.classList.toggle('on',b.dataset.k===KN));
+  $('flipm').textContent=MODE?'교차 바꾸기 끄기':'교차 바꾸기 켜기';$('flipm').classList.toggle('on',MODE);
+  const {v}=enumerate(),f=CR.filter(c=>c.flip).length;
+  $('tk').innerHTML=`<tbody><tr><td style="text-align:left">교차</td><td>${CR.length}개${f?` (바꾼 교차 ${f}개)`:''}</td></tr><tr><td style="text-align:left">구간</td><td>${ARCS}개</td></tr><tr><td style="text-align:left">올바른 색칠</td><td>${v}가지 (한 색만 3가지${v>3?`, 세 색 ${v-3}가지`:''})</td></tr><tr><td style="text-align:left">삼색칠하기</td><td>${v>3?'된다':'안 된다'}</td></tr><tr><td style="text-align:left">지금 그림의 매듭</td><td>${knotName()}</td></tr></tbody>`;
+  let t=MSG;
+  if(!t){if(all){const ok=CR.every(c=>okC(c,COL)),many=new Set(COL).size>1;t=!ok?'붉은 교차점에서 규칙이 깨졌습니다. 세 구간의 색이 전부 같거나 전부 달라야 합니다.':many?'<b>삼색칠하기 성공</b>입니다. 이 성질은 아무리 비틀어도 바뀌지 않으므로, 이 매듭은 풀린 매듭과 결코 같을 수 없습니다.':'모든 구간이 한 색입니다. 규칙은 지켰지만 두 가지 이상의 색을 써야 합니다.'}
+    else t=MODE?'보라색 점선 원(교차점)을 눌러 위아래를 맞바꿔 보세요.':`${NAME[KN]} 그림입니다. 구간 ${ARCS}개를 눌러 칠해 보세요.`}
+  $('st2').innerHTML=t}
+function flipC(ci){if(AN)return;const t0=performance.now();const st=n=>{const u=Math.min(1,(n-t0)/1100);AN={c:ci,u};drawK();if(u<1)requestAnimationFrame(st);else{AN=null;CR[ci].flip=!CR[ci].flip;topo();const nm=knotName();MSG=`교차 하나의 위아래를 바꿨습니다. 3차원이라면 가닥이 가닥을 뚫어야 하지만, 아래 가닥을 네 번째 방향으로 잠깐 들어 올리면(보라색) 아무것도 뚫지 않고 지나갑니다. 지금 그림은 <b>${nm}</b>입니다.`+(KN==='tre'&&nm==='풀린 매듭'?' 세잎매듭이 가위 없이 풀렸습니다.':'');drawK()}};requestAnimationFrame(st)}
+$('count').addEventListener('click',()=>{const {v}=enumerate(),nm=knotName();MSG=v>3?`구간마다 세 색을 넣는 ${3**ARCS}가지를 모두 시험했습니다. 올바른 색칠은 ${v}가지: 한 색만 쓴 3가지와 세 색을 다 쓴 ${v-3}가지입니다. <b>삼색칠하기가 되므로 이 매듭은 풀린 매듭과 다릅니다.</b>`:`구간마다 세 색을 넣는 ${3**ARCS}가지를 모두 시험했지만, 올바른 색칠은 한 색만 쓴 3가지뿐입니다. 삼색칠하기가 안 됩니다. `+(nm==='풀린 매듭'?(ARCS===1?'구간이 하나뿐이라 한 색밖에 쓸 수 없습니다.':''):`그런데 ${nm}은 풀린 매듭이 아닙니다. 이 검사는 ‘다르다’를 증명할 수는 있어도, 안 된다고 ‘같다’는 뜻은 아닙니다.`);drawK()});
+$('ex').addEventListener('click',()=>{const {ex}=enumerate();if(ex){COL=ex.slice();MSG=''}else MSG='세 색을 다 쓰는 올바른 색칠이 하나도 없습니다.';drawK()});
+$('clr').addEventListener('click',()=>{COL=new Array(ARCS).fill(0);MSG='';drawK()});
+$('flipm').addEventListener('click',()=>{MODE=!MODE;MSG='';drawK()});
+$('unflip').addEventListener('click',()=>{CR.forEach(c=>c.flip=false);topo();MSG='';drawK()});
+document.querySelectorAll('#ks button').forEach(b=>b.addEventListener('click',()=>{KN=b.dataset.k;MSG='';build();drawK()}));
+
+const ro=new ResizeObserver(()=>{drawE();drawK()});ro.observe($('esc'));ro.observe($('kn'));
+new MutationObserver(()=>{drawE();drawK()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+MODE=false;build();drawE();drawK();
+}
+</script>
+</body>
+</html>

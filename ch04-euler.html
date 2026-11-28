@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오일러 지표와 푸앵카레의 추측</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 강의실 실험대. 차분하고 정확하게, 숫자는 책과 같게.
+   IDEA: 그물을 어떻게 짜도 V − E + F는 그대로, 구멍이 값을 바꾼다. 손잡이 하나에 2, 도려낸 원판 하나에 1. 셈이 힘을 잃는 곳에서는 올가미로.
+   COLOUR: 짙은 파랑 #1F4E79, 빨강 #B33A3A(고리), 금색 #C8961E, 초록 #3E8E5E. Noto Sans KR. 820px 아래에서 세로로. */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#1d2430;--mute:#5d6672;--rule:#d9dee5;--navy:#1F4E79;--blue:#2E74B5;--red:#B33A3A;--grn:#3E8E5E;--gold:#C8961E;--panel:#f6f7f9;--pa:#bcd6ee;--pb:#f0d79a;--hi:#fdf1d8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--grn:#7cc49a;--gold:#e2b84f;--panel:#1a1e23;--pa:#4f7396;--pb:#8a7337;--hi:#3a3020}}
+:root[data-theme=dark]{--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--grn:#7cc49a;--gold:#e2b84f;--panel:#1a1e23;--pa:#4f7396;--pb:#8a7337;--hi:#3a3020}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h2.sec{font-size:clamp(20px,2.4vw,26px);margin:36px 0 6px;color:var(--navy)}
+.lede{color:var(--mute);max-width:76ch;margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;margin-top:16px;align-items:start}
+.card{background:var(--panel);border-radius:10px;padding:14px}
+.card h3{font-size:15px;margin:0 0 4px;color:var(--navy)}
+.card p{font-size:13px;color:var(--mute);margin:0 0 6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on,button.main{background:var(--navy);border-color:var(--navy);color:var(--bg);font-weight:700}
+button.sm{min-height:36px;min-width:36px;padding:0 8px}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+label.rg{display:block;font-weight:500;font-size:15px;margin-top:8px}
+label.rg output{float:right;color:var(--navy);font-weight:700}
+input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
+.fig{position:relative;height:420px;touch-action:none;cursor:grab}.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.fig .hint{position:absolute;left:8px;bottom:6px;font-size:12px;color:var(--mute);pointer-events:none}
+.sq{position:relative;height:380px}.sq>svg{position:absolute;inset:0;width:100%;height:100%}
+.pres{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.pres button{min-height:40px;font-size:14px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin-top:8px}
+.tbl th,.tbl td{padding:6px 6px;border-bottom:1px solid var(--rule);text-align:center}
+.tbl th{font-size:12.5px;color:var(--mute);font-weight:500}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.status{margin-top:12px;padding:12px 14px;border-left:4px solid var(--navy);background:var(--bg);font-size:15px}
+.pad{display:grid;grid-template-columns:repeat(3,52px);gap:6px;justify-content:start;margin-top:10px}
+.pad button{min-width:52px;padding:0}
+.note{color:var(--mute);font-size:13px;margin-top:22px;max-width:86ch}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.fig{height:340px}.sq{height:320px}}
+.sq2{position:relative;height:420px}.sq2>svg{position:absolute;inset:0;width:100%;height:100%}
+.sil{position:relative;height:230px}.sil>svg{position:absolute;inset:0;width:100%;height:100%}
+.big{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--navy)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.num{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;text-align:center}
+.num b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.num span{font-size:12.5px;color:var(--mute)}
+.cell{cursor:pointer}
+@media(max-width:820px){.sq2{height:340px}}
+</style>
+</head>
+<body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
+<main class="band">
+<h1>오일러 지표와 푸앵카레의 추측</h1>
+<p class="lede">『관계의 기하학』 4장의 실험대입니다. 그물을 어떻게 짜도 꼭짓점 − 변 + 면의 값이 그대로라는 것, 손잡이와 도려낸 원판이 그 값을 얼마나 바꾸는지, 그리고 셈 대신 올가미로 구면을 알아보는 법을 확인합니다.</p>
+
+<h2 class="sec">실험 하나 · 그물을 바꿔도 값은 그대로 (그림 4.1, 4.2)</h2>
+<p class="lede">네모 한 장에 그물을 그리고, 마주 보는 변을 화살표대로 이어 붙여 곡면을 만듭니다. 이어 붙인 변 위의 점과 선은 한 번만 셉니다(같은 색 점은 같은 점입니다). 칸을 누르면 대각선이 생기고, 한 번 더 누르면 그 칸이 도려내집니다.</p>
+<div class="two">
+  <div class="card"><div class="sq2" id="sq"></div></div>
+  <div class="card">
+    <div class="pres" id="gt"><button data-g="disk">원판</button><button data-g="cyl">원기둥 (구멍 뚫린 띠)</button><button data-g="mob">뫼비우스의 띠</button><button data-g="sph">구면</button><button data-g="tor">토러스</button><button data-g="kle">클라인의 병</button></div>
+    <label class="rg" for="gn">가로 칸 수 <output id="gno"></output></label><input id="gn" type="range" min="1" max="6" step="1" value="3">
+    <label class="rg" for="gm">세로 칸 수 <output id="gmo"></output></label><input id="gm" type="range" min="1" max="6" step="1" value="3">
+    <div class="nums"><div class="num"><b id="nv">—</b><span>꼭짓점 V</span></div><div class="num"><b id="ne">—</b><span>변 E</span></div><div class="num"><b id="nf">—</b><span>면 F</span></div><div class="num"><b id="nx" style="color:var(--red)">—</b><span>V − E + F</span></div></div>
+    <div class="btns"><button id="diagall">모든 칸에 대각선</button><button id="clean">그물 처음대로</button></div>
+    <table class="tbl" id="t1"></table>
+    <div class="status" id="st1" aria-live="polite"></div>
+  </div>
+</div>
+
+<h2 class="sec">실험 둘 · 손잡이 하나에 2, 원판 하나에 1 (그림 4.3, 4.4)</h2>
+<p class="lede">구면에서 시작해 손잡이를 달고 원판을 도려냅니다. 손잡이 하나는 원판 두 개를 도려낸 자리를 관으로 잇는 일입니다. 셈이 한 단계씩 어떻게 바뀌는지 따라가 보세요.</p>
+<div class="two">
+  <div class="card"><div class="sil" id="sil"></div>
+    <label class="rg" for="hg">손잡이 수 (종수 g) <output id="hgo"></output></label><input id="hg" type="range" min="0" max="3" step="1" value="1">
+    <label class="rg" for="hb">도려낸 원판 수 (테두리 b) <output id="hbo"></output></label><input id="hb" type="range" min="0" max="3" step="1" value="0">
+  </div>
+  <div class="card">
+    <h3>셈의 장부</h3>
+    <table class="tbl" id="t2"></table>
+    <div class="status" id="st2" aria-live="polite"></div>
+  </div>
+</div>
+
+<h2 class="sec">실험 셋 · 셈 대신 올가미로 (그림 4.5)</h2>
+<p class="lede">곡면 위에 고리를 그리고, 표면을 따라 미끄러뜨려 한 점으로 오므려 봅니다. 그림은 끌어서 돌려 볼 수 있습니다.</p>
+<div class="two">
+  <div class="card"><div class="fig" id="f3"><canvas id="cv3"></canvas><span class="hint">끌어서 돌려 보기</span></div></div>
+  <div class="card">
+    <div class="pres" id="ls"><button data-l="s">구면의 고리</button><button data-l="ts">토러스의 작은 고리</button><button data-l="tl">토러스: 구멍을 감는 고리</button><button data-l="tm">토러스: 관을 감는 고리</button></div>
+    <div class="btns"><button class="main" id="shrink">오므려 보기</button><button id="sreset">처음으로</button></div>
+    <div class="status" id="st3" aria-live="polite"></div>
+  </div>
+</div>
+
+<p class="note">실험 하나의 구면은 네모의 왼쪽 변을 아래쪽 변에, 오른쪽 변을 위쪽 변에 접어 붙인 것이라 가로와 세로 칸 수가 같아야 합니다(다르면 같게 맞춥니다). 테두리 개수와 곡면의 이름은 페이지가 그물에서 직접 센 값으로 정합니다. 방향을 정할 수 있는 곡면이면 종수 g = (2 − χ − b) / 2, 방향을 정할 수 없는 곡면이면 χ = 2 − (십자모 수) − b로 셉니다.<br>
+실험 둘의 관은 구멍 뚫린 띠(원기둥)라 값이 0이고, 이음매인 테두리는 동그라미라 이것도 0입니다(책 본문의 셈과 같습니다). 그래서 손잡이 하나는 도려낸 원판 두 개 몫인 2만 줄입니다.<br>
+실험 셋의 그림은 설명을 위한 것입니다. 토러스의 고리가 오므라들지 못한다는 것은 그림으로 보인 것이 아니라 알려진 사실입니다. 그림은 고리를 줄일 수 있는 데까지 줄인 뒤 멈춥니다.</p>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function hex(c){c=c.replace('#','');if(c.length===3)c=c.split('').map(x=>x+x).join('');const n=parseInt(c,16);return[n>>16&255,n>>8&255,n&255]}
+const rgb=(a,f=1)=>`rgb(${a.map(v=>Math.round(Math.max(0,Math.min(255,v*f)))).join(',')})`;
+const BAT='1101001110',RO='1001001000';const jo=(n,a,b)=>{const d=String(n).replace(/\D/g,'').slice(-1);return String(n).replace('-','−')+((a==='으로'?RO:BAT)[d]==='1'?a:b)};
+const mn=v=>String(v).replace('-','−');
+function size(el){const r=el.getBoundingClientRect();return[Math.max(260,r.width),Math.max(200,r.height)]}
+
+/* 실험 하나 */
+const S1={g:'tor',n:3,m:3,cell:[],prev:null,why:''};
+function initCells(){S1.cell=Array.from({length:S1.n*S1.m},()=>0)}
+const MAPS={disk:[],cyl:[[(x,y,n,m)=>x===n,(x,y,n,m)=>[0,y]]],mob:[[(x,y,n,m)=>x===n,(x,y,n,m)=>[0,m-y]]],
+ tor:[[(x,y,n,m)=>x===n,(x,y,n,m)=>[0,y]],[(x,y,n,m)=>y===m,(x,y,n,m)=>[x,0]]],
+ kle:[[(x,y,n,m)=>x===n,(x,y,n,m)=>[0,y]],[(x,y,n,m)=>y===m,(x,y,n,m)=>[n-x,0]]],
+ sph:[[(x,y,n,m)=>x===0,(x,y,n,m)=>[y,0]],[(x,y,n,m)=>x===n,(x,y,n,m)=>[y,n]]]};
+const ARW={disk:[],cyl:[['L',1,1],['R',1,1]],mob:[['L',1,1],['R',-1,1]],tor:[['L',1,1],['R',1,1],['B',1,2],['T',1,2]],kle:[['L',1,1],['R',1,1],['B',1,2],['T',-1,2]],sph:[['L',1,1],['B',1,1],['R',1,2],['T',1,2]]};
+const ORI={disk:1,cyl:1,mob:0,tor:1,kle:0,sph:1};
+const GN={disk:'원판',cyl:'원기둥',mob:'뫼비우스의 띠',tor:'토러스',kle:'클라인의 병',sph:'구면'};
+function count(){const {n,m}=S1,W=2*n+1,H=2*m+1,par=Array.from({length:W*H},(_,i)=>i),id=(X,Y)=>Y*W+X;const f=i=>par[i]===i?i:(par[i]=f(par[i]));const un=(a,b)=>{a=f(a);b=f(b);if(a!==b)par[a]=b};
+  for(let X=0;X<W;X++)for(let Y=0;Y<H;Y++){if((X&1)&&(Y&1))continue;const x=X/2,y=Y/2;for(const [c,mp] of MAPS[S1.g])if(c(x,y,n,m)){const [a,b]=mp(x,y,n,m);un(id(X,Y),id(Math.round(a*2),Math.round(b*2)))}}
+  const vc=new Set,ec=new Map;for(let X=0;X<W;X++)for(let Y=0;Y<H;Y++){if(!(X&1)&&!(Y&1))vc.add(f(id(X,Y)));else if((X&1)!==(Y&1)){const r=f(id(X,Y));if(!ec.has(r))ec.set(r,{inc:0,ends:[]});const e=ec.get(r);
+      const cells=(X&1)?[[(X-1)/2,Y/2-1],[(X-1)/2,Y/2]]:[[X/2-1,(Y-1)/2],[X/2,(Y-1)/2]];cells.forEach(([i,j])=>{if(i>=0&&j>=0&&i<n&&j<m&&S1.cell[j*n+i]!==2)e.inc++});
+      e.ends=(X&1)?[f(id(X-1,Y)),f(id(X+1,Y))]:[f(id(X,Y-1)),f(id(X,Y+1))]}}
+  const diag=S1.cell.filter(c=>c===1).length,F=S1.cell.reduce((a,c)=>a+(c===0?1:c===1?2:0),0),V=vc.size,E=ec.size+diag;
+  const bp=new Map;const bf=x=>bp.get(x)===x?x:(bp.set(x,bf(bp.get(x))),bp.get(x));let dang=false;
+  const deg=new Map;for(const e of ec.values()){if(e.inc===0)dang=true;if(e.inc===1)e.ends.forEach(v=>deg.set(v,(deg.get(v)||0)+1));if(e.inc===1){e.ends.forEach(v=>{if(!bp.has(v))bp.set(v,v)});const a=bf(e.ends[0]),b=bf(e.ends[1]);if(a!==b)bp.set(a,b)}}
+  const comps=new Set([...bp.keys()].map(bf));for(const d of deg.values())if(d>2)dang=true;
+  /* 점 색 */
+  const cls=new Map;for(let X=0;X<W;X+=2)for(let Y=0;Y<H;Y+=2){const r=f(id(X,Y));if(!cls.has(r))cls.set(r,[]);cls.get(r).push([X/2,Y/2])}
+  return{V,E,F,chi:V-E+F,b:comps.size,dang,cls,f,id}}
+const PAL=['#B33A3A','#2E74B5','#C8961E','#3E8E5E','#7B4FA0','#D2691E','#008B8B','#C71585'];
+function draw1(){if(S1.g==='sph'&&S1.n!==S1.m){S1.m=S1.n;$('gm').value=S1.m;initCells()}
+  $('gno').textContent=S1.n;$('gmo').textContent=S1.m;const C=count();
+  const el=$('sq'),[W,H]=size(el),S=Math.min(W-80,H-80),cw=S/Math.max(S1.n,S1.m),sw=cw*S1.n,sh=cw*S1.m,ox=(W-sw)/2,oy=(H-sh)/2,X=x=>ox+x*cw,Y=y=>oy+sh-y*cw;
+  const ink=css('--ink'),mu=css('--mute'),nv=css('--navy'),gd=css('--gold');
+  let h=`<svg viewBox="0 0 ${W} ${H}">`;
+  for(let j=0;j<S1.m;j++)for(let i=0;i<S1.n;i++){const st=S1.cell[j*S1.n+i];h+=`<rect class="cell" data-c="${j*S1.n+i}" x="${X(i)}" y="${Y(j+1)}" width="${cw}" height="${cw}" fill="${st===2?'var(--bg)':'var(--pa)'}" opacity="${st===2?1:.55}" ${st===2?`stroke="${mu}" stroke-dasharray="4 3"`:''}/>`;if(st===1)h+=`<line x1="${X(i)}" y1="${Y(j)}" x2="${X(i+1)}" y2="${Y(j+1)}" stroke="${ink}" stroke-width="1.6" pointer-events="none"/>`;if(st===2)h+=`<text x="${X(i+.5)}" y="${Y(j+.5)+4}" text-anchor="middle" font-size="12" fill="${mu}" pointer-events="none">구멍</text>`}
+  for(let i=0;i<=S1.n;i++)h+=`<line x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(S1.m)}" stroke="${ink}" stroke-width="1.6" pointer-events="none"/>`;
+  for(let j=0;j<=S1.m;j++)h+=`<line x1="${X(0)}" y1="${Y(j)}" x2="${X(S1.n)}" y2="${Y(j)}" stroke="${ink}" stroke-width="1.6" pointer-events="none"/>`;
+  const glued=new Set(ARW[S1.g].map(a=>a[0]));
+  const side={L:[X(0),Y(0),X(0),Y(S1.m)],R:[X(S1.n),Y(0),X(S1.n),Y(S1.m)],B:[X(0),Y(0),X(S1.n),Y(0)],T:[X(0),Y(S1.m),X(S1.n),Y(S1.m)]};
+  for(const k of ['L','R','B','T'])if(!glued.has(k)){const s=side[k];h+=`<line x1="${s[0]}" y1="${s[1]}" x2="${s[2]}" y2="${s[3]}" stroke="${ink}" stroke-width="5" pointer-events="none"/>`}
+  ARW[S1.g].forEach(([k,dir,cnt])=>{let [x1,y1,x2,y2]=side[k];const off=k==='L'?[-16,0]:k==='R'?[16,0]:k==='B'?[0,16]:[0,-16];if(dir<0)[x1,y1,x2,y2]=[x2,y2,x1,y1];const col=cnt===1?nv:gd;const mx=(x1+x2)/2+off[0],my=(y1+y2)/2+off[1],dx=Math.sign(x2-x1),dy=Math.sign(y2-y1);
+    h+=`<line x1="${x1+off[0]}" y1="${y1+off[1]}" x2="${x2+off[0]}" y2="${y2+off[1]}" stroke="${col}" stroke-width="2.5" pointer-events="none"/>`;for(let i=0;i<cnt;i++){const cx=mx+dx*i*11,cy=my+dy*i*11;h+=`<path d="M${cx-dx*9-dy*7},${cy-dy*9-dx*7} L${cx},${cy} L${cx-dx*9+dy*7},${cy-dy*9+dx*7}" fill="none" stroke="${col}" stroke-width="2.5" pointer-events="none"/>`}});
+  let pi=0;for(const [r,pts] of C.cls){const col=pts.length>1?PAL[pi++%PAL.length]:mu;pts.forEach(([x,y])=>h+=`<circle cx="${X(x)}" cy="${Y(y)}" r="${pts.length>1?6:4}" fill="${col}" pointer-events="none"/>`)}
+  el.innerHTML=h+'</svg>';
+  el.querySelectorAll('.cell').forEach(r=>r.addEventListener('click',()=>{const c=+r.dataset.c;S1.cell[c]=(S1.cell[c]+1)%3;S1.why=S1.cell[c]===2?'cut':S1.cell[c]===0?'fill':'mesh';draw1()}));
+  $('nv').textContent=C.V;$('ne').textContent=C.E;$('nf').textContent=C.F;$('nx').textContent=mn(C.chi);
+  document.querySelectorAll('#gt button').forEach(b=>b.classList.toggle('on',b.dataset.g===S1.g));
+  const ori=ORI[S1.g];let name;
+  if(C.dang)name='곡면이 아님 (도려낸 칸끼리 맞닿음)';
+  else if(ori){const g=(2-C.chi-C.b)/2;name=g===0&&C.b===0?'구면':g===0&&C.b===1?'원판':g===0&&C.b===2?'원기둥 (구멍 뚫린 띠)':g===1&&C.b===0?'토러스':`종수 ${g}, 테두리 ${C.b}개인 곡면`}
+  else{const c=2-C.chi-C.b;name=c===1&&C.b===1?'뫼비우스의 띠':c===2&&C.b===0?'클라인의 병':`십자모 ${c}개, 테두리 ${C.b}개인 곡면`}
+  $('t1').innerHTML=`<tbody><tr><td style="text-align:left">테두리</td><td>${C.b}개</td></tr><tr><td style="text-align:left">방향(안과 밖)</td><td>${ori?'정할 수 있다':'정할 수 없다'}</td></tr><tr><td style="text-align:left">센 결과로 본 곡면</td><td>${name}</td></tr></tbody>`;
+  let t;const same=S1.prev&&S1.prev.g===S1.g;
+  if(S1.why==='cut')t=`칸 하나를 도려내자 면이 하나 줄어 V − E + F가 <b>${jo(C.chi,'으로','로')}</b> 1 줄었습니다. 그물을 바꾸는 것이 아니라 구멍이 값을 바꿉니다.`;
+  else if(same&&(S1.why==='mesh'||S1.why==='size'||S1.why==='fill'&&S1.prev.chi===C.chi)&&S1.prev.chi===C.chi)t=`V, E, F는 ${S1.prev.V}, ${S1.prev.E}, ${S1.prev.F}에서 ${C.V}, ${C.E}, ${jo(C.F,'으로','로')} 바뀌었는데, V − E + F는 그대로 <b>${mn(C.chi)}</b>입니다. 그물을 어떻게 짜도 값은 같습니다.`;
+  else t=`${GN[S1.g]}의 그물입니다. V − E + F = ${C.V} − ${C.E} + ${C.F} = <b>${mn(C.chi)}</b>. 칸 수를 바꾸거나 칸을 눌러 대각선을 그어 보세요.`;
+  if(!S1.why&&(S1.g==='kle'||S1.g==='tor'))t+=` 토러스와 클라인의 병은 둘 다 0입니다. 숫자만으로는 둘을 가르지 못하고, 방향을 정할 수 있는지가 가릅니다.`;
+  if(C.dang)t+=' 다만 도려낸 칸끼리 변이나 꼭짓점을 맞대고 있어, 지금 도형은 그 자리에서 곡면이 아닙니다. 셈은 그대로 맞지만 곡면의 이름은 붙이지 않습니다.';
+  $('st1').innerHTML=t;S1.prev={g:S1.g,V:C.V,E:C.E,F:C.F,chi:C.chi}}
+document.querySelectorAll('#gt button').forEach(b=>b.addEventListener('click',()=>{S1.g=b.dataset.g;if(S1.g==='sph'){S1.m=S1.n;$('gm').value=S1.m}initCells();S1.why='';S1.prev=null;draw1()}));
+$('gn').addEventListener('input',()=>{S1.n=+$('gn').value;if(S1.g==='sph'){S1.m=S1.n;$('gm').value=S1.m}initCells();S1.why='size';draw1()});
+$('gm').addEventListener('input',()=>{S1.m=+$('gm').value;if(S1.g==='sph'){S1.n=S1.m;$('gn').value=S1.n}initCells();S1.why='size';draw1()});
+$('diagall').addEventListener('click',()=>{S1.cell=S1.cell.map(c=>c===2?2:1);S1.why='mesh';draw1()});
+$('clean').addEventListener('click',()=>{initCells();S1.why='mesh';draw1()});
+/* 3차원 보기 */
+function View(cv,draw){const V={yaw:-0.5,pitch:0.6,cv,draw};let drag=null;
+  cv.parentElement.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,V.yaw,V.pitch];cv.parentElement.setPointerCapture(e.pointerId);cv.parentElement.style.cursor='grabbing'});
+  cv.parentElement.addEventListener('pointermove',e=>{if(!drag)return;V.yaw=drag[2]+(e.clientX-drag[0])*0.01;V.pitch=Math.max(-1.5,Math.min(1.5,drag[3]+(e.clientY-drag[1])*0.01));draw()});
+  const up=()=>{drag=null;cv.parentElement.style.cursor=''};cv.parentElement.addEventListener('pointerup',up);cv.parentElement.addEventListener('pointercancel',up);
+  V.prep=()=>{const r=cv.parentElement.getBoundingClientRect(),dpr=window.devicePixelRatio||1;cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,r.width,r.height);V.W=r.width;V.H=r.height;V.sc=Math.min(r.width,r.height)*0.36;return g};
+  V.tf=p=>{const ca=Math.cos(V.yaw),sa=Math.sin(V.yaw),cb=Math.cos(V.pitch),sb=Math.sin(V.pitch);const x1=p[0]*ca-p[1]*sa,y1=p[0]*sa+p[1]*ca,z1=p[2];const y2=y1*cb-z1*sb,z2=y1*sb+z1*cb;return[V.W/2+x1*V.sc,V.H/2-z2*V.sc,y2]};
+  return V}
+function render(V,g,items){/* items: {p, front:[r,g,b], back:[r,g,b]} */
+  const L=[0.3,-0.5,0.8];const arr=items.map(q=>{const v=q.p.map(V.tf);const d=(v[0][2]+v[1][2]+v[2][2]+v[3][2])/4;return{q,v,d}});arr.sort((x,y)=>y.d-x.d);
+  for(const {q,v} of arr){const ax=v[1][0]-v[0][0],ay=v[1][1]-v[0][1],bx=v[3][0]-v[0][0],by=v[3][1]-v[0][1];const cz=ax*by-ay*bx;const front=cz<0;
+    const w=[q.p[1][0]-q.p[0][0],q.p[1][1]-q.p[0][1],q.p[1][2]-q.p[0][2]],u=[q.p[3][0]-q.p[0][0],q.p[3][1]-q.p[0][1],q.p[3][2]-q.p[0][2]];const n=[w[1]*u[2]-w[2]*u[1],w[2]*u[0]-w[0]*u[2],w[0]*u[1]-w[1]*u[0]],nl=Math.hypot(...n)||1;const lit=0.72+0.28*Math.abs((n[0]*L[0]+n[1]*L[1]+n[2]*L[2])/nl);
+    const c=q.col?q.col(front):(front?q.front:q.back);g.fillStyle=rgb(c,lit);g.strokeStyle=rgb(c,lit*0.97);g.lineWidth=0.6;g.beginPath();v.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();g.stroke()}}
+
+/* 실험 둘 */
+function draw2(){const g=+$('hg').value,b=+$('hb').value;$('hgo').textContent=g;$('hbo').textContent=b;
+  const el=$('sil'),[W,H]=size(el),cx=W/2,cy=H/2,rw=Math.min(W*0.42,90+g*55),rh=Math.min(H*0.38,80);
+  const ink=css('--ink'),mu=css('--mute');let h=`<svg viewBox="0 0 ${W} ${H}"><ellipse cx="${cx}" cy="${cy}" rx="${rw}" ry="${rh}" fill="var(--pa)" stroke="${ink}" stroke-width="2.5"/>`;
+  for(let i=0;i<g;i++){const x=cx-rw+rw*2*(i+1)/(g+1);h+=`<path d="M${x-34},${cy-8} Q${x},${cy+22} ${x+34},${cy-8}" fill="none" stroke="${ink}" stroke-width="2.5"/><path d="M${x-24},${cy+3} Q${x},${cy-14} ${x+24},${cy+3}" fill="var(--bg)" stroke="${ink}" stroke-width="2.5"/>`}
+  for(let i=0;i<b;i++){const x=cx-rw*0.6+rw*1.2*(i+0.5)/Math.max(b,1),y=cy+rh*0.55;h+=`<ellipse cx="${x}" cy="${y}" rx="14" ry="7" fill="var(--bg)" stroke="${css('--red')}" stroke-width="2" stroke-dasharray="4 3"/>`}
+  el.innerHTML=h+'</svg>';
+  let x=2,rows=[['구면에서 시작','','2']];
+  for(let i=1;i<=g;i++){x-=2;rows.push([`손잡이 ${i}: 원판 두 개 도려내기`,'−1 − 1',''],[`　관(구멍 뚫린 띠) 붙이기`,'+0',''],[`　이음매 테두리 두 개 한 번씩 빼기`,'−0 − 0',String(x).replace('-','−')])}
+  for(let i=1;i<=b;i++){x-=1;rows.push([`원판 ${i} 도려내기`,'−1',String(x).replace('-','−')])}
+  $('t2').innerHTML='<thead><tr><th style="text-align:left">단계</th><th>바뀌는 값</th><th>χ</th></tr></thead><tbody>'+rows.map(r=>`<tr><td style="text-align:left">${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td></tr>`).join('')+'</tbody>';
+  const nm=g===0&&b===0?'구면':g===1&&b===0?'토러스':g===0&&b===1?'원판':g===0&&b===2?'구멍 뚫린 띠(원기둥)':g===1&&b===2?'원판 두 개를 도려낸 토러스(그림 4.4)':`종수 ${g}, 테두리 ${b}개인 곡면`;
+  $('st2').innerHTML=`${nm}: χ = 2 − 2×${g} − ${b} = <b>${String(2-2*g-b).replace('-','−')}</b>. 손잡이 하나는 도려낸 원판 두 개 몫인 2를, 원판 하나는 1을 줄입니다. `+(b===0?'테두리 없이 닫힌, 방향을 정할 수 있는 곡면은 이렇게 χ 하나로 완전히 분류됩니다(χ = 2 − 2g).':'테두리가 있으면 종수와 테두리 개수가 함께 모양을 정하고, χ는 그 결과로 정해집니다.')}
+$('hg').addEventListener('input',draw2);$('hb').addEventListener('input',draw2);
+/* 실험 셋 */
+const V3=View($('cv3'),draw3);const RT=1,rt=0.42;
+const TOR=(th,ph)=>[(RT+rt*Math.cos(ph))*Math.cos(th),(RT+rt*Math.cos(ph))*Math.sin(th),rt*Math.sin(ph)];
+const SPH=(u,v)=>[Math.sin(v)*Math.cos(u),Math.sin(v)*Math.sin(u),Math.cos(v)];
+let L3='s',PR=0,an3=null,DONE=false;
+function loopPts(){const pts=[],M=160;for(let i=0;i<=M;i++){const s=2*Math.PI*i/M;
+  if(L3==='s'){const a=1.9*(1-PR)+0.0001;pts.push([SPH(s,a),SPH(s,a)])}
+  else if(L3==='ts'){const r=0.55*(1-PR)+0.0001,th=0.7+r*Math.cos(s),ph=-0.4+r*Math.sin(s);pts.push([TOR(th,ph),[Math.cos(ph)*Math.cos(th),Math.cos(ph)*Math.sin(th),Math.sin(ph)]])}
+  else if(L3==='tl'){const ph=Math.PI*0.15+PR*Math.PI*0.85;pts.push([TOR(s,ph),[Math.cos(ph)*Math.cos(s),Math.cos(ph)*Math.sin(s),Math.sin(ph)]])}
+  else{const th=0.7+PR*0.9;pts.push([TOR(th,s),[Math.cos(s)*Math.cos(th),Math.cos(s)*Math.sin(th),Math.sin(s)]])}}return pts}
+function loopLen(p){let L=0;for(let i=1;i<p.length;i++)L+=Math.hypot(p[i][0][0]-p[i-1][0][0],p[i][0][1]-p[i-1][0][1],p[i][0][2]-p[i-1][0][2]);return L}
+function draw3(){const g=V3.prep(),A=hex(css('--pa')),Q=[];const sph=L3==='s',N1=sph?48:72,N2=sph?24:28;
+  for(let i=0;i<N1;i++)for(let j=0;j<N2;j++){const u0=2*Math.PI*i/N1,u1=2*Math.PI*(i+1)/N1;let p;if(sph){const v0=Math.PI*j/N2,v1=Math.PI*(j+1)/N2;p=[SPH(u0,v0),SPH(u1,v0),SPH(u1,v1),SPH(u0,v1)]}else{const v0=2*Math.PI*j/N2,v1=2*Math.PI*(j+1)/N2;p=[TOR(u0,v0),TOR(u1,v0),TOR(u1,v1),TOR(u0,v1)]}Q.push({p,front:A,back:A})}
+  render(V3,g,Q);
+  const pts=loopPts(),rd=css('--red');const ca=Math.cos(V3.yaw),sa=Math.sin(V3.yaw),cb=Math.cos(V3.pitch),sb=Math.sin(V3.pitch);const dep=n=>{const y1=n[0]*sa+n[1]*ca;return y1*cb-n[2]*sb};
+  g.lineCap='round';for(let i=1;i<pts.length;i++){const a=V3.tf(pts[i-1][0]),b=V3.tf(pts[i][0]),vis=dep(pts[i][1])<0.05;g.strokeStyle=rd;g.globalAlpha=vis?1:0.25;g.lineWidth=vis?4:2;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}g.globalAlpha=1;
+  if(L3!=='tm'&&L3!=='tl'&&PR>=0.999){const c=V3.tf(pts[0][0]);g.fillStyle=rd;g.beginPath();g.arc(c[0],c[1],5,0,7);g.fill()}
+  document.querySelectorAll('#ls button').forEach(b=>b.classList.toggle('on',b.dataset.l===L3));
+  const len=loopLen(pts);let t;
+  if(!PR)t=L3==='s'?'구면 위의 고리입니다. ‘오므려 보기’를 눌러 표면을 따라 미끄러뜨려 보세요.':L3==='ts'?'토러스 위의 작은 고리입니다. 구멍을 감고 있지 않습니다.':L3==='tl'?'토러스 한가운데 구멍을 감고 도는 고리입니다.':'토러스의 관을 한 바퀴 감는 고리입니다.';
+  else if(!DONE)t=`오므리는 중… 고리 길이 ${len.toFixed(2)}`;
+  else if(L3==='s')t='고리가 표면을 따라 미끄러져 <b>한 점으로 오므라들었습니다</b>. 구면에서는 어디에 어떤 고리를 그려도 이렇게 됩니다. 올가미에 아무것도 걸리지 않는 닫힌 곡면은 구면뿐입니다.';
+  else if(L3==='ts')t='구멍을 감지 않는 고리는 토러스 위에서도 <b>한 점으로 오므라듭니다</b>.';
+  else t=`고리 길이가 ${len.toFixed(2)}에서 더 줄지 않습니다. ${L3==='tl'?'가운데 구멍을 감고 도는':'관을 감는'} 고리는 아무리 움직여도 <b>구멍에 걸립니다</b>. 고리는 곡면의 구멍을 감지하는 탐지기입니다. 푸앵카레는 이 판별법이 3차원에서도 통하는지 물었고, 페렐만이 ‘그렇다’고 답했습니다.`;
+  $('st3').innerHTML=t}
+function shrink(){if(an3)cancelAnimationFrame(an3);PR=0;DONE=false;const t0=performance.now();const st=n=>{PR=Math.min(1,(n-t0)/2500);draw3();if(PR<1)an3=requestAnimationFrame(st);else{an3=null;DONE=true;draw3()}};an3=requestAnimationFrame(st)}
+$('shrink').addEventListener('click',shrink);$('sreset').addEventListener('click',()=>{if(an3)cancelAnimationFrame(an3);an3=null;PR=0;DONE=false;draw3()});
+document.querySelectorAll('#ls button').forEach(b=>b.addEventListener('click',()=>{if(an3)cancelAnimationFrame(an3);an3=null;L3=b.dataset.l;PR=0;DONE=false;draw3()}));
+
+const ro=new ResizeObserver(()=>{draw1();draw2();draw3()});[$('sq'),$('sil'),$('f3')].forEach(e=>ro.observe(e));
+new MutationObserver(()=>{draw1();draw2();draw3()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+initCells();draw1();draw2();draw3();
+}
+</script>
+</body>
+</html>

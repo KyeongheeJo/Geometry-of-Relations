@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>형태가 증언하다</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 강의실 실험대. 차분하고 정확하게, 숫자는 책과 같게.
+   IDEA: 고리는 사건의 흔적이고, 구멍이 없다는 것은 증명이 되며, 막대 길이가 자라는 속도가 차원을 말한다.
+   COLOUR: 짙은 파랑 #1F4E79, 빨강 #B33A3A(고리·빈틈), 금색 #C8961E, 초록 #3E8E5E, HA·NA·M 분절은 빨강·파랑·초록. Noto Sans KR. 820px 아래에서 세로로. */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#1d2430;--mute:#5d6672;--rule:#d9dee5;--navy:#1F4E79;--blue:#2E74B5;--red:#B33A3A;--grn:#3E8E5E;--gold:#C8961E;--panel:#f6f7f9;--pa:#bcd6ee;--pb:#f0d79a;--hi:#fdf1d8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--grn:#7cc49a;--gold:#e2b84f;--panel:#1a1e23;--pa:#4f7396;--pb:#8a7337;--hi:#3a3020}}
+:root[data-theme=dark]{--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--grn:#7cc49a;--gold:#e2b84f;--panel:#1a1e23;--pa:#4f7396;--pb:#8a7337;--hi:#3a3020}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h2.sec{font-size:clamp(20px,2.4vw,26px);margin:36px 0 6px;color:var(--navy)}
+.lede{color:var(--mute);max-width:76ch;margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;margin-top:16px;align-items:start}
+.card{background:var(--panel);border-radius:10px;padding:14px}
+.card h3{font-size:15px;margin:0 0 4px;color:var(--navy)}
+.card p{font-size:13px;color:var(--mute);margin:0 0 6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on,button.main{background:var(--navy);border-color:var(--navy);color:var(--bg);font-weight:700}
+button.sm{min-height:36px;min-width:36px;padding:0 8px}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+label.rg{display:block;font-weight:500;font-size:15px;margin-top:8px}
+label.rg output{float:right;color:var(--navy);font-weight:700}
+input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
+.fig{position:relative;height:420px;touch-action:none;cursor:grab}.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.fig .hint{position:absolute;left:8px;bottom:6px;font-size:12px;color:var(--mute);pointer-events:none}
+.sq{position:relative;height:380px}.sq>svg{position:absolute;inset:0;width:100%;height:100%}
+.pres{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.pres button{min-height:40px;font-size:14px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin-top:8px}
+.tbl th,.tbl td{padding:6px 6px;border-bottom:1px solid var(--rule);text-align:center}
+.tbl th{font-size:12.5px;color:var(--mute);font-weight:500}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.status{margin-top:12px;padding:12px 14px;border-left:4px solid var(--navy);background:var(--bg);font-size:15px}
+.pad{display:grid;grid-template-columns:repeat(3,52px);gap:6px;justify-content:start;margin-top:10px}
+.pad button{min-width:52px;padding:0}
+.note{color:var(--mute);font-size:13px;margin-top:22px;max-width:86ch}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.fig{height:340px}.sq{height:320px}}
+.sq2{position:relative;height:420px}.sq2>svg{position:absolute;inset:0;width:100%;height:100%}
+.pane{position:relative;height:420px;touch-action:none}.pane>svg,.pane>canvas{position:absolute;inset:0;width:100%;height:100%}
+.chart{position:relative;height:260px}.chart>svg{position:absolute;inset:0;width:100%;height:100%}
+.sil{position:relative;height:230px}.sil>svg{position:absolute;inset:0;width:100%;height:100%}
+.big{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--navy)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.num{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;text-align:center}
+.num b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.num span{font-size:12.5px;color:var(--mute)}
+.cell{cursor:pointer}
+@media(max-width:820px){.sq2{height:340px}}
+</style>
+</head>
+<body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
+<main class="band">
+<h1>형태가 증언하다</h1>
+<p class="lede">『관계의 기하학』 8장의 실험대입니다. 유전자 교환이 계통수에 고리를 뚫는 모습, 좌표 없이 연결 관계만으로 ‘빠진 곳이 없다’를 확인하는 법, 그리고 막대 길이의 합이 자라는 속도로 점들이 실제로 몇 차원 위에 놓였는지 재는 법을 확인합니다.</p>
+
+<h2 class="sec">실험 하나 · 계통수에 뚫린 구멍 (그림 8.3)</h2>
+<p class="lede">바이러스마다 분절이 셋(HA, NA, M) 있습니다. 두 바이러스를 차례로 누르고 ‘유전자 교환’을 누르면, HA와 M은 첫째에게서, NA는 둘째에게서 물려받은 자손이 생깁니다.</p>
+<div class="two">
+  <div class="card"><div class="pane" id="ph"></div></div>
+  <div class="card">
+    <div class="btns" style="margin-top:0"><button class="main" id="reas" disabled>유전자 교환</button><button id="clr1">처음 나무로</button></div>
+    <h3 style="margin-top:12px">무엇으로 계통을 그릴까</h3>
+    <div class="pres" id="vw"><button data-v="all">세 분절 모두</button><button data-v="0">HA만</button><button data-v="1">NA만</button><button data-v="2">M만</button></div>
+    <div class="nums"><div class="num"><b id="pv">—</b><span>점</span></div><div class="num"><b id="pe">—</b><span>선</span></div><div class="num"><b id="pc">—</b><span>덩어리</span></div><div class="num"><b id="pb" style="color:var(--red)">—</b><span>고리 수</span></div></div>
+    <div class="status" id="st1" aria-live="polite"></div>
+  </div>
+</div>
+
+<h2 class="sec">실험 둘 · 빈틈이 없다는 것을 좌표 없이 증명하기</h2>
+<p class="lede">정사각형 땅의 테두리에 울타리 센서가 늘어서 있고, 안쪽에 센서를 흩뿌렸습니다. 센서는 자기 둘레 감지 반경 안만 봅니다. 센서들이 아는 것은 서로 통신이 닿는지뿐입니다. 그 연결 관계로 만든 단순복합체에 구멍이 없으면, 땅 전체가 덮였다고 증명할 수 있습니다. 센서를 끌어 옮기거나 빈 곳을 눌러 더해 보세요.</p>
+<div class="two">
+  <div class="card"><div class="pane" id="sn"></div></div>
+  <div class="card">
+    <label class="rg" for="rs">감지 반경 <output id="rso"></output></label><input id="rs" type="range" min="0.06" max="0.2" step="0.005" value="0.12">
+    <label class="rg" for="ni">안쪽 센서 수 <output id="nio"></output></label><input id="ni" type="range" min="0" max="150" step="1" value="30">
+    <h3 style="margin-top:10px">통신 거리</h3>
+    <div class="pres" id="rr"><button data-r="1.7320508">감지 반경 × √3 (증명 조건)</button><button data-r="2.2">감지 반경 × 2.2 (조건 어김)</button></div>
+    <div class="pres" style="margin-top:8px"><button id="rnd">새로 흩뿌리기</button><button id="fill">빈 곳 메우기</button><button id="lat">조건을 어긴 예</button><button id="del" >누르면 지우기: 끔</button></div>
+    <div class="nums"><div class="num"><b id="sb" style="color:var(--red)">—</b><span>연결로 찾은 구멍</span></div><div class="num"><b id="su">—</b><span>실제로 비는 넓이</span></div><div class="num"><b id="se">—</b><span>통신 선</span></div><div class="num"><b id="st">—</b><span>칠한 삼각형</span></div></div>
+    <div class="status" id="st2" aria-live="polite"></div>
+  </div>
+</div>
+
+<h2 class="sec">실험 셋 · 막대 길이의 합으로 차원 재기 (그림 8.4)</h2>
+<p class="lede">좌표가 10개인 공간에 실(나선), 종이(휘어진 곡면), 덩어리(정육면체)를 비스듬히 숨기고 점을 뿌립니다. 점을 두 배씩 늘리며 0차원 막대의 길이 합을 재면, 그 합이 자라는 속도에서 형태의 차원이 나옵니다.</p>
+<div class="two">
+  <div class="card"><div class="chart" id="ch3"></div><table class="tbl" id="t3"></table></div>
+  <div class="card">
+    <div class="pres" id="sh"><button data-s="1">실 (나선)</button><button data-s="2">종이 (휘어진 곡면)</button><button data-s="3">덩어리 (정육면체)</button></div>
+    <div class="btns"><button class="main" id="go3">점을 늘려 가며 재기</button></div>
+    <div class="nums" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="num"><b id="d3s">—</b><span>기울기</span></div><div class="num"><b id="d3d" style="color:var(--red)">—</b><span>잰 차원</span></div></div>
+    <div class="status" id="st3" aria-live="polite"></div>
+  </div>
+</div>
+
+<p class="note">실험 하나의 계통수와 교환은 설명을 위한 장난감 예입니다. 고리 수는 계통 그림을 선으로 이은 그래프의 1차원 구멍 수(선 − 점 + 덩어리)입니다. 연구진(책의 미주 25)은 실제 유전체 서열 사이의 거리로 지속 호몰로지를 계산했고, 부모가 셋인 교환이 남기는 2차원 빈 방도 그렇게 찾았습니다. 이 페이지는 그 계산을 흉내 내지 않습니다.<br>
+실험 둘은 드 실바와 그리스트(미주 28)의 생각을 단순하게 옮긴 것입니다. 통신이 닿는 두 센서를 선으로, 셋이 서로 닿으면 삼각형을 칠해 단순복합체를 만들고, 그 1차원 구멍 수를 셉니다. 통신 거리가 감지 반경의 √3배 이하이면 칠한 삼각형은 세 센서의 감지 범위 안에 들어가므로, 울타리 안이 칠한 삼각형으로 메워지면(구멍 0) 땅 전체가 덮인 것입니다. 실제 정리는 울타리를 기준으로 한 상대 호몰로지로 쓰이며 몇 가지 조건이 더 붙습니다. 구멍이 있다고 해서 반드시 빈틈이 있는 것은 아닙니다(헛경보). 센서 자리는 무작위로 뽑은 실험용 자료입니다.<br>
+실험 셋의 0차원 막대 길이 합은 가장 가까운 점끼리 잇는 최소 신장 나무의 길이와 같습니다. 점 n개로 잰 길이 합이 n^((d−1)/d)에 비례해 자라므로, 로그 그래프의 기울기 s에서 d = 1/(1 − s)로 차원을 읽습니다. 점은 실행할 때마다 새로 뽑습니다. 책의 그림 8.4(사람의 글 중앙값 9.5, 기계의 글은 평균 1.5 낮음)는 실제 문장 임베딩으로 잰 값이며, 이 페이지는 그것을 흉내 내지 않습니다.</p>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function size(el){const r=el.getBoundingClientRect();return[Math.max(260,r.width),Math.max(200,r.height)]}
+function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+const f2=v=>v.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+/* 실험 하나 */
+const SEG=['HA','NA','M'],SC=['--red','--blue','--grn'];
+let NODES=[],SEL=[],VIEW='all',NREAS=0;
+function init1(){NODES=[{x:.5,y:0,par:null,lab:'조상'},{x:.27,y:1,par:[0,0,0],lab:'가'},{x:.73,y:1,par:[0,0,0],lab:'나'},{x:.13,y:2,par:[1,1,1],lab:'A'},{x:.40,y:2,par:[1,1,1],lab:'B'},{x:.60,y:2,par:[2,2,2],lab:'C'},{x:.87,y:2,par:[2,2,2],lab:'D'}];SEL=[];NREAS=0;draw1()}
+function edges(v){const set=new Map;NODES.forEach((n,i)=>{if(!n.par)return;const ps=v==='all'?[0,1,2]:[+v];ps.forEach(s=>{const p=n.par[s],k=Math.min(i,p)+'-'+Math.max(i,p);if(!set.has(k))set.set(k,{a:i,b:p,segs:[]});set.get(k).segs.push(s)})});return [...set.values()]}
+function betti(E){const par=NODES.map((_,i)=>i),f=i=>par[i]===i?i:(par[i]=f(par[i]));E.forEach(e=>{const a=f(e.a),b=f(e.b);if(a!==b)par[a]=b});const C=new Set(NODES.map((_,i)=>f(i))).size;return{V:NODES.length,E:E.length,C,b1:E.length-NODES.length+C}}
+function cyclePath(){if(VIEW!=='all'||!NREAS)return null;const c=NODES.length-1,n=NODES[c],A=n.par[0],B=n.par[1];if(A===B)return null;const E=edges('all'),adj=NODES.map(()=>[]);E.forEach(e=>{if(e.a===c||e.b===c)return;adj[e.a].push(e.b);adj[e.b].push(e.a)});
+  const prev=new Array(NODES.length).fill(-1),q=[A];prev[A]=A;while(q.length){const u=q.shift();if(u===B)break;adj[u].forEach(w=>{if(prev[w]<0){prev[w]=u;q.push(w)}})}if(prev[B]<0)return null;const path=[B];while(path[path.length-1]!==A)path.push(prev[path[path.length-1]]);return [c,...path,c]}
+function draw1(){const el=$('ph'),[W,H]=size(el),maxy=Math.max(...NODES.map(n=>n.y)),X=x=>30+x*(W-60),Y=y=>36+y*(H-80)/Math.max(3,maxy);
+  const E=edges(VIEW),B=betti(E),ink=css('--ink'),mu=css('--mute'),gd=css('--gold'),rd=css('--red');let h=`<svg viewBox="0 0 ${W} ${H}">`;
+  const cyc=cyclePath();if(cyc)h+=`<polyline points="${cyc.map(i=>X(NODES[i].x)+','+Y(NODES[i].y)).join(' ')}" fill="none" stroke="${rd}" stroke-width="12" opacity=".18" stroke-linejoin="round"/>`;
+  E.forEach(e=>{const a=NODES[e.a],b=NODES[e.b],x1=X(a.x),y1=Y(a.y),x2=X(b.x),y2=Y(b.y),L=Math.hypot(x2-x1,y2-y1)||1,nx=-(y2-y1)/L,ny=(x2-x1)/L;e.segs.forEach((s,k)=>{const o=(k-(e.segs.length-1)/2)*4;h+=`<line x1="${x1+nx*o}" y1="${y1+ny*o}" x2="${x2+nx*o}" y2="${y2+ny*o}" stroke="${css(SC[s])}" stroke-width="2.6"/>`})});
+  NODES.forEach((n,i)=>{const s=SEL.indexOf(i);h+=`<g data-n="${i}" style="cursor:pointer"><circle cx="${X(n.x)}" cy="${Y(n.y)}" r="17" fill="var(--bg)" stroke="${s>=0?gd:ink}" stroke-width="${s>=0?4:1.8}"/><text x="${X(n.x)}" y="${Y(n.y)+5}" text-anchor="middle" font-size="${n.lab.length>2?11:14}" font-weight="700" fill="${ink}" pointer-events="none">${n.lab}</text>${s>=0?`<text x="${X(n.x)+20}" y="${Y(n.y)-14}" font-size="12" font-weight="700" fill="${gd}">${s+1}</text>`:''}</g>`});
+  h+=`<text x="${W-8}" y="${H-8}" text-anchor="end" font-size="11" fill="${mu}">아래로 갈수록 나중 세대</text>`;
+  [0,1,2].forEach(s=>h+=`<line x1="10" x2="28" y1="${14+s*0}" y2="${14}" stroke="none"/>`);
+  h+=SEG.map((s,i)=>`<line x1="${12+i*58}" x2="${30+i*58}" y1="14" y2="14" stroke="${css(SC[i])}" stroke-width="3"/><text x="${34+i*58}" y="18" font-size="12" fill="${mu}">${s}</text>`).join('');
+  el.innerHTML=h+'</svg>';
+  el.querySelectorAll('[data-n]').forEach(g=>g.addEventListener('click',()=>{const i=+g.dataset.n;const k=SEL.indexOf(i);if(k>=0)SEL.splice(k,1);else{SEL.push(i);if(SEL.length>2)SEL.shift()}draw1()}));
+  $('pv').textContent=B.V;$('pe').textContent=B.E;$('pc').textContent=B.C;$('pb').textContent=B.b1;$('reas').disabled=SEL.length!==2;
+  document.querySelectorAll('#vw button').forEach(b=>b.classList.toggle('on',b.dataset.v===VIEW));
+  let t;if(SEL.length===1)t=`첫째로 ${NODES[SEL[0]].lab}, 이제 짝이 될 바이러스를 하나 더 고르세요.`;
+  else if(SEL.length===2)t=`첫째 ${NODES[SEL[0]].lab}, 둘째 ${NODES[SEL[1]].lab}. ‘유전자 교환’을 누르면 HA와 M은 첫째에게서, NA는 둘째에게서 물려받은 자손이 생깁니다.`;
+  else if(!NREAS)t='지금은 나무입니다. 갈라진 가지는 다시 만나지 않으므로, 왔던 길을 되짚지 않고 제자리로 돌아오는 산책(오므라들지 않는 고리)이 없습니다. 두 바이러스를 골라 보세요.';
+  else if(VIEW==='all')t=`교환 ${NREAS}번, 고리 <b>${B.b1}개</b>. 자손에서 한쪽 부모의 가지로 나가 다른 쪽 부모의 가지로 돌아오는 산책(옅은 빨간 띠)이 생겼습니다. 유전자 교환은 계통수에 1차원 구멍을 뚫는 사건이고, 구멍의 개수는 교환이 적어도 몇 번 일어났는지를 알려 줍니다.`;
+  else t=`${SEG[+VIEW]}만 따라 그리면 자손마다 ${SEG[+VIEW]}를 물려준 부모가 하나뿐이라 다시 나무가 됩니다. 고리는 <b>${B.b1}개</b>입니다. 분절 하나하나의 눈으로 보면 진화는 정말 나무이고, 여러 분절을 함께 볼 때 비로소 구멍이 드러납니다.`;
+  $('st1').innerHTML=t}
+$('reas').addEventListener('click',()=>{if(SEL.length!==2)return;const [a,b]=SEL,A=NODES[a],Bn=NODES[b],y=Math.max(A.y,Bn.y)+1;let x=(A.x+Bn.x)/2;while(NODES.some(n=>n.y===y&&Math.abs(n.x-x)<0.07))x+=0.09;if(x>0.97)x-=0.5;
+  NREAS++;NODES.push({x,y,par:[a,b,a],lab:'교'+NREAS});SEL=[];VIEW='all';draw1()});
+$('clr1').addEventListener('click',init1);
+document.querySelectorAll('#vw button').forEach(b=>b.addEventListener('click',()=>{VIEW=b.dataset.v;draw1()}));
+
+/* 실험 둘 */
+let INN=[],RATIO=Math.sqrt(3),DEL=false,sr=rng(808);
+function scatter(){const n=+$('ni').value;INN=Array.from({length:n},()=>[0.06+0.88*sr(),0.06+0.88*sr()])}
+function fence(rc){const k=Math.ceil(1/(rc*0.9)),F=[];for(let i=0;i<k;i++){const t=i/k;F.push([t,0],[1,t],[1-t,1],[0,1-t])}return F}
+function rankZ2(cols,rows){const W=Math.ceil(rows/32),piv=new Map;let r=0;for(const c of cols){const v=new Uint32Array(W);c.forEach(i=>v[i>>5]^=1<<(i&31));for(;;){let low=-1;for(let w=W-1;w>=0;w--)if(v[w]){low=w*32+31-Math.clz32(v[w]);break}if(low<0)break;const p=piv.get(low);if(!p){piv.set(low,v);r++;break}for(let w=0;w<W;w++)v[w]^=p[w]}}return r}
+let SN={};
+function comp2(){const rs=+$('rs').value,rc=rs*RATIO,P=[...fence(rc),...INN],n=P.length,d=(i,j)=>Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1]);
+  const E=[],eid=new Map;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(d(i,j)<=rc){eid.set(i*1000+j,E.length);E.push([i,j])}
+  const T=[];for(const [i,j] of E)for(let k=j+1;k<n;k++)if(eid.has(i*1000+k)&&eid.has(j*1000+k))T.push([i,j,k]);
+  const r1=rankZ2(E,n),r2=rankZ2(T.map(([i,j,k])=>[eid.get(i*1000+j),eid.get(i*1000+k),eid.get(j*1000+k)]),E.length),b1=E.length-r1-r2;
+  const G=120;let un=0;const cells=[];for(let a=0;a<G;a++)for(let b=0;b<G;b++){const x=(a+.5)/G,y=(b+.5)/G;let ok=false;for(const p of P)if((p[0]-x)**2+(p[1]-y)**2<=rs*rs){ok=true;break}if(!ok){un++;cells.push([a,b])}}
+  SN={rs,rc,P,E,T,b1,un:un/(G*G),cells,G,nf:P.length-INN.length}}
+function draw2(){comp2();const el=$('sn'),[W,H]=size(el),S=Math.min(W,H)-40,ox=(W-S)/2,oy=(H-S)/2,X=x=>ox+x*S,Y=y=>oy+(1-y)*S;
+  const {rs,rc,P,E,T,b1,un,cells,G,nf}=SN,ink=css('--ink'),mu=css('--mute');
+  let h=`<svg viewBox="0 0 ${W} ${H}"><defs><clipPath id="sqc"><rect x="${ox}" y="${oy}" width="${S}" height="${S}"/></clipPath></defs><rect x="${ox}" y="${oy}" width="${S}" height="${S}" fill="none" stroke="${mu}"/><g clip-path="url(#sqc)">`;
+  P.forEach(p=>h+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${rs*S}" fill="var(--blue)" opacity=".10"/>`);
+  T.forEach(([i,j,k])=>h+=`<polygon points="${[i,j,k].map(q=>X(P[q][0])+','+Y(P[q][1])).join(' ')}" fill="var(--gold)" opacity=".09"/>`);h+='</g>';
+  E.forEach(([i,j])=>h+=`<line x1="${X(P[i][0])}" y1="${Y(P[i][1])}" x2="${X(P[j][0])}" y2="${Y(P[j][1])}" stroke="${mu}" stroke-width="1" opacity=".7"/>`);
+  cells.forEach(([a,b])=>h+=`<rect x="${X(a/G)}" y="${Y((b+1)/G)}" width="${S/G+.3}" height="${S/G+.3}" fill="var(--red)" opacity=".8"/>`);
+  P.forEach((p,i)=>h+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${i<nf?4:6}" fill="${i<nf?mu:'var(--navy)'}"/>`);
+  el.innerHTML=h+'</svg>';SN.map={X,Y,S,ox,oy};
+  $('rso').textContent=f2(rs);$('nio').textContent=INN.length+'개';$('sb').textContent=b1;$('su').textContent=un?(un*100).toFixed(un<0.01?2:1)+'%':'0%';$('se').textContent=E.length;$('st').textContent=T.length;
+  document.querySelectorAll('#rr button').forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.r-RATIO)<1e-3));$('del').textContent='누르면 지우기: '+(DEL?'켬':'끔');$('del').classList.toggle('on',DEL);
+  const cond=RATIO<=Math.sqrt(3)+1e-6;let t;
+  if(b1===0&&un===0)t=cond?'연결 관계로 만든 단순복합체에 구멍이 <b>없습니다</b>. 통신 거리가 감지 반경의 √3배 이하이므로 칠한 삼각형은 모두 세 센서의 감지 범위 안에 들어가고, 울타리 안이 그 삼각형으로 메워졌으니 땅 전체가 덮였다고 <b>증명</b>됩니다. 센서의 좌표는 한 번도 쓰지 않았습니다.':'구멍이 없고, 실제로도 빈틈이 없습니다. 다만 지금은 조건을 어겼으므로 이번에는 운이 좋았던 것입니다.';
+  else if(b1===0)t=cond?'구멍이 없는데 빈틈이 보입니다. 울타리 센서 사이가 벌어진 경우처럼 정리의 다른 조건이 깨진 경우입니다.':`단순복합체에는 구멍이 없는데, 실제로는 땅의 ${(un*100).toFixed(1)}%가 비어 있습니다(빨강). 통신 거리가 감지 반경의 √3배를 넘으면 칠한 삼각형 한가운데가 감지 범위 밖으로 빠질 수 있어, ‘다 덮였다’는 결론이 틀립니다. 증명에는 조건이 필요합니다.`;
+  else if(un>0)t=`연결 관계만으로 구멍 <b>${b1}개</b>를 찾았고, 실제로도 땅의 ${(un*100).toFixed(1)}%가 비어 있습니다(빨강). 센서를 빈 곳으로 옮기거나 빈 곳을 눌러 더해 보세요.`;
+  else t=`구멍이 ${b1}개 남았지만 실제로는 빈틈이 없습니다. 헛경보입니다. 이 방법은 ‘구멍이 없으면 다 덮였다’를 증명할 뿐, 구멍이 있다고 반드시 빈틈이 있는 것은 아닙니다.`;
+  $('st2').innerHTML=t}
+const sn=$('sn');let drg=-1;
+sn.addEventListener('pointerdown',e=>{if(!SN.map)return;const r=sn.getBoundingClientRect(),{X,Y,S,ox,oy}=SN.map,mx=e.clientX-r.left,my=e.clientY-r.top;let best=-1,bd=14;INN.forEach((p,i)=>{const dd=Math.hypot(X(p[0])-mx,Y(p[1])-my);if(dd<bd){bd=dd;best=i}});
+  if(best>=0){if(DEL){INN.splice(best,1);$('ni').value=INN.length;draw2();return}drg=best;sn.setPointerCapture(e.pointerId)}else{const x=(mx-ox)/S,y=1-(my-oy)/S;if(x>0.01&&x<0.99&&y>0.01&&y<0.99&&!DEL){INN.push([x,y]);$('ni').value=INN.length;draw2()}}});
+sn.addEventListener('pointermove',e=>{if(drg<0)return;const r=sn.getBoundingClientRect(),{S,ox,oy}=SN.map;INN[drg]=[Math.max(0.01,Math.min(0.99,(e.clientX-r.left-ox)/S)),Math.max(0.01,Math.min(0.99,1-(e.clientY-r.top-oy)/S))];draw2()});
+sn.addEventListener('pointerup',()=>drg=-1);sn.addEventListener('pointercancel',()=>drg=-1);
+$('rs').addEventListener('input',draw2);$('ni').addEventListener('input',()=>{const n=+$('ni').value;if(n<INN.length)INN.length=n;while(INN.length<n)INN.push([0.06+0.88*sr(),0.06+0.88*sr()]);INN.length=n;draw2()});
+$('rnd').addEventListener('click',()=>{scatter();draw2()});
+$('fill').addEventListener('click',()=>{const rs=+$('rs').value,r2=(rs*0.8)**2,G=60;for(let a=0;a<G;a++)for(let b=0;b<G;b++){const x=(a+.5)/G,y=(b+.5)/G,P=[...fence(rs*RATIO),...INN];if(!P.some(p=>(p[0]-x)**2+(p[1]-y)**2<=r2))INN.push([x,y])}$("ni").value=INN.length;draw2()});
+$('lat').addEventListener('click',()=>{RATIO=2.2;const a=2/(Math.sqrt(3)*6);$('rs').value=0.1;INN=[];for(let j=0;j<=6;j++){const y=j/6;const xs=new Set([0,1]);for(let x=(j%2)*a/2;x<=1.0001;x+=a)xs.add(Math.round(x*1e4)/1e4);xs.forEach(x=>{if(y>0&&y<1&&x>0&&x<1)INN.push([x,y]);else if((y===0||y===1)&&x>0&&x<1)INN.push([x,y]);else if(y>0&&y<1)INN.push([x,y])})}$('ni').value=INN.length;draw2()});
+document.querySelectorAll('#rr button').forEach(b=>b.addEventListener('click',()=>{RATIO=+b.dataset.r;draw2()}));
+
+/* 실험 셋 */
+let SH=2,RES=null,busy=false;const D=10;
+function rot(r){const g=()=>{let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r())};const Q=[];for(let i=0;i<D;i++){let v=Array.from({length:D},g);for(const q of Q){const d=v.reduce((a,x,k)=>a+x*q[k],0);v=v.map((x,k)=>x-d*q[k])}const n=Math.hypot(...v);Q.push(v.map(x=>x/n))}return Q}
+function sample(n,r,Q){const out=new Float64Array(n*D);for(let i=0;i<n;i++){let p;if(SH===1){const t=r();p=[0.5*Math.cos(6*Math.PI*t),0.5*Math.sin(6*Math.PI*t),t]}else if(SH===2){const u=r(),v=r();p=[u,v,0.25*Math.sin(2*Math.PI*u)]}else p=[r(),r(),r()];
+  for(let k=0;k<D;k++){let s=0;for(let j=0;j<3;j++)s+=p[j]*Q[j][k];out[i*D+k]=s}}return out}
+function mst(P,n){const best=new Float64Array(n).fill(Infinity),used=new Uint8Array(n);best[0]=0;let tot=0;for(let it=0;it<n;it++){let u=-1,bv=Infinity;for(let i=0;i<n;i++)if(!used[i]&&best[i]<bv){bv=best[i];u=i}used[u]=1;tot+=bv;for(let i=0;i<n;i++)if(!used[i]){let s=0;for(let k=0;k<D;k++){const d=P[u*D+k]-P[i*D+k];s+=d*d}s=Math.sqrt(s);if(s<best[i])best[i]=s}}return tot}
+function draw3(){const el=$('ch3'),[W,H]=size(el),mu=css('--mute'),rd=css('--red'),nv=css('--navy'),ru=css('--rule');const NS=[100,200,400,800,1600,3200];
+  let h=`<svg viewBox="0 0 ${W} ${H}">`;const L=48,R=W-14,T=14,B=H-36,X=n=>L+(R-L)*(Math.log(n)-Math.log(100))/(Math.log(3200)-Math.log(100));
+  const ys=RES?RES.rows.map(r=>Math.log(r[1])):[0,1];const y0=Math.min(...ys)-0.2,y1=Math.max(...ys)+0.2,Y=v=>B-(B-T)*(v-y0)/((y1-y0)||1);
+  NS.forEach(n=>h+=`<line x1="${X(n)}" x2="${X(n)}" y1="${T}" y2="${B}" stroke="${ru}"/><text x="${X(n)}" y="${B+15}" text-anchor="middle" font-size="11" fill="${mu}">${n}</text>`);
+  h+=`<text x="${(L+R)/2}" y="${B+30}" text-anchor="middle" font-size="11" fill="${mu}">점의 수 (로그 눈금)</text><text x="6" y="${T+4}" font-size="11" fill="${mu}">길이 합</text><text x="6" y="${T+18}" font-size="11" fill="${mu}">(로그)</text>`;
+  if(RES){if(RES.rows.length>1&&RES.done){const {s,c}=RES;h+=`<line x1="${X(100)}" y1="${Y(c+s*Math.log(100))}" x2="${X(3200)}" y2="${Y(c+s*Math.log(3200))}" stroke="${rd}" stroke-width="2" stroke-dasharray="5 4"/>`}
+    RES.rows.forEach(r=>h+=`<circle cx="${X(r[0])}" cy="${Y(Math.log(r[1]))}" r="5" fill="${nv}"/>`)}
+  el.innerHTML=h+'</svg>';
+  document.querySelectorAll('#sh button').forEach(b=>b.classList.toggle('on',+b.dataset.s===SH));
+  $('t3').innerHTML='<thead><tr><th>점의 수</th><th>0차원 막대 길이 합</th></tr></thead><tbody>'+(RES?RES.rows.map(r=>`<tr><td>${r[0].toLocaleString('ko-KR')}</td><td>${f2(r[1])}</td></tr>`).join(''):'')+'</tbody>';
+  const nm={1:'실 한 가닥',2:'종이 한 장',3:'덩어리'}[SH];
+  if(!RES){$('d3s').textContent='—';$('d3d').textContent='—';$('st3').innerHTML=`점마다 좌표가 10개입니다. 하지만 점들은 실제로 ${nm} 위에 놓여 있습니다. ‘점을 늘려 가며 재기’를 눌러 보세요.`;return}
+  if(!RES.done){$('st3').textContent=`점 ${RES.rows.length?RES.rows[RES.rows.length-1][0]:0}개까지 재는 중…`;return}
+  $('d3s').textContent=f2(RES.s);$('d3d').textContent=f2(RES.d);
+  $('st3').innerHTML=`점을 두 배로 늘릴 때마다 길이 합은 2<sup>${f2(RES.s)}</sup>배쯤 자랍니다. 기울기 ${f2(RES.s)}에서 d = 1/(1 − ${f2(RES.s)}) ≈ <b>${f2(RES.d)}</b>. 좌표는 10개지만 점들은 실제로 ${SH}차원짜리 ${nm} 위에 놓여 있습니다. ${SH===1?'실 위에서는 점을 늘려도 이웃끼리의 간격이 줄어 길이 합이 거의 자라지 않습니다.':SH===3?'덩어리를 채우려면 점이 많이 필요해 길이 합이 빠르게 자랍니다.':''}`}
+function run3(){if(busy)return;busy=true;$('go3').disabled=true;const r=rng(Math.floor(Math.random()*1e9)),Q=rot(r),NS=[100,200,400,800,1600,3200];RES={rows:[],done:false};draw3();let k=0;
+  const step=()=>{const n=NS[k],P=sample(n,r,Q);RES.rows.push([n,mst(P,n)]);draw3();k++;if(k<NS.length)setTimeout(step,20);else{const xs=RES.rows.map(r=>Math.log(r[0])),ys=RES.rows.map(r=>Math.log(r[1])),m=xs.length,mx=xs.reduce((a,b)=>a+b)/m,my=ys.reduce((a,b)=>a+b)/m;let sxy=0,sxx=0;xs.forEach((x,i)=>{sxy+=(x-mx)*(ys[i]-my);sxx+=(x-mx)**2});RES.s=sxy/sxx;RES.c=my-RES.s*mx;RES.d=1/(1-RES.s);RES.done=true;busy=false;$('go3').disabled=false;draw3()}};setTimeout(step,20)}
+$('go3').addEventListener('click',run3);document.querySelectorAll('#sh button').forEach(b=>b.addEventListener('click',()=>{if(busy)return;SH=+b.dataset.s;RES=null;draw3()}));
+
+const ro=new ResizeObserver(()=>{draw1();draw2();draw3()});[$('ph'),$('sn'),$('ch3')].forEach(e=>ro.observe(e));
+new MutationObserver(()=>{draw1();draw2();draw3()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+init1();scatter();draw2();draw3();
+}
+</script>
+</body>
+</html>
