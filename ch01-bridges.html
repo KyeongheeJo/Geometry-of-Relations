@@ -54,7 +54,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
 <h1>쾨니히스베르크의 다리</h1>
 <p class="lede">『관계의 기하학』 1장의 실험대입니다. 지도를 고무판처럼 늘이고 구부려도 답이 바뀌지 않는다는 것을 손으로 확인하고, 오일러가 했던 것처럼 그림 대신 글자를 세어 다리 문제를 풉니다.</p>
 
-<h2 class="sec">실험 하나 · 고무판 위의 지도 (그림 1.1)</h2>
+<h2 class="sec">실험 1 · 고무판 위의 지도 (그림 1.1)</h2>
 <p class="lede">땅을 끌어 아무 데나 옮겨 보세요. 다리는 늘어나고 휘어지고, 길이도 계속 바뀝니다. 그래도 각 땅에 놓인 다리 수(차수)와 ‘모든 다리를 한 번씩 건너는 산책이 가능한가’라는 답은 그대로입니다. 아래 손잡이로 지도를 점과 선의 그림으로 바꿀 수도 있습니다.</p>
 <div class="two">
   <div class="card"><div class="fig" id="f1"><svg id="s1" role="img" aria-label="쾨니히스베르크 지도와 그래프"></svg></div>
@@ -63,7 +63,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
   <div class="card"><table class="tbl" id="t1"></table><div class="status" id="st1" aria-live="polite"></div></div>
 </div>
 
-<h2 class="sec">실험 둘 · 그림보다 셈이 먼저: 오일러의 글자 세기</h2>
+<h2 class="sec">실험 2 · 그림보다 셈이 먼저: 오일러의 글자 세기</h2>
 <p class="lede">오일러는 점과 선의 그림을 그리지 않았습니다. 땅에 대문자 A, B, C, D를 붙이고 산책을 그 글자의 나열로 적었습니다. 다리가 7개면 산책은 글자 8개짜리 나열입니다. 그렇다면 각 글자는 몇 번씩 나와야 할까요? 다리 수를 바꿔 가며 세어 보세요.</p>
 <div class="two">
   <div class="card"><table class="tbl" id="t2"></table>
@@ -74,7 +74,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
 </div>
 
 <div class="xlink" style="margin-top:22px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--panel);font-size:14.5px;max-width:86ch"><a style="color:var(--navy);font-weight:700" href="https://kyeongheejo.github.io/Mathematics-of-Choice/ch15-graphs.html" target="_blank" rel="noopener">함께 보기 · 『선택의 수학』 15장 「점과 선으로 푸는 세상」 →</a><br>같은 일곱 다리를 이번에는 다리 수를 바꿔 가며 산책로를 찾고, 가장 싸게 잇기와 페이지랭크까지 이어 갑니다.</div>
-<p class="note">땅의 이름은 오일러의 논문을 따랐습니다(A 크나이프호프섬, B·C 두 강변, D 동쪽 땅). 실험 둘의 셈은 오일러가 1736년 논문에서 실제로 쓴 논법입니다. 다리가 홀수 n개인 땅은 산책길에서 (n + 1) ÷ 2번 나와야 하고, 짝수 n개인 땅은 n ÷ 2번 나옵니다(그 땅에서 출발하면 한 번 더). 이렇게 센 합이 ‘다리 수 + 1’보다 크면 그런 산책은 없습니다. 오늘날의 말로는 ‘홀수 차수인 점이 두 개를 넘으면 불가능하다’와 같습니다. 다리 길이는 화면 위의 상대적인 길이입니다.</p>
+<p class="note">땅의 이름은 오일러의 논문을 따랐습니다(A 크나이프호프섬, B·C 두 강변, D 동쪽 땅). 실험 2의 셈은 오일러가 1736년 논문에서 실제로 쓴 논법입니다. 다리가 홀수 n개인 땅은 산책길에서 (n + 1) ÷ 2번 나와야 하고, 짝수 n개인 땅은 n ÷ 2번 나옵니다(그 땅에서 출발하면 한 번 더). 이렇게 센 합이 ‘다리 수 + 1’보다 크면 그런 산책은 없습니다. 오늘날의 말로는 ‘홀수 차수인 점이 두 개를 넘으면 불가능하다’와 같습니다. 다리 길이는 화면 위의 상대적인 길이입니다.</p>
 </main>
 
 <script>
@@ -92,7 +92,7 @@ function deg(nb){const d=[0,0,0,0];PAIRS.forEach(([a,b],k)=>{d[a]+=nb[k];d[b]+=n
 function curve(e,P,W,H){const p=P[e.a],q=P[e.b],x1=p[0]*W,y1=p[1]*H,x2=q[0]*W,y2=q[1]*H,mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,off=(e.j-(e.n-1)/2)*44;
   return{d:`M${x1},${y1} Q${mx+nx*off},${my+ny*off} ${x2},${y2}`,c:[mx+nx*off/2,my+ny*off/2],x1,y1,x2,y2,cx:mx+nx*off,cy:my+ny*off}}
 const qlen=g=>{let L=0,px=g.x1,py=g.y1;for(let t=1;t<=20;t++){const u=t/20,x=(1-u)*(1-u)*g.x1+2*u*(1-u)*g.cx+u*u*g.x2,y=(1-u)*(1-u)*g.y1+2*u*(1-u)*g.cy+u*u*g.y2;L+=Math.hypot(x-px,y-py);px=x;py=y}return L};
-/* 실험 하나 */
+/* 실험 1 */
 function draw1(){const s=$('s1'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const t=+$('morph').value,P=POS.map((p,v)=>{const m=p,g=GR[v];return[m[0]*(1-t)+g[0]*t,m[1]*(1-t)+g[1]*t]});
   const mapA=1-t,d=deg(K7);let h='';
   if(mapA>0.02){h+=`<g opacity="${mapA}"><rect x="0" y="0" width="${W}" height="${H}" fill="${css('--land')}"/>`;
@@ -119,7 +119,7 @@ $('morph').addEventListener('input',draw1);
 $('reset1').addEventListener('click',()=>{POS=MAP.map(p=>p.slice());GR=GR0.map(p=>p.slice());$('morph').value=0;draw1()});
 $('scram').addEventListener('click',()=>{POS=POS.map(()=>[0.1+0.8*Math.random(),0.1+0.8*Math.random()]);$('morph').value=0;draw1()});
 
-/* 실험 둘 */
+/* 실험 2 */
 function euler(nb){const E=edges(nb),d=deg(nb),odd=[0,1,2,3].filter(v=>d[v]%2);if(!E.length||!(odd.length===0||odd.length===2))return null;
   const used=[0,1,2,3].filter(v=>d[v]>0),seen=new Set([used[0]]),stk=[used[0]];while(stk.length){const u=stk.pop();E.forEach(e=>{const w=e.a===u?e.b:e.b===u?e.a:null;if(w!=null&&!seen.has(w)){seen.add(w);stk.push(w)}})}if(!used.every(v=>seen.has(v)))return null;
   const u2=new Array(E.length).fill(false),start=odd.length?odd[0]:used[0],st=[[start,-1]],path=[];

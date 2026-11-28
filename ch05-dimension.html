@@ -57,7 +57,7 @@ th{color:var(--mute);font-weight:500;font-size:13px}
 <h1>차원이 늘어나면 무너지는 것들</h1>
 <p class="lede">『관계의 기하학』 5장의 실험대입니다. 차원이 늘어날 때 공간이 어떻게 우리 직관을 배신하는지, 그리고 숫자 몇 개로 요약하는 일이 무엇을 지우는지를 세 가지 실험으로 확인합니다.</p>
 
-<h2 class="sec">실험 하나 · 얇은 껍질이 부피를 가져간다</h2>
+<h2 class="sec">실험 1 · 얇은 껍질이 부피를 가져간다</h2>
 <p class="lede">한 변이 1인 정육면체의 바깥에서 얇은 껍질을 벗겨 냅니다. 3차원에서는 껍질이 부피의 아주 작은 몫이지만, 차원을 늘리면 어떻게 될까요?</p>
 <div class="two">
   <div class="card"><h3>껍질이 차지하는 부피의 몫</h3><p>가로는 차원(눈금은 10배씩), 세로는 껍질의 몫입니다. 붉은 점이 지금 고른 차원입니다.</p>
@@ -72,7 +72,7 @@ th{color:var(--mute);font-weight:500;font-size:13px}
   </div>
 </div>
 
-<h2 class="sec">실험 둘 · 가장 가까운 점과 가장 먼 점이 엇비슷해진다</h2>
+<h2 class="sec">실험 2 · 가장 가까운 점과 가장 먼 점이 엇비슷해진다</h2>
 <p class="lede">정육면체 안에 점 500개를 고르게 흩고, 기준점 하나에서 나머지 점들까지의 거리를 잽니다. 차원을 늘리면 거리의 분포가 어떻게 바뀌는지 보세요.</p>
 <div class="two">
   <div class="card"><h3>기준점에서 잰 거리의 분포</h3><p>가로축은 0부터 가장 먼 거리까지입니다. 파란 선은 가장 가까운 점, 빨간 선은 가장 먼 점입니다.</p>
@@ -85,7 +85,7 @@ th{color:var(--mute);font-weight:500;font-size:13px}
   </div>
 </div>
 
-<h2 class="sec">실험 셋 · 요약이 지우는 것</h2>
+<h2 class="sec">실험 3 · 요약이 지우는 것</h2>
 <p class="lede">앤스컴의 콰르텟(1973)은 네 개의 자료입니다. 먼저 숫자만 보고 네 자료가 어떻게 생겼을지 짐작해 본 뒤, 그림을 열어 보세요.</p>
 <div class="card" style="margin-top:14px"><table id="tbl"></table></div>
 <div class="btns"><button id="reveal">그림 열기</button></div>
@@ -98,9 +98,9 @@ th{color:var(--mute);font-weight:500;font-size:13px}
 </div>
 <label for="r3" style="max-width:420px">원의 반지름 <output id="r3o"></output></label><input id="r3" type="range" min="0.05" max="0.6" step="0.01" value="0.3" style="max-width:420px">
 
-<p class="note">실험 하나는 계산식 그대로입니다. 껍질의 몫 = 1 − (1 − 2×두께)^차원. 두께 1%, 100차원이면 1 − 0.98¹⁰⁰ ≈ 0.87로 책의 수치와 같습니다. ‘직접 센 몫’은 정육면체 안에 점 2000개를 고르게 뽑아 어느 한 좌표라도 껍질에 들어간 점을 센 것입니다.<br>
-실험 둘의 점은 정육면체 [0, 1]^d 안에 고르게 흩은 무작위 점이고, 거리는 보통의 직선거리(유클리드 거리)입니다.<br>
-실험 셋의 콰르텟 값은 앤스컴의 원 논문(The American Statistician, 1973)의 자료이며, 표의 통계량은 이 페이지가 그 자료로 직접 계산한 것입니다. 고리와 덩어리 자료는 설명을 위해 만든 무작위 점입니다.</p>
+<p class="note">실험 1은 계산식 그대로입니다. 껍질의 몫 = 1 − (1 − 2×두께)^차원. 두께 1%, 100차원이면 1 − 0.98¹⁰⁰ ≈ 0.87로 책의 수치와 같습니다. ‘직접 센 몫’은 정육면체 안에 점 2000개를 고르게 뽑아 어느 한 좌표라도 껍질에 들어간 점을 센 것입니다.<br>
+실험 2의 점은 정육면체 [0, 1]^d 안에 고르게 흩은 무작위 점이고, 거리는 보통의 직선거리(유클리드 거리)입니다.<br>
+실험 3의 콰르텟 값은 앤스컴의 원 논문(The American Statistician, 1973)의 자료이며, 표의 통계량은 이 페이지가 그 자료로 직접 계산한 것입니다. 고리와 덩어리 자료는 설명을 위해 만든 무작위 점입니다.</p>
 </main>
 
 <script>
@@ -110,7 +110,7 @@ const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim
 function rng(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
 const pct=v=>v>=0.9995?'99.9% 넘게':v<0.001?(v*100).toFixed(2)+'%':(v*100).toFixed(v<0.1?1:0)+'%';
 
-/* 실험 하나 */
+/* 실험 1 */
 let seed1=1;
 const dim1=()=>Math.max(1,Math.round(10**+$('d1').value));
 function draw1(){const s=$('s1'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const d=dim1(),t=+$('t1').value;
@@ -128,7 +128,7 @@ function update1(){const d=dim1(),t=+$('t1').value,f=1-(1-2*t)**d;$('d1o').textC
 $('d1').addEventListener('input',update1);$('t1').addEventListener('input',update1);$('draw1').addEventListener('click',()=>{seed1++;update1()});
 document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>{$('d1').value=Math.log10(+b.dataset.d);update1()}));
 
-/* 실험 둘 */
+/* 실험 2 */
 const DIMS=[1,2,3,5,10,20,50,100,200,500,1000];let seed2=3,dist=[];
 function gen2(){const d=DIMS[+$('d2').value],R=rng(seed2*104729+d),N=500,q=Array.from({length:d},R);dist=[];
   for(let i=0;i<N;i++){let s=0;for(let k=0;k<d;k++){const u=R()-q[k];s+=u*u}dist.push(Math.sqrt(s))}}
@@ -149,7 +149,7 @@ $('d2').addEventListener('input',update2);$('draw2').addEventListener('click',()
 let sw=null;$('sweep2').addEventListener('click',()=>{if(sw){clearInterval(sw);sw=null;$('sweep2').textContent='차원 1에서 1000까지 차례로';return}
   $('d2').value=0;update2();$('sweep2').textContent='멈추기';sw=setInterval(()=>{const v=+$('d2').value+1;if(v>10){clearInterval(sw);sw=null;$('sweep2').textContent='차원 1에서 1000까지 차례로';return}$('d2').value=v;update2()},900)});
 
-/* 실험 셋: 앤스컴 */
+/* 실험 3: 앤스컴 */
 const X123=[10,8,13,9,11,14,6,4,12,7,5],X4=[8,8,8,8,8,8,8,19,8,8,8];
 const Q=[[X123,[8.04,6.95,7.58,8.81,8.33,9.96,7.24,4.26,10.84,4.82,5.68]],[X123,[9.14,8.14,8.74,8.77,9.26,8.10,6.13,3.10,9.13,7.26,4.74]],[X123,[7.46,6.77,12.74,7.11,7.81,8.84,6.08,5.39,8.15,6.42,5.73]],[X4,[6.58,5.76,7.71,8.84,8.47,7.04,5.25,12.50,5.56,7.91,6.89]]];
 const mean=a=>a.reduce((s,v)=>s+v,0)/a.length,vr=a=>{const m=mean(a);return a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1)};

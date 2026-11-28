@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 강의실 실험대. 차분하고 정확하게.
-   IDEA: 실험 하나는 '배'에 줄을 거는 문맥 단어들. 실험 둘은 같은 나무를 평평한 원판과 쌍곡 원판에 심기.
+   IDEA: 실험 1은 '배'에 줄을 거는 문맥 단어들. 실험 2는 같은 나무를 평평한 원판과 쌍곡 원판에 심기.
    COLOUR: 짙은 파랑 #1F4E79, 파랑 #2E74B5, 빨강 #B33A3A, 과일 주황 #B5762E, 몸 초록 #3E8E5E. Noto Sans KR. 820px 아래에서 세로로. */
 :root{color-scheme:light dark;--bg:#ffffff;--ink:#1d2430;--mute:#5d6672;--rule:#d9dee5;--navy:#1F4E79;--blue:#2E74B5;--red:#B33A3A;--org:#B5762E;--grn:#3E8E5E;--panel:#f6f7f9}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--org:#e0a868;--grn:#7cc49a;--panel:#1a1e23}}
@@ -54,9 +54,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 <body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
 <main class="band">
 <h1>언어는 어떻게 공간이 되는가</h1>
-<p class="lede">『관계의 기하학』 9장의 실험대입니다. 실험 하나에서는 문장 속 단어들이 ‘배’를 끌어당겨 제자리를 찾게 하는 모습을, 실험 둘에서는 갈라지는 나무를 평평한 공간과 굽은 공간에 심었을 때 무엇이 달라지는지를 봅니다.</p>
+<p class="lede">『관계의 기하학』 9장의 실험대입니다. 실험 1에서는 문장 속 단어들이 ‘배’를 끌어당겨 제자리를 찾게 하는 모습을, 실험 2에서는 갈라지는 나무를 평평한 공간과 굽은 공간에 심었을 때 무엇이 달라지는지를 봅니다.</p>
 
-<h2 class="sec">실험 하나 · ‘배’는 어디로 끌려가는가</h2>
+<h2 class="sec">실험 1 · ‘배’는 어디로 끌려가는가</h2>
 <p class="lede">‘배’라는 글자는 처음에 어떤 뜻인지 모른 채 세 무리 사이에 놓여 있습니다. 문장을 고르거나 단어를 켜고 끄면, 문장 속 단어들이 ‘배’에 줄을 걸어 당깁니다. 줄이 굵을수록 세게 당깁니다. 층을 거듭할수록 ‘배’가 어디에 내려앉는지 보세요.</p>
 <div class="two">
   <div class="card"><h3>작은 의미 지도</h3><p>색 있는 점은 무리에 속한 단어, 회색 점은 문장에 쓸 수 있는 단어입니다. 붉은 점이 ‘배’이고, 옅은 붉은 점들은 층마다 거쳐 온 자리입니다.</p>
@@ -76,7 +76,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
   </div>
 </div>
 
-<h2 class="sec">실험 둘 · 갈라지는 가지는 어디에 담기는가</h2>
+<h2 class="sec">실험 2 · 갈라지는 가지는 어디에 담기는가</h2>
 <p class="lede">한 마디가 두 갈래로 갈라지는 나무를, 마디 사이 길이를 똑같이 하여 평평한 원판과 쌍곡 원판에 심습니다. 세대를 늘려 가며 맨 끝의 잎들이 어떻게 되는지 보세요.</p>
 <label for="gen" style="max-width:520px">세대 <output id="geno"></output></label><input id="gen" type="range" min="1" max="10" step="1" value="5" style="max-width:520px">
 <div class="pair">
@@ -91,8 +91,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 <div class="card" style="margin-top:14px"><h3>세대가 늘 때 필요한 자리와 공간이 내주는 자리</h3><p>세로축은 10배씩 눈금입니다. 회색은 잎의 수, 파랑은 평평한 공간의 둘레, 빨강은 쌍곡공간의 둘레(같은 반지름에서)입니다.</p><div class="chart"><svg id="ch" role="img" aria-label="잎의 수와 둘레의 증가"></svg></div></div>
 <div class="status wide" id="st2" aria-live="polite"></div>
 
-<p class="note">실험 하나는 본문의 ‘끌어당김’ 비유를 그림으로 옮긴 장난감 모형입니다. 단어의 자리와 관련도는 설명을 위해 정한 값이고, 실제 언어모델의 값이 아닙니다. 문장 속 단어는 저마다 ‘배’를 자기와 어울리는 무리의 한가운데 쪽으로 당기고(‘오늘’, ‘보다’처럼 어느 쪽과도 어울리지 않는 단어는 제자리 쪽으로), 층마다 ‘배’는 그 당김을 가중 평균한 곳을 향해 남은 거리의 절반만큼 옮겨 갑니다. 가중치는 관련도에 민감도를 곱해 소프트맥스로 정합니다. 실제 트랜스포머에서는 관련도가 학습된 계산(질의와 키의 내적)으로 정해지고, 문장 속 모든 단어가 함께 움직입니다.<br>
-실험 둘은 수학 그대로입니다. 마디 사이 길이는 두 원판 모두 log 2 ≈ 0.693입니다. 반지름 R인 원의 둘레는 평평한 공간에서 2πR, 곡률 −1인 쌍곡공간에서 2π sinh R입니다. 쌍곡 원판의 그림은 푸앵카레 모형으로, 쌍곡 반지름 R인 점을 원판 위 반지름 tanh(R/2)에 그립니다. 이웃한 잎 사이의 쌍곡 거리 d는 cosh d = 1 + 2 sinh²R · sin²(π/2ⁿ)로 계산합니다.</p>
+<p class="note">실험 1은 본문의 ‘끌어당김’ 비유를 그림으로 옮긴 장난감 모형입니다. 단어의 자리와 관련도는 설명을 위해 정한 값이고, 실제 언어모델의 값이 아닙니다. 문장 속 단어는 저마다 ‘배’를 자기와 어울리는 무리의 한가운데 쪽으로 당기고(‘오늘’, ‘보다’처럼 어느 쪽과도 어울리지 않는 단어는 제자리 쪽으로), 층마다 ‘배’는 그 당김을 가중 평균한 곳을 향해 남은 거리의 절반만큼 옮겨 갑니다. 가중치는 관련도에 민감도를 곱해 소프트맥스로 정합니다. 실제 트랜스포머에서는 관련도가 학습된 계산(질의와 키의 내적)으로 정해지고, 문장 속 모든 단어가 함께 움직입니다.<br>
+실험 2는 수학 그대로입니다. 마디 사이 길이는 두 원판 모두 log 2 ≈ 0.693입니다. 반지름 R인 원의 둘레는 평평한 공간에서 2πR, 곡률 −1인 쌍곡공간에서 2π sinh R입니다. 쌍곡 원판의 그림은 푸앵카레 모형으로, 쌍곡 반지름 R인 점을 원판 위 반지름 tanh(R/2)에 그립니다. 이웃한 잎 사이의 쌍곡 거리 d는 cosh d = 1 + 2 sinh²R · sin²(π/2ⁿ)로 계산합니다.</p>
 </main>
 
 <script>
@@ -100,7 +100,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 const $=id=>document.getElementById(id);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
-/* ---------- 실험 하나 ---------- */
+/* ---------- 실험 1 ---------- */
 const GROUPS=[{name:'과일',col:'--org',w:[['사과',-3.5,2.7],['감',-2.7,3.3],['귤',-3.9,1.9],['포도',-2.9,2.0]]},
   {name:'탈것',col:'--blue',w:[['요트',3.5,2.7],['선박',2.7,3.3],['보트',3.9,1.9],['뗏목',2.9,2.0]]},
   {name:'몸',col:'--grn',w:[['허리',-0.6,-3.3],['위장',0.3,-3.7],['등',0.9,-3.0],['옆구리',-1.2,-2.8]]}];
@@ -143,7 +143,7 @@ function update1(){$('layo').textContent=$('lay').value;$('betao').textContent=(
 document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{S1.si=+b.dataset.s;S1.on=new Set(SENT[S1.si]);update1()}));
 $('lay').addEventListener('input',update1);$('beta').addEventListener('input',update1);
 
-/* ---------- 실험 둘 ---------- */
+/* ---------- 실험 2 ---------- */
 const C=Math.LN2;
 function tree(n){const N=[];for(let d=0;d<=n;d++){const m=2**d;for(let i=0;i<m;i++)N.push({d,i,th:d?2*Math.PI*(i+0.5)/m:0})}return N}
 function poincareArc(p,q,X,Y,k){// p,q in unit disk; geodesic as SVG path

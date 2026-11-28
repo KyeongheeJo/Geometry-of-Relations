@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 강의실 실험대. 차분하고 정확하게.
-   IDEA: 실험 하나는 같은 매퍼 그림을 두 번 칠하기(모델의 판단 / 사람의 판단). 실험 둘은 구멍 수를 두 방식으로 접기.
+   IDEA: 실험 1은 같은 매퍼 그림을 두 번 칠하기(모델의 판단 / 사람의 판단). 실험 2는 구멍 수를 두 방식으로 접기.
    COLOUR: 짙은 파랑 #1F4E79, 파랑 #2E74B5(공격적 아님), 빨강 #B33A3A(공격적). Noto Sans KR. 820px 아래에서 세로로. */
 :root{color-scheme:light dark;--bg:#ffffff;--ink:#1d2430;--mute:#5d6672;--rule:#d9dee5;--navy:#1F4E79;--blue:#2E74B5;--red:#B33A3A;--panel:#f6f7f9}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--panel:#1a1e23}}
@@ -62,9 +62,9 @@ select{font:inherit;font-size:15px;min-height:44px;border-radius:8px;border:1px 
 <body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
 <main class="band">
 <h1>손전등을 기계에 비추면</h1>
-<p class="lede">『관계의 기하학』 11장의 실험대입니다. 실험 하나에서는 매퍼로 그린 기계의 속이 깔끔하다고 해서 판단이 옳은 것은 아니라는 것을, 실험 둘에서는 구멍의 개수를 숫자 하나로 접는 두 방식이 무엇을 남기고 무엇을 잃는지를 직접 확인합니다.</p>
+<p class="lede">『관계의 기하학』 11장의 실험대입니다. 실험 1에서는 매퍼로 그린 기계의 속이 깔끔하다고 해서 판단이 옳은 것은 아니라는 것을, 실험 2에서는 구멍의 개수를 숫자 하나로 접는 두 방식이 무엇을 남기고 무엇을 잃는지를 직접 확인합니다.</p>
 
-<h2 class="sec">실험 하나 · 깔끔한 그림은 옳은 그림인가</h2>
+<h2 class="sec">실험 1 · 깔끔한 그림은 옳은 그림인가</h2>
 <p class="lede">어떤 말이 공격적인지 판별하도록 다듬은 모델이 있다고 합시다. 사례마다 사람 채점자 다섯 명도 판정을 내렸습니다. 왼쪽은 모델 안의 공간을 두 축으로 줄여 그린 것이고, 오른쪽은 그 공간을 7장의 매퍼로 그린 그래프입니다. 먼저 ‘모델의 판단’으로 칠해 보고, 같은 그림을 ‘사람의 판단’으로 다시 칠해 보세요.</p>
 
 <div class="btns" role="group" aria-label="색칠 기준">
@@ -94,7 +94,7 @@ select{font:inherit;font-size:15px;min-height:44px;border-radius:8px;border:1px 
 </section>
 <div class="status" id="status1" aria-live="polite"></div>
 
-<h2 class="sec">실험 둘 · 접되, 펼 수 있게 접기</h2>
+<h2 class="sec">실험 2 · 접되, 펼 수 있게 접기</h2>
 <p class="lede">모양마다 차원별 구멍의 개수가 있습니다. 덩어리(0차원), 고리(1차원), 속이 빈 방(2차원), 그 위의 3차원 구멍. 이 개수들을 숫자 하나로 접는 방식이 두 가지 있습니다. 오일러 지표는 부호를 번갈아 더하고, 천공도는 차원마다 소수를 하나씩 맡겨 개수만큼 거듭 곱합니다(실제 계산에서는 로그를 취해 더합니다). 두 모양을 골라 견주어 보세요.</p>
 
 <section class="shapes">
@@ -110,8 +110,8 @@ select{font:inherit;font-size:15px;min-height:44px;border-radius:8px;border:1px 
   <div class="calc" id="invOut" aria-live="polite" style="margin-top:10px"></div>
 </div>
 
-<p class="note">실험 하나의 사례와 좌표는 현상을 보여 주려고 만든 예시 데이터이며, 실제 모델이나 실제 채점 자료가 아닙니다. 다만 짜임새는 11장에서 소개한 연구(미주 42)의 결과를 따랐습니다. 그 연구에서 미세조정된 모델의 매퍼 그래프는 무리의 98%가 90% 넘는 판단 일관성을 보였지만, 사람끼리도 갈리는 애매한 사례에서는 정답과의 일치가 크게 떨어졌습니다. 이 페이지에서는 분명한 사례의 96%를 모델이 사람과 같게 판단하고, 애매한 사례에서는 모델이 사람의 다수 판단과 무관하게 한쪽으로 확신하도록 만들었습니다. 매퍼 계산은 7장 실험대와 같습니다(구간이 렌즈 값의 범위를 정확히 덮고, 무리 짓기는 단일 연결).<br>
-실험 둘의 천공도는 미주 39의 정의 φ = H₁ log 2 + H₂ log 3 + H₃ log 5를 따랐고(log는 자연로그), 곱 값은 e^φ = 2^H₁ × 3^H₂ × 5^H₃입니다. 천공도에는 0차원(덩어리)이 들어가지 않습니다. 오일러 지표는 χ = H₀ − H₁ + H₂ − H₃입니다.</p>
+<p class="note">실험 1의 사례와 좌표는 현상을 보여 주려고 만든 예시 데이터이며, 실제 모델이나 실제 채점 자료가 아닙니다. 다만 짜임새는 11장에서 소개한 연구(미주 42)의 결과를 따랐습니다. 그 연구에서 미세조정된 모델의 매퍼 그래프는 무리의 98%가 90% 넘는 판단 일관성을 보였지만, 사람끼리도 갈리는 애매한 사례에서는 정답과의 일치가 크게 떨어졌습니다. 이 페이지에서는 분명한 사례의 96%를 모델이 사람과 같게 판단하고, 애매한 사례에서는 모델이 사람의 다수 판단과 무관하게 한쪽으로 확신하도록 만들었습니다. 매퍼 계산은 7장 실험대와 같습니다(구간이 렌즈 값의 범위를 정확히 덮고, 무리 짓기는 단일 연결).<br>
+실험 2의 천공도는 미주 39의 정의 φ = H₁ log 2 + H₂ log 3 + H₃ log 5를 따랐고(log는 자연로그), 곱 값은 e^φ = 2^H₁ × 3^H₂ × 5^H₃입니다. 천공도에는 0차원(덩어리)이 들어가지 않습니다. 오일러 지표는 χ = H₀ − H₁ + H₂ − H₃입니다.</p>
 </main>
 
 <script>
@@ -120,7 +120,7 @@ const $=id=>document.getElementById(id);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 function rng(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
 
-/* ---------- 실험 하나 ---------- */
+/* ---------- 실험 1 ---------- */
 const N=420;
 const S={seed:11,mode:'model',C:[],res:null};
 function makeCases(){const R=rng(S.seed),g=()=>Math.sqrt(-2*Math.log(R()+1e-12))*Math.cos(2*Math.PI*R());
@@ -176,7 +176,7 @@ $('mModel').addEventListener('click',()=>setMode('model'));$('mHuman').addEventL
 $('amb').addEventListener('input',()=>update1(true));for(const id of['n','ov'])$(id).addEventListener('input',()=>update1(false));
 $('reseed').addEventListener('click',()=>{S.seed++;update1(true)});
 
-/* ---------- 실험 둘 ---------- */
+/* ---------- 실험 2 ---------- */
 const SH=[['원 (고리 하나)',[1,1,0,0]],['8자 (고리 둘)',[1,2,0,0]],['떨어진 원 두 개',[2,2,0,0]],['구의 겉면',[1,0,1,0]],['속이 빈 정육면체',[1,0,1,0]],['도넛의 겉면 (토러스)',[1,2,1,0]],['구멍 둘 도넛의 겉면',[1,4,1,0]],['점 하나',[1,0,0,0]],['책의 예 (고리 셋, 빈 방 둘)',[1,3,2,0]],['직접 정하기',null]];
 const PR=[2,3,5],LN=[Math.log(2),Math.log(3),Math.log(5)];
 const ST={A:[1,1,0,0],B:[1,2,1,0],selA:0,selB:5};

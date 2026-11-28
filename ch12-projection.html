@@ -9,7 +9,7 @@
 <style>
 /* VOICE: 강의실 실험대. 차분하고 정확하게.
    IDEA: 벽에 드리운 그림자. 축 하나를 지우면 원이 납작해지고, 축을 지워도 이웃은 남는다.
-   PICTURE: 실험 하나 — 요일 일곱 개의 원과 그 그림자, 축의 각도 손잡이. 실험 둘 — 축을 지우기 전과 후의 단어 점들.
+   PICTURE: 실험 1 — 요일 일곱 개의 원과 그 그림자, 축의 각도 손잡이. 실험 2 — 축을 지우기 전과 후의 단어 점들.
    COLOUR and TYPE: 책 그림의 짙은 파랑 #1F4E79, 파랑 #2E74B5, 빨강 #B33A3A, 회색 그림자. Noto Sans KR.
    LAYOUT: 제목, 실험 두 칸이 위아래로. 각 칸 안에서 그림과 손잡이가 나란히, 820px 아래에서 세로로. */
 :root{color-scheme:light dark;
@@ -50,7 +50,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 <p class="lede">『관계의 기하학』 12장의 실험대입니다. 편견을 지우는 흔한 방법은 ‘성별 축’ 하나를 골라 그 방향의 성분을 덜어 내는 것입니다. 두 실험으로 그 조작이 공간의 모양에 무엇을 하는지 봅니다. 하나는 요일의 원이 축에 눌릴 때, 다른 하나는 축을 지운 뒤에도 이웃 관계에 남는 편견입니다.</p>
 
 <section class="exp">
-  <h2>실험 하나. 원에서 축을 지우면</h2>
+  <h2>실험 1. 원에서 축을 지우면</h2>
   <p>여러 차원의 공간 안에, 요일 일곱 개가 한 평면 위의 원으로 놓여 있습니다. 지우는 축이 그 평면과 이루는 각도를 바꿔 보세요. 그림은 지운 뒤 남은 그림자입니다(그림 12.4).</p>
   <div class="row">
     <div class="fig" id="cfig"><svg id="csvg" role="img" aria-label="요일의 원과 그림자"></svg></div>
@@ -79,7 +79,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 </section>
 
 <section class="exp">
-  <h2>실험 둘. 축을 지워도 남는 이웃</h2>
+  <h2>실험 2. 축을 지워도 남는 이웃</h2>
   <p>단어 40개가 있습니다. 붉은 점은 성별 축에서 여성 쪽으로, 푸른 점은 남성 쪽으로 치우쳤던 단어입니다. 오른쪽은 성별 축을 지운 뒤입니다. 지운 뒤에도 같은 색끼리 모여 있다면, 이웃 관계만으로 지워진 편견을 되살릴 수 있습니다(고넨·골드버그, 2019).</p>
   <div class="row">
     <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px">
@@ -98,7 +98,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
   </div>
 </section>
 
-<p class="note">실험 하나는 수학 그대로입니다. 원이 놓인 평면과 지우는 축 사이 각도가 θ이면, 그림자는 짧은 반지름이 sin θ인 타원이 됩니다. 실험 둘의 단어 좌표는 이 현상을 보이려고 지어낸 예시이며 실제 임베딩 값이 아닙니다. 실제 연구에서는 구글 뉴스로 학습한 단어 임베딩에서 같은 현상이 보고되었습니다(Gonen & Goldberg, NAACL 2019).</p>
+<p class="note">실험 1은 수학 그대로입니다. 원이 놓인 평면과 지우는 축 사이 각도가 θ이면, 그림자는 짧은 반지름이 sin θ인 타원이 됩니다. 실험 2의 단어 좌표는 이 현상을 보이려고 지어낸 예시이며 실제 임베딩 값이 아닙니다. 실제 연구에서는 구글 뉴스로 학습한 단어 임베딩에서 같은 현상이 보고되었습니다(Gonen & Goldberg, NAACL 2019).</p>
 </main>
 
 <script>
@@ -117,7 +117,7 @@ function persistH1(P){const n=P.length,E=[];const dist=(a,b)=>Math.sqrt(a.reduce
 const $=id=>document.getElementById(id);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const DAYS=['월','화','수','목','금','토','일'];
-/* ---------- 실험 하나 ---------- */
+/* ---------- 실험 1 ---------- */
 function shadow(theta,phi){ // 원 위 점 (cos t, sin t)의 그림자를 평면 좌표 + 평면 밖 성분으로
   const c=Math.cos(theta),s=Math.sin(theta),ux=c*Math.cos(phi),uy=c*Math.sin(phi);
   return t=>{const x=Math.cos(t),y=Math.sin(t),d=ux*x+uy*y;return[x-d*ux,y-d*uy,-d*s]}}
@@ -162,7 +162,7 @@ function drawK(){const s=$('ksvg'),W=s.clientWidth,H=s.clientHeight;if(!W||!KDAT
   for(const v of[0,0.5,1])h+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css('--rule')}"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="${css('--mute')}">${v*100}%</text>`;
   KDATA.forEach(([k,f],i)=>{h+=`<rect x="${m.l+i*bw+bw*0.15}" y="${Y(f)}" width="${bw*0.7}" height="${Y(0)-Y(f)}" fill="${css('--red')}" rx="2"/><text x="${m.l+i*bw+bw/2}" y="${H-m.b+16}" text-anchor="middle" font-size="12" fill="${css('--mute')}">${k}</text>`});
   h+=`<text x="${(m.l+W-m.r)/2}" y="${H-3}" text-anchor="middle" font-size="12" font-weight="700" fill="${css('--navy')}">지운 축의 개수 → (막대: 원이 거의 선분으로 눌린 비율)</text>`;s.innerHTML=h}
-/* ---------- 실험 둘 ---------- */
+/* ---------- 실험 2 ---------- */
 let SEED=3,WORDS=[];
 function makeWords(){const R=rng(SEED),r=+$('cor').value;$('coro').textContent=r.toFixed(2);WORDS=[];
   for(let i=0;i<40;i++){const fem=i<20,g=(fem?1:-1)*(0.6+0.5*R());const z1=gauss(R),z2=gauss(R);
