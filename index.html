@@ -16,8 +16,12 @@ main{max-width:980px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,18px)}
 h1{font-size:clamp(28px,4.4vw,44px);line-height:1.15;margin:0 0 12px}
 .lede{color:var(--mute);max-width:62ch;margin:0 0 32px}
 ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-li a{display:block;height:100%;padding:18px 18px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--rule);color:inherit;text-decoration:none;transition:border-color .15s}
-li a:hover{border-color:var(--blue)}
+ol>li{display:flex;flex-direction:column;border-radius:12px;background:var(--panel);border:1px solid var(--rule);transition:border-color .15s}
+ol>li:hover{border-color:var(--blue)}
+ol>li>a{display:block;flex:1;padding:18px 18px 10px;border-radius:12px;color:inherit;text-decoration:none}
+.exps{list-style:none;margin:0;padding:4px 18px 14px;border-top:1px dashed var(--rule);font-size:13.5px}
+.exps a{display:block;padding:4px 0;color:var(--blue);text-decoration:none;line-height:1.45}
+.exps a:hover{text-decoration:underline}
 li a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .ch{font-size:13px;font-weight:700;color:var(--red)}
 h2{font-size:19px;margin:2px 0 6px;color:var(--navy)}
@@ -31,20 +35,19 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <h1>손으로 돌려 보는 모양의 수학</h1>
 <p class="lede">책에서 그림으로만 본 내용을 브라우저에서 직접 움직여 볼 수 있게 만든 페이지들입니다. 설치할 것은 없고, 휴대전화에서도 열립니다. 모든 계산은 여러분의 브라우저 안에서 이루어집니다.</p>
 <ol>
-<li><a href="ch01-bridges.html"><span class="ch">1장</span><h2>쾨니히스베르크의 다리</h2><p>지도를 고무판처럼 늘이고 구부려도 답이 그대로임을 확인하고, 오일러처럼 그림 대신 글자를 세어 다리 문제를 풉니다.</p></a></li>
-<li><a href="ch02-mobius.html"><span class="ch">2장</span><h2>안과 밖이 사라지는 공간</h2><p>종이띠를 비틀어 붙여 면이 하나인 띠를 만들고, 가위로 잘라 보고, 네모를 이어 붙이는 문법으로 토러스와 클라인의 병을 걸어 봅니다.</p></a></li>
-<li><a href="ch03-knots.html"><span class="ch">3장</span><h2>경계를 넘어서</h2><p>원 안에 갇힌 점이 한 차원 위로 빠져나오는 것을 보고, 매듭을 세 가지 색으로 칠해 가린 뒤, 교차 하나를 네 번째 방향으로 들어 올려 세잎매듭을 풉니다.</p></a></li>
-<li><a href="ch04-euler.html"><span class="ch">4장</span><h2>오일러 지표와 푸앵카레의 추측</h2><p>그물을 바꿔도 V − E + F가 그대로임을 세어 보고, 손잡이와 도려낸 원판이 값을 바꾸는 셈을 따라가고, 구면과 토러스에서 올가미를 오므려 봅니다.</p></a></li>
-<li><a href="ch05-dimension.html"><span class="ch">5장</span><h2>차원이 늘어나면 무너지는 것들</h2><p>얇은 껍질이 부피를 가져가고, 가까운 점과 먼 점이 엇비슷해지고, 숫자 몇 개의 요약이 모양을 지우는 것을 확인합니다.</p></a></li>
+<li><a href="ch01-bridges.html"><span class="ch">1장</span><h2>쾨니히스베르크의 다리</h2><p>지도를 고무판처럼 늘이고 구부려도 답이 그대로임을 확인하고, 오일러처럼 그림 대신 글자를 세어 다리 문제를 풉니다.</p></a><ul class="exps" aria-label="실험 바로 가기"><li><a href="ch01-bridges.html?only=1">실험 1 · 고무판 위의 지도</a></li><li><a href="ch01-bridges.html?only=2">실험 2 · 그림보다 셈이 먼저: 오일러의 글자 세기</a></li></ul></li>
+<li><a href="ch02-mobius.html"><span class="ch">2장</span><h2>안과 밖이 사라지는 공간</h2><p>종이띠를 비틀어 붙여 면이 하나인 띠를 만들고, 가위로 잘라 보고, 네모를 이어 붙이는 문법으로 토러스와 클라인의 병을 걸어 봅니다.</p></a><ul class="exps" aria-label="실험 바로 가기"><li><a href="ch02-mobius.html?only=1">실험 1 · 면이 하나뿐인 띠</a></li><li><a href="ch02-mobius.html?only=2">실험 2 · 가위로 잘라 보기</a></li><li><a href="ch02-mobius.html?only=3">실험 3 · 이어 붙이는 문법</a></li></ul></li>
+<li><a href="ch03-knots.html"><span class="ch">3장</span><h2>경계를 넘어서</h2><p>원 안에 갇힌 점이 한 차원 위로 빠져나오는 것을 보고, 매듭을 세 가지 색으로 칠해 가린 뒤, 교차 하나를 네 번째 방향으로 들어 올려 세잎매듭을 풉니다.</p></a><ul class="exps" aria-label="실험 바로 가기"><li><a href="ch03-knots.html?only=1">실험 1 · 원 안에 갇힌 점</a></li><li><a href="ch03-knots.html?only=2">실험 2 · 세 가지 색으로 칠하기</a></li></ul></li>
+<li><a href="ch04-euler.html"><span class="ch">4장</span><h2>오일러 지표와 푸앵카레의 추측</h2><p>그물을 바꿔도 V − E + F가 그대로임을 세어 보고, 손잡이와 도려낸 원판이 값을 바꾸는 셈을 따라가고, 구면과 토러스에서 올가미를 오므려 봅니다.</p></a><ul class="exps" aria-label="실험 바로 가기"><li><a href="ch04-euler.html?only=1">실험 1 · 그물을 바꿔도 값은 그대로</a></li><li><a href="ch04-euler.html?only=2">실험 2 · 손잡이 하나에 2, 원판 하나에 1</a></li><li><a href="ch04-euler.html?only=3">실험 3 · 셈 대신 올가미로</a></li></ul></li>
+<li><a href="ch05-dimension.html"><span class="ch">5장</span><h2>차원이 늘어나면 무너지는 것들</h2><p>얇은 껍질이 부피를 가져가고, 가까운 점과 먼 점이 엇비슷해지고, 숫자 몇 개의 요약이 모양을 지우는 것을 확인합니다.</p></a><ul class="exps" aria-label="실험 바로 가기"><li><a href="ch05-dimension.html?only=1">실험 1 · 얇은 껍질이 부피를 가져간다</a></li><li><a href="ch05-dimension.html?only=2">실험 2 · 가장 가까운 점과 가장 먼 점이 엇비슷해진다</a></li><li><a href="ch05-dimension.html?only=3">실험 3 · 요약이 지우는 것</a></li></ul></li>
 <li><a href="ch06-epsilon.html"><span class="ch">6장</span><h2>ε 다이얼</h2><p>점마다 원을 키워 가며 선과 삼각형이 생기고, 고리가 태어났다 사라지는 순간을 바코드로 지켜봅니다.</p></a></li>
 <li><a href="ch07-mapper.html"><span class="ch">7장</span><h2>매퍼 실험대</h2><p>구간 수와 겹침을 바꾸면 같은 점구름에서 나오는 매퍼 그래프가 어떻게 달라지는지 봅니다.</p></a></li>
-<li><a href="ch08-evidence.html"><span class="ch">8장</span><h2>형태가 증언하다</h2><p>유전자 교환이 계통수에 뚫는 고리를 세고, 센서의 연결 관계만으로 빈틈이 없음을 확인하고, 막대 길이 합이 자라는 속도로 차원을 잽니다.</p></a></li>
-<li><a href="ch09-language.html"><span class="ch">9장</span><h2>언어는 어떻게 공간이 되는가</h2><p>문장 속 단어들이 ‘배’를 끌어당겨 제자리를 찾게 하는 모습과, 갈라지는 나무를 평평한 공간과 굽은 공간에 심었을 때의 차이를 봅니다.</p></a></li>
+<li><a href="ch08-evidence.html"><span class="ch">8장</span><h2>형태가 증언하다</h2><p>유전자 교환이 계통수에 뚫는 고리를 세고, 센서의 연결 관계만으로 빈틈이 없음을 확인하고, 막대 길이 합이 자라는 속도로 차원을 잽니다.</p></a><ul class="exps" aria-label="실험 바로 가기"><li><a href="ch08-evidence.html?only=1">실험 1 · 계통수에 뚫린 구멍</a></li><li><a href="ch08-evidence.html?only=2">실험 2 · 빈틈이 없다는 것을 좌표 없이 증명하기</a></li><li><a href="ch08-evidence.html?only=3">실험 3 · 막대 길이의 합으로 차원 재기</a></li></ul></li>
+<li><a href="ch09-language.html"><span class="ch">9장</span><h2>언어는 어떻게 공간이 되는가</h2><p>문장 속 단어들이 ‘배’를 끌어당겨 제자리를 찾게 하는 모습과, 갈라지는 나무를 평평한 공간과 굽은 공간에 심었을 때의 차이를 봅니다.</p></a><ul class="exps" aria-label="실험 바로 가기"><li><a href="ch09-language.html?only=1">실험 1 · ‘배’는 어디로 끌려가는가</a></li><li><a href="ch09-language.html?only=2">실험 2 · 갈라지는 가지는 어디에 담기는가</a></li></ul></li>
 <li><a href="ch10-folding.html"><span class="ch">10장</span><h2>고리를 접는 신경망</h2><p>작은 신경망을 직접 학습시키고, 층을 지날 때마다 데이터의 고리가 풀리는지 확인합니다.</p></a></li>
-<li><a href="ch11-machine.html"><span class="ch">11장</span><h2>손전등을 기계에 비추면</h2><p>매퍼로 그린 모델의 속이 깔끔해도 판단이 옳은 것은 아님을 확인하고, 구멍 수를 숫자 하나로 접는 두 방식을 견줍니다.</p></a></li>
-<li><a href="ch12-projection.html"><span class="ch">12장</span><h2>축을 지우면 남는 것</h2><p>여러 차원의 점을 낮은 차원으로 비추면 무엇이 남고 무엇이 사라지는지 실험합니다.</p></a></li>
-<li><a href="ch13-contagion.html"><span class="ch">13장</span><h2>셋이 함께 있을 때 퍼지는 것</h2><p>둘씩 옮을 때와 셋이 함께 있을 때 옮을 때, 퍼짐의 문턱이 어떻게 바뀌는지 봅니다.</p></a></li>
-<li><a href="ch13-fairness.html"><span class="ch">13장</span><h2>함께 설 수 없는 두 공정성</h2><p>두 집단의 기준율이 다르면 두 가지 공정성 기준을 동시에 맞출 수 없다는 것을 숫자로 확인합니다.</p></a></li>
+<li><a href="ch11-machine.html"><span class="ch">11장</span><h2>손전등을 기계에 비추면</h2><p>매퍼로 그린 모델의 속이 깔끔해도 판단이 옳은 것은 아님을 확인하고, 구멍 수를 숫자 하나로 접는 두 방식을 견줍니다.</p></a><ul class="exps" aria-label="실험 바로 가기"><li><a href="ch11-machine.html?only=1">실험 1 · 깔끔한 그림은 옳은 그림인가</a></li><li><a href="ch11-machine.html?only=2">실험 2 · 접되, 펼 수 있게 접기</a></li></ul></li>
+<li><a href="ch12-projection.html"><span class="ch">12장</span><h2>축을 지우면 남는 것</h2><p>여러 차원의 점을 낮은 차원으로 비추면 무엇이 남고 무엇이 사라지는지 실험합니다.</p></a><ul class="exps" aria-label="실험 바로 가기"><li><a href="ch12-projection.html?only=1">실험 1. 원에서 축을 지우면</a></li><li><a href="ch12-projection.html?only=2">실험 2. 축을 지워도 남는 이웃</a></li></ul></li>
+<li><a href="ch13-together.html"><span class="ch">13장</span><h2>우리는 어떤 공간을 설계할 것인가</h2><p>셋이 함께 있는 모임이 있을 때 퍼짐이 한꺼번에 일어나고 쉽게 멈추지 않는 모습(그림 13.3)을 돌려 보고, 두 집단에 대한 두 공정성 잣대가 함께 설 수 없는 자리를 찾아봅니다.</p></a><ul class="exps" aria-label="실험 바로 가기"><li><a href="ch13-together.html?only=1">실험 1 · 셋이 함께 있을 때 퍼지는 것</a></li><li><a href="ch13-together.html?only=2">실험 2 · 함께 설 수 없는 두 공정성</a></li></ul></li>
 </ol>
 <footer>조경희 · 국립목포해양대학교. 실험에 쓰인 데이터는 개념을 보여 주기 위해 만든 예시 데이터입니다.</footer>
 </main>

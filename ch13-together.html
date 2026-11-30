@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리는 어떤 공간을 설계할 것인가</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 강의실 칠판 옆 실험대. 차분하고 정확하게.
+   IDEA: 『관계의 기하학』 13장의 두 실험을 한 페이지에. 실험 1은 셋이 함께 있을 때 퍼지는 전염(그림 13.3), 실험 2는 함께 설 수 없는 두 공정성.
+   COLOUR: 책 그림의 파랑 #2E74B5, 빨강 #B33A3A, 주황빛 갈색 #B5762E. Noto Sans KR. 820px 아래에서 세로로. */
+#x2 .seg label.on{background:var(--panel);font-weight:700;color:var(--navy)}
+#x2 .seg label.kf{outline:3px solid var(--ga);outline-offset:-3px}
+:root{color-scheme:light dark;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+#x2 .card{background:var(--panel);border-radius:10px;padding:14px;margin-top:18px}
+#x2 .card h2{font-size:15px;margin:0 0 6px;color:var(--navy)}
+#x2 .fig{position:relative;min-height:230px}
+#x2 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
+#x2 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin-top:6px}
+#x2 .legend i{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+#x2 table{width:100%;border-collapse:collapse;font-size:15px}
+#x2 th,#x2 td{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}
+#x2 th{font-size:13px;color:var(--mute);font-weight:500}
+#x2 td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;width:4.5em}
+#x2 .bar{height:10px;border-radius:5px;background:var(--rule);position:relative;min-width:80px}
+#x2 .bar b{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+#x2 .verdict{font-weight:700;white-space:nowrap}
+#x2 .ok{color:var(--ga)}
+#x2 .no{color:var(--red)}
+#x2 .ctrl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px;margin-top:20px}
+#x2 .ctrl label{display:block;font-weight:500;font-size:15px}
+#x2 .ctrl output{float:right;font-variant-numeric:tabular-nums;color:var(--navy);font-weight:700}
+#x2 .ctrl small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+#x2 input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
+#x2 .seg{display:flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin-top:6px}
+#x2 .seg label{flex:1;min-height:44px;padding:0 10px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;font-weight:400;text-align:center;line-height:1.3}
+#x2 .seg input{position:absolute;opacity:0}
+#x2 .seg label:has(input:checked){background:var(--panel);font-weight:700;color:var(--navy)}
+#x2 .seg label:has(input:focus-visible){outline:3px solid var(--ga);outline-offset:-3px}
+#x2 input:focus-visible{outline:3px solid var(--ga);outline-offset:2px}
+#x2 .status{margin-top:16px;padding:12px 14px;border-left:4px solid var(--red);background:var(--panel);font-size:15px}
+#x2 .eq{font-size:14px;color:var(--mute);margin-top:10px}
+#x2 .eq code{font-family:inherit;color:var(--ink)}
+#x2 .note{color:var(--mute);font-size:13px;margin-top:20px;max-width:84ch}
+@media(max-width:820px){
+#x2 .ctrl{grid-template-columns:minmax(0,1fr)}
+}
+:root{--bg:#ffffff;--ink:#1d2430;--mute:#5d6672;--rule:#d9dee5;--navy:#1F4E79;--ga:#2E74B5;--gb:#B5762E;--red:#B33A3A;--panel:#f6f7f9}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme=light]){--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--ga:#6aa6dc;--gb:#e0a868;--red:#e07a7a;--panel:#1a1e23}
+}
+:root[data-theme=dark]{--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--ga:#6aa6dc;--gb:#e0a868;--red:#e07a7a;--panel:#1a1e23}
+@supports (color:light-dark(#000,#fff)){
+:root,:root[data-theme=dark]{--bg:light-dark(#ffffff,#121417);--ink:light-dark(#1d2430,#e6e9ee);--mute:light-dark(#5d6672,#9aa3ae);--rule:light-dark(#d9dee5,#2c333c);--navy:light-dark(#1F4E79,#a9c7e6);--ga:light-dark(#2E74B5,#6aa6dc);--gb:light-dark(#B5762E,#e0a868);--red:light-dark(#B33A3A,#e07a7a);--panel:light-dark(#f6f7f9,#1a1e23)}
+}
+:root{color-scheme:light dark;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance;font-weight:700}
+.lede{color:var(--mute);max-width:70ch;margin:0}
+#x1 .figs{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;margin-top:22px}
+#x1 .card{background:var(--panel);border-radius:10px;padding:14px 14px 8px}
+#x1 .card h2{font-size:15px;margin:0 0 4px;color:var(--navy)}
+#x1 .card p{font-size:13px;color:var(--mute);margin:0 0 6px}
+#x1 .fig{position:relative;min-height:330px}
+#x1 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
+#x1 .ctrl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 26px;margin-top:22px}
+#x1 .ctrl label{display:block;font-weight:500;font-size:15px}
+#x1 .ctrl output{float:right;font-variant-numeric:tabular-nums;color:var(--navy);font-weight:700}
+#x1 .ctrl small{display:block;color:var(--mute);font-size:13px;line-height:1.4;margin-top:2px}
+#x1 input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+#x1 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#x1 button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+#x1 button.main{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+#x1 button:focus-visible,#x1 input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#x1 .status{margin-top:14px;min-height:48px;padding:12px 14px;border-left:4px solid var(--red);background:var(--panel);font-size:15px}
+#x1 .note{color:var(--mute);font-size:13px;margin-top:22px;max-width:80ch}
+@media(max-width:820px){
+#x1 .figs{grid-template-columns:minmax(0,1fr)}
+#x1 .ctrl{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+*{scroll-behavior:auto}
+}
+:root{--bg:#ffffff;--ink:#1d2430;--mute:#5d6672;--rule:#d9dee5;--blue:#2E74B5;--red:#B33A3A;--pink:#f6e4e4;--panel:#f6f7f9;--navy:#1F4E79}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme=light]){--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--blue:#6aa6dc;--red:#e07a7a;--pink:#3a2326;--panel:#1a1e23;--navy:#a9c7e6}
+}
+:root[data-theme=dark]{--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--blue:#6aa6dc;--red:#e07a7a;--pink:#3a2326;--panel:#1a1e23;--navy:#a9c7e6}
+@supports (color:light-dark(#000,#fff)){
+:root,:root[data-theme=dark]{--bg:light-dark(#ffffff,#121417);--ink:light-dark(#1d2430,#e6e9ee);--mute:light-dark(#5d6672,#9aa3ae);--rule:light-dark(#d9dee5,#2c333c);--blue:light-dark(#2E74B5,#6aa6dc);--red:light-dark(#B33A3A,#e07a7a);--pink:light-dark(#f6e4e4,#3a2326);--panel:light-dark(#f6f7f9,#1a1e23);--navy:light-dark(#1F4E79,#a9c7e6)}
+}
+#x2 .card{overflow-x:auto}
+@media(max-width:600px){#x2 .bar{min-width:36px}#x2 th,#x2 td{padding:6px 3px;font-size:13.5px}#x2 td.n{width:auto}}
+.exp{margin-top:36px}
+.exp>h2.xh{font-size:clamp(20px,2.4vw,26px);line-height:1.25;color:var(--navy);margin:0 0 6px}
+</style>
+</head>
+<body>
+<a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
+<main class="band">
+<h1>우리는 어떤 공간을 설계할 것인가</h1>
+<p class="lede">『관계의 기하학』 13장의 실험대입니다. 실험 1에서는 셋이 함께 있는 모임이 있을 때 퍼짐이 어떻게 한꺼번에 일어나고 쉽게 멈추지 않는지 그림 13.3을 돌려 보고, 실험 2에서는 두 집단에 대한 두 공정성 잣대가 함께 설 수 없는 자리를 찾아봅니다.</p>
+<section class="exp" id="x1">
+<h2 class="xh">실험 1 · 셋이 함께 있을 때 퍼지는 것 (그림 13.3)</h2>
+<p class="lede">그림 13.3을 직접 돌려 봅니다. 세기와 처음 시작하는 사람을 정하고 ‘한 번 돌리기’를 누르면, 오른쪽에서는 시간에 따라, 왼쪽에서는 그 세기의 세로선 위에서 같은 점이 오르내립니다.</p>
+
+<section class="figs">
+  <div class="card">
+    <h2>결국 머무는 자리</h2>
+    <p>세기마다 머물 수 있는 자리. 움직임은 세로선 위에서만 일어납니다.</p>
+    <div class="fig" id="bfig"><svg id="bsvg" role="img" aria-label="쌍갈림 그림"></svg></div>
+  </div>
+  <div class="card">
+    <h2>시간에 따라</h2>
+    <p>사람 1000명, 셋이 함께 있는 모임 약 2000개의 연결망에서 돌린 결과.</p>
+    <div class="fig" id="tfig"><svg id="tsvg" role="img" aria-label="시간 그래프"></svg></div>
+  </div>
+</section>
+
+<section class="ctrl">
+  <div><label for="lam">둘씩 옮는 세기 <output id="lamo"></output></label>
+    <input id="lam" type="range" min="0.30" max="2.00" step="0.01" value="0.75">
+    <small>1이 원래 문턱입니다. 선으로만 옮을 때는 이보다 커야 퍼집니다.</small></div>
+  <div><label for="rho">처음 시작하는 사람 <output id="rhoo"></output></label>
+    <input id="rho" type="range" min="0.01" max="0.80" step="0.01" value="0.10">
+    <small>왼쪽 그림의 빈 원(넘어야 할 선)보다 위인지 아래인지 보세요.</small></div>
+  <div><label for="lamd">셋이 함께 있는 면으로 옮는 몫 <output id="lamdo"></output></label>
+    <input id="lamd" type="range" min="0" max="4" step="0.1" value="2.5">
+    <small>0이면 선으로만 옮습니다. 1을 넘어야 새 문턱과 분홍 구간이 생깁니다.</small></div>
+</section>
+<div class="btns">
+  <button class="main" id="run">한 번 돌리기</button>
+  <button id="many">시작 인원 여덟 가지로 비교</button>
+  <button id="sweep">세기를 올렸다 내리기</button>
+  <button id="clear">지우기</button>
+</div>
+<div class="status" id="status" aria-live="polite"></div>
+
+<p class="note">모형: 이아코피니 외(2019)의 단체 전염 모형. 선으로 이어진 둘 사이, 그리고 셋이 함께 있는 모임에서 나머지 둘이 모두 받아들였을 때 따로 옮고, 받아들인 사람은 일정한 확률로 되돌아갑니다. 왼쪽 곡선은 모두가 고르게 섞였다고 보는 평균장 식에서 나온 이상적인 자리이고, 오른쪽은 실제 연결망에서 우연이 섞여 돌아간 결과라 갈림 지점이 조금 다를 수 있습니다. ‘세기를 올렸다 내리기’는 평균장 식으로 천천히 따라간 길입니다.</p>
+</section>
+<section class="exp" id="x2">
+<h2 class="xh">실험 2 · 함께 설 수 없는 두 공정성</h2>
+<p class="lede">두 집단 사람들이 재범 위험 점수 순으로 늘어서 있고, 기준선 오른쪽은 ‘고위험’으로 찍힙니다. 두 집단의 재범 비율이 다르면, 한쪽 잣대를 맞추는 순간 다른 쪽이 어긋납니다. 손잡이를 움직여 두 잣대를 동시에 맞출 수 있는지 찾아보세요.</p>
+
+<section class="card">
+  <h2>점수 순으로 늘어선 사람들 (집단마다 100명)</h2>
+  <div class="fig" id="pfig"><svg id="psvg" role="img" aria-label="두 집단의 점수 분포와 기준선"></svg></div>
+  <div class="legend"><span><i style="background:var(--ink)"></i>실제로 재범</span><span><i style="border:1.5px solid var(--mute)"></i>재범하지 않음</span><span><i style="background:var(--red)"></i>재범하지 않았는데 고위험</span></div>
+</section>
+
+<section class="card">
+  <h2>세 가지 잣대</h2>
+  <table>
+    <thead><tr><th>잣대</th><th>집단 가</th><th></th><th>집단 나</th><th></th><th>판정</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+  <p class="eq" id="eq"></p>
+</section>
+
+<section class="ctrl">
+  <div><label for="pa">집단 가의 재범 비율 <output id="pao"></output></label><input id="pa" type="range" min="0.1" max="0.8" step="0.01" value="0.50"></div>
+  <div><label for="pb">집단 나의 재범 비율 <output id="pbo"></output></label><input id="pb" type="range" min="0.1" max="0.8" step="0.01" value="0.35"></div>
+  <div><label for="sh">점수가 가르는 정도 <output id="sho"></output></label><input id="sh" type="range" min="0" max="1" step="0.01" value="0.35"><small>오른쪽 끝은 완벽한 예측입니다.</small></div>
+  <div><label for="th">기준선 <output id="tho"></output></label><input id="th" type="range" min="0.05" max="0.95" step="0.01" value="0.50"></div>
+  <div style="grid-column:1/-1"><span style="font-weight:500;font-size:15px">기준선을 정하는 방법</span>
+    <div class="seg">
+      <label><input type="radio" name="mode" value="same" checked>두 집단에 같은 기준선<br>(같은 점수는 같은 판정)</label>
+      <label><input type="radio" name="mode" value="fpr">집단 나의 기준선을 따로 옮겨<br>억울한 고위험 비율을 맞추기</label>
+    </div></div>
+</section>
+<div class="status" id="status2" aria-live="polite"></div>
+
+<p class="note">모형: 사람마다 재범 확률이 있고 점수는 그 확률을 그대로 적은 것입니다(베타 분포, 평균이 그 집단의 재범 비율). 그래서 ‘같은 점수면 어느 집단에서나 같은 재범률’은 늘 지켜집니다. 표의 값은 이 분포에서 정확히 계산한 기댓값이고, 위의 점 100개는 그 분포를 보여 주는 대표 그림입니다. 재범 비율은 설명을 위한 예시 값입니다. 바탕 연구: 프로퍼블리카(2016)와 노스포인트의 반론, 클라인버그·물라이나탄·라가반(2017), 촐데초바(2017).</p>
+</section>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const S={lam:0.75,rho:0.10,lamd:2.5,traces:[],path:[],dot:null,busy:false};
+
+/* ---------- 평균장 ---------- */
+function roots(l,ld){
+  if(ld===0) return l>1?[1-1/l]:[];
+  const a=ld,b=-(ld-l),c=-(l-1),D=b*b-4*a*c; if(D<0) return [];
+  return [(-b-Math.sqrt(D))/(2*a),(-b+Math.sqrt(D))/(2*a)].filter(r=>r>1e-9&&r<=1);
+}
+const lamc=ld=>ld>1?2*Math.sqrt(ld)-ld:1;
+
+/* ---------- 연결망 ---------- */
+function rng(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+const N=1000,K=20,KD=6;
+const NET=(()=>{const R=rng(11);const nT=Math.round(N*KD/3);const T=[];const adj=Array.from({length:N},()=>new Set());const tri=Array.from({length:N},()=>[]);
+  for(let i=0;i<nT;i++){let a=R()*N|0,b=R()*N|0,c=R()*N|0;if(a===b||b===c||a===c){i--;continue}T.push([a,b,c]);tri[a].push([b,c]);tri[b].push([a,c]);tri[c].push([a,b]);adj[a].add(b);adj[b].add(a);adj[a].add(c);adj[c].add(a);adj[b].add(c);adj[c].add(b)}
+  let deg=0;for(const s of adj)deg+=s.size;const need=Math.max(0,(K*N-deg)/2);
+  for(let i=0;i<need;i++){const a=R()*N|0,b=R()*N|0;if(a===b||adj[a].has(b)){i--;continue}adj[a].add(b);adj[b].add(a)}
+  const A=adj.map(s=>Int32Array.from(s));let k=0;for(const a of A)k+=a.length;return{A,tri,k:k/N,kd:3*T.length/N}})();
+
+function simulate(l,ld,r0,seed,steps=900,mu=0.05){
+  const R=rng(seed),b=l*mu/NET.k,bd=ld*mu/NET.kd;let x=new Uint8Array(N);
+  const idx=[...Array(N).keys()];for(let i=N-1;i>0;i--){const j=R()*(i+1)|0;[idx[i],idx[j]]=[idx[j],idx[i]]}
+  for(let i=0;i<Math.round(r0*N);i++)x[idx[i]]=1;
+  const out=[r0];
+  for(let t=0;t<steps;t++){const y=new Uint8Array(N);let n=0;
+    for(let i=0;i<N;i++){
+      if(x[i]){y[i]=R()<mu?0:1}
+      else{let ni=0;for(const j of NET.A[i])ni+=x[j];let nt=0;for(const[p,q]of NET.tri[i])nt+=x[p]&x[q];
+        const pi=1-Math.pow(1-b,ni)*Math.pow(1-bd,nt);y[i]=R()<pi?1:0}
+      n+=y[i]}
+    x=y;out.push(n/N);if(n===0){while(out.length<=steps)out.push(0);break}}
+  return out;
+}
+
+/* ---------- 그리기 ---------- */
+function bifDraw(){
+  const s=$('bsvg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const m={l:46,r:12,t:12,b:40},x0=0.3,x1=2.0,X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-v*(H-m.t-m.b);
+  const blue=css('--blue'),red=css('--red'),pink=css('--pink'),mute=css('--mute'),rule=css('--rule'),ink=css('--ink');
+  const ld=S.lamd,lc=lamc(ld);let h='';
+  if(ld>1)h+=`<rect x="${X(lc)}" y="${m.t}" width="${X(1)-X(lc)}" height="${H-m.t-m.b}" fill="${pink}"/>`;
+  for(const v of[0,0.5,1])h+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${rule}"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="${mute}">${v}</text>`;
+  let pb='',pu='',pl='';
+  for(let i=0;i<=300;i++){const l=x0+(x1-x0)*i/300;const s0=l>1?1-1/l:0;pb+=(i?'L':'M')+X(l).toFixed(1)+','+Y(s0).toFixed(1);
+    if(ld>0){const r=roots(l,ld);if(r.length){const up=Math.max(...r);pu+=(pu?'L':'M')+X(l).toFixed(1)+','+Y(up).toFixed(1);
+      if(r.length===2)pl+=(pl?'L':'M')+X(l).toFixed(1)+','+Y(Math.min(...r)).toFixed(1);}}}
+  if(ld>1)pl+='L'+X(1)+','+Y(0);
+  h+=`<path d="${pb}" fill="none" stroke="${blue}" stroke-width="2.6"/>`;
+  if(pu)h+=`<path d="${pu}" fill="none" stroke="${red}" stroke-width="2.8"/>`;
+  if(pl&&ld>1)h+=`<path d="${pl}" fill="none" stroke="${red}" stroke-width="2" stroke-dasharray="6 5"/>`;
+  // 지금 세기의 세로선
+  h+=`<line x1="${X(S.lam)}" x2="${X(S.lam)}" y1="${m.t}" y2="${H-m.b}" stroke="${ink}" stroke-opacity=".35" stroke-dasharray="2 4"/>`;
+  const r=ld>0?roots(S.lam,ld):[];
+  if(r.length===2)h+=`<circle cx="${X(S.lam)}" cy="${Y(Math.min(...r))}" r="6" fill="var(--bg)" stroke="${red}" stroke-width="2"/>`;
+  h+=`<rect x="${X(S.lam)-5}" y="${Y(S.rho)-1.5}" width="10" height="3" fill="${ink}" opacity=".6"/>`;
+  // 쓸기 경로
+  if(S.path.length>1){let d='';S.path.forEach((p,i)=>d+=(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1));
+    h+=`<path d="${d}" fill="none" stroke="${ink}" stroke-width="2" opacity=".75"/>`;
+    const p=S.path[S.path.length-1];h+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="${ink}"/>`;}
+  if(S.dot)h+=`<circle cx="${X(S.lam)}" cy="${Y(S.dot.v)}" r="6.5" fill="${S.dot.c}" stroke="var(--bg)" stroke-width="2"/>`;
+  const tk=[[1,'원래 문턱']];if(ld>1)tk.unshift([lc,'새 문턱']);
+  for(const[v,t]of tk)h+=`<text x="${X(v)}" y="${H-m.b+18}" text-anchor="middle" font-size="12" fill="${mute}">${W<520?'':t}</text>`;
+  h+=`<text x="${(m.l+W-m.r)/2}" y="${H-6}" text-anchor="middle" font-size="13" font-weight="700" fill="${css('--navy')}">둘씩 옮는 세기 →</text>`;
+  s.innerHTML=h;
+}
+function timeDraw(){
+  const s=$('tsvg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const m={l:40,r:10,t:12,b:40},T=900,X=t=>m.l+t/T*(W-m.l-m.r),Y=v=>H-m.b-v*(H-m.t-m.b)/0.85;
+  const mute=css('--mute'),rule=css('--rule');let h='';
+  for(const v of[0,0.2,0.4,0.6,0.8])h+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${rule}"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="${mute}">${v}</text>`;
+  for(const tr of S.traces){let d='';const st=Math.max(1,Math.floor(tr.d.length/300));
+    for(let i=0;i<tr.d.length;i+=st)d+=(i?'L':'M')+X(i).toFixed(1)+','+Y(tr.d[i]).toFixed(1);
+    h+=`<path d="${d}" fill="none" stroke="${tr.c}" stroke-width="1.8" opacity=".9"/>`;}
+  h+=`<text x="${(m.l+W-m.r)/2}" y="${H-6}" text-anchor="middle" font-size="13" font-weight="700" fill="${css('--navy')}">시간 →</text>`;
+  s.innerHTML=h;
+}
+const draw=()=>{bifDraw();timeDraw()};
+const ro=new ResizeObserver(draw);ro.observe($('bfig'));ro.observe($('tfig'));
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---------- 손잡이 ---------- */
+function sync(){S.lam=+$('lam').value;S.rho=+$('rho').value;S.lamd=+$('lamd').value;
+  $('lamo').textContent=S.lam.toFixed(2);$('rhoo').textContent=Math.round(S.rho*100)+'%';$('lamdo').textContent=S.lamd.toFixed(1);
+  S.dot=null;bifDraw();explain();}
+function explain(){const r=S.lamd>0?roots(S.lam,S.lamd):[];let t;
+  if(S.lamd<=1&&S.lam<1)t='이 세기에서는 결국 사라집니다. 아직 원래 문턱 앞이고, 면의 몫도 새 문턱을 만들 만큼 크지 않습니다.';
+  else if(r.length===2)t=`분홍 구간 안입니다. 처음에 약 ${Math.round(Math.min(...r)*100)}%보다 많이 시작하면 약 ${Math.round(Math.max(...r)*100)}%에서 자리 잡고, 적으면 사라집니다(식으로 계산한 값).`;
+  else if(S.lam<lamc(S.lamd))t='새 문턱보다 앞입니다. 얼마나 많이 시작하든 결국 사라집니다.';
+  else{const v=S.lamd>0?Math.max(...roots(S.lam,S.lamd)):1-1/S.lam;t=`원래 문턱을 넘었습니다. 몇 사람으로 시작해도 약 ${Math.round(v*100)}%에서 자리 잡습니다(식으로 계산한 값).`}
+  $('status').textContent=t;}
+for(const id of['lam','rho','lamd'])$(id).addEventListener('input',sync);
+
+function animate(trace,col){return new Promise(res=>{const tr={d:[],c:col};S.traces.push(tr);let i=0;
+  const step=()=>{const n=Math.min(trace.length,i+12);for(;i<n;i++)tr.d.push(trace[i]);S.dot={v:trace[i-1],c:col};draw();
+    if(i<trace.length)requestAnimationFrame(step);else res(trace[trace.length-1])};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){tr.d=trace;S.dot={v:trace.at(-1),c:col};draw();res(trace.at(-1))}else step();})}
+const colOf=v=>v>0.05?css('--red'):css('--blue');
+async function guard(fn){if(S.busy)return;S.busy=true;document.querySelectorAll('#x1 .btns button').forEach(b=>b.disabled=true);
+  try{await fn()}finally{S.busy=false;document.querySelectorAll('#x1 .btns button').forEach(b=>b.disabled=false)}}
+
+$('run').addEventListener('click',()=>guard(async()=>{S.path=[];
+  const tr=simulate(S.lam,S.lamd,S.rho,Date.now()&0xffff);const end=tr.at(-1);
+  await animate(tr,colOf(end));
+  $('status').textContent=end>0.05?`${Math.round(S.rho*100)}%로 시작해 약 ${Math.round(end*100)}%에서 자리 잡았습니다. 왼쪽 점이 세로선을 따라 올라간 자리를 보세요.`:`${Math.round(S.rho*100)}%로 시작해 사라졌습니다. 왼쪽 점이 바닥으로 내려갔습니다.`;}));
+
+$('many').addEventListener('click',()=>guard(async()=>{S.traces=[];S.path=[];draw();
+  const R0=[0.05,0.10,0.15,0.20,0.25,0.35,0.50,0.70];let up=[],down=[];
+  for(const r of R0){const tr=simulate(S.lam,S.lamd,r,(r*1000)|0);const e=tr.at(-1);await animate(tr,colOf(e));(e>0.05?up:down).push(Math.round(r*100))}
+  $('status').textContent=up.length&&down.length?`${down.join(', ')}%로 시작한 경우는 사라지고, ${up.join(', ')}%로 시작한 경우는 자리 잡았습니다. 그 사이 어딘가에서 갈립니다.`:
+    (up.length?'모두 자리 잡았습니다. 이 세기에서는 시작 인원이 결과를 가르지 않습니다.':'모두 사라졌습니다. 이 세기에서는 시작 인원이 결과를 가르지 않습니다.');}));
+
+$('sweep').addEventListener('click',()=>guard(async()=>{S.traces=[];S.dot=null;S.path=[];timeDraw();
+  const ld=S.lamd;let r=0.01;const go=l=>{for(let k=0;k<400;k++)r+=0.05*(-r+l*r*(1-r)+ld*r*r*(1-r));r=Math.max(r,0.005)};
+  const ls=[];for(let l=0.4;l<=1.6001;l+=0.01)ls.push(l);const all=[...ls,...ls.slice().reverse()];
+  for(let i=0;i<all.length;i++){go(all[i]);S.path.push([all[i],r<0.006?0:r]);
+    if(i%3===0){bifDraw();await new Promise(q=>requestAnimationFrame(q))}}
+  bifDraw();$('status').textContent=ld>1?'적게 시작해 세기를 올리면 원래 문턱에서 뛰어오르고, 다시 내리면 새 문턱까지 버티다 떨어집니다. 같은 세기라도 어느 길로 왔느냐에 따라 결과가 다릅니다(이력 현상).':'면의 몫이 1 이하라서 올라갈 때와 내려올 때의 길이 같습니다. 이력 현상이 생기지 않습니다.';}));
+
+$('clear').addEventListener('click',()=>{if(S.busy)return;S.traces=[];S.path=[];S.dot=null;draw();explain()});
+sync();draw();
+})();
+</script>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const NB=400,GRID=Array.from({length:NB},(_,i)=>(i+0.5)/NB);
+function lgam(z){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5];let x=z,y=z,t=x+5.5;t-=(x+0.5)*Math.log(t);let s=1.000000000190015;for(const k of c)s+=k/++y;return -t+Math.log(2.5066282746310005*s/x)}
+function dens(p,sharp){ // 점수 분포: 평균 p, 날카로울수록 0과 1로 몰림
+  if(sharp>=0.999)return null;
+  const k=Math.pow(10,1.6-2.4*sharp); const a=p*k,b=(1-p)*k;const lb=lgam(a)+lgam(b)-lgam(a+b);
+  const w=GRID.map(s=>Math.exp((a-1)*Math.log(s)+(b-1)*Math.log(1-s)-lb));const z=w.reduce((x,y)=>x+y,0);return w.map(v=>v/z)}
+function stats(p,sharp,t){
+  const w=dens(p,sharp);
+  if(!w){ // 완벽한 예측: 점수가 0 또는 1
+    return{ppv:1,fpr:0,fnr:0,high:p,w:null}}
+  let TP=0,FP=0,FN=0,TN=0;GRID.forEach((s,i)=>{const m=w[i];if(s>=t){TP+=m*s;FP+=m*(1-s)}else{FN+=m*s;TN+=m*(1-s)}});
+  return{ppv:TP/(TP+FP||1),fpr:FP/(FP+TN||1),fnr:FN/(FN+TP||1),high:TP+FP,w}}
+function thrForFpr(p,sharp,target){let lo=0.001,hi=0.999;for(let k=0;k<50;k++){const m=(lo+hi)/2;stats(p,sharp,m).fpr>target?lo=m:hi=m}return(lo+hi)/2}
+function people(p,sharp){ // 대표 100명: 점수 분위수, 재범 여부는 점수에 비례하게 고르게 배정
+  const w=dens(p,sharp);const out=[];
+  if(!w){for(let i=0;i<100;i++){const r=i>=Math.round(100*(1-p));out.push({s:r?1:0,r})}return out}
+  const cdf=[];let c=0;w.forEach(v=>{c+=v;cdf.push(c)});
+  for(let i=0;i<100;i++){const q=(i+0.5)/100;let j=cdf.findIndex(v=>v>=q);if(j<0)j=NB-1;out.push({s:GRID[j]})}
+  // 재범자 수 = 점수 합에 맞추고, 점수 높은 쪽일수록 자주 재범하도록 저불일치 배정
+  let acc=0;out.forEach(o=>{acc+=o.s;o.r=false});let need=Math.round(acc),rem=0;
+  out.forEach((o,i)=>{rem+=o.s;if(rem>=0.5&&need>0){o.r=true;rem-=1;need--}});
+  return out}
+function draw(){
+  const pa=+$('pa').value,pb=+$('pb').value,sh=+$('sh').value,t=+$('th').value,mode=document.querySelector('input[name=mode]:checked').value;
+  $('pao').textContent=Math.round(pa*100)+'%';$('pbo').textContent=Math.round(pb*100)+'%';$('sho').textContent=sh>=0.999?'완벽':Math.round(sh*100)+'%';
+  const A=stats(pa,sh,t);const tb=mode==='same'?t:(sh>=0.999?t:thrForFpr(pb,sh,A.fpr));const B=stats(pb,sh,tb);
+  $('tho').textContent=mode==='same'?t.toFixed(2):`가 ${t.toFixed(2)} · 나 ${tb.toFixed(2)}`;
+  // 명부
+  const s=$('psvg'),W=s.clientWidth,H=s.clientHeight;
+  if(W){const m={l:64,r:14},X=v=>m.l+v*(W-m.l-m.r),rows=[[pa,t,'집단 가',css('--ga')],[pb,tb,'집단 나',css('--gb')]];
+    const ink=css('--ink'),mute=css('--mute'),red=css('--red'),bg=css('--bg');let h='';
+    rows.forEach(([p,th,name,col],ri)=>{const y0=24+ri*(H-30)/2,hh=(H-30)/2-18;
+      h+=`<text x="0" y="${y0+hh/2+5}" font-size="14" font-weight="700" fill="${col}">${name}</text>`;
+      const P=people(p,sh);const bins={};P.forEach(o=>{const b=Math.min(39,Math.floor(o.s*40));(bins[b]=bins[b]||[]).push(o)});
+      const cell=Math.min(9,(W-m.l-m.r)/40-1),rr=Math.max(2.2,cell/2-0.6);
+      for(const[b,arr]of Object.entries(bins)){arr.sort((x,y)=>y.r-x.r);arr.forEach((o,k)=>{const cx=X((+b+0.5)/40),cy=y0+hh-rr-k*(rr*2+1.2);
+        const high=o.s>=th,falsePos=high&&!o.r;
+        h+=o.r?`<circle cx="${cx}" cy="${cy}" r="${rr}" fill="${ink}"/>`:`<circle cx="${cx}" cy="${cy}" r="${rr-0.6}" fill="${falsePos?red:bg}" stroke="${falsePos?red:mute}" stroke-width="1.2"/>`})}
+      h+=`<line x1="${X(th)}" x2="${X(th)}" y1="${y0-8}" y2="${y0+hh+4}" stroke="${col}" stroke-width="2.5"/><text x="${X(th)+5}" y="${y0-1}" font-size="12" fill="${col}">고위험 →</text>`;
+      h+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y0+hh+1}" y2="${y0+hh+1}" stroke="${css('--rule')}"/>`});
+    h+=`<text x="${m.l}" y="${H-2}" font-size="12" fill="${mute}">점수 0</text><text x="${W-m.r}" y="${H-2}" text-anchor="end" font-size="12" fill="${mute}">점수 1</text>`;
+    s.innerHTML=h}
+  // 표
+  const pc=v=>(v*100).toFixed(1)+'%',gap=(x,y)=>Math.abs(x-y),near=(x,y)=>gap(x,y)<0.02;
+  const bar=(v,c)=>`<div class="bar"><b style="width:${Math.min(100,v*100)}%;background:var(${c})"></b></div>`;
+  const rows=[
+    ['같은 점수면 같은 재범률<br><small style="color:var(--mute)">노스포인트가 내세운 쪽(점수의 정확성)</small>',1,1,true,'모형에서 늘 지켜짐'],
+    ['고위험 판정 가운데 실제 재범한 비율',A.ppv,B.ppv,near(A.ppv,B.ppv),null],
+    ['재범하지 않았는데 고위험으로 찍힌 비율<br><small style="color:var(--mute)">프로퍼블리카가 문제 삼은 쪽</small>',A.fpr,B.fpr,near(A.fpr,B.fpr),null],
+    ['재범했는데 저위험으로 놓친 비율',A.fnr,B.fnr,near(A.fnr,B.fnr),null]];
+  $('tb').innerHTML=rows.map(([lab,a,b,ok,txt],i)=>`<tr><td>${lab}</td>`+(i===0?`<td colspan="4">${txt}</td>`:`<td>${bar(a,'--ga')}</td><td class="n">${pc(a)}</td><td>${bar(b,'--gb')}</td><td class="n">${pc(b)}</td>`)+
+    `<td class="verdict ${ok?'ok':'no'}">${ok?'같음':'어긋남'}</td></tr>`).join('');
+  // 식
+  const f=(p,S)=>`${(p/(1-p)).toFixed(2)} × ${((1-S.ppv)/S.ppv).toFixed(2)} × ${(1-S.fnr).toFixed(2)} = ${pc(S.fpr)}`;
+  $('eq').innerHTML=sh>=0.999?'':`촐데초바의 등식: <code>억울한 고위험 비율 = p/(1−p) × (1−적중률)/적중률 × (1−놓친 비율)</code>, p는 재범 비율<code></code><br>집단 가: ${f(pa,A)} · 집단 나: ${f(pb,B)}<br>재범 비율 p가 다르면, 나머지 두 항이 같을 때 억울한 비율은 같을 수 없습니다.`;
+  // 상태
+  let msg;const fprOK=near(A.fpr,B.fpr),fnrOK=near(A.fnr,B.fnr),ppvOK=near(A.ppv,B.ppv);
+  if(sh>=0.999)msg='예측이 완벽하면 억울하게 찍히는 사람도 놓치는 사람도 없어서 모든 잣대가 함께 맞습니다. 불가능성 정리가 열어 둔 첫째 탈출구입니다.';
+  else if(near(pa,pb))msg='두 집단의 재범 비율이 같으면 같은 기준선 하나로 세 잣대가 모두 맞습니다. 불가능성 정리가 열어 둔 둘째 탈출구입니다.';
+  else if(mode==='same')msg=`같은 점수에 같은 판정을 하면, 재범하지 않았는데 고위험으로 찍힌 비율이 집단 가 ${pc(A.fpr)}, 집단 나 ${pc(B.fpr)}로 갈립니다. 재범 비율이 높은 쪽이 억울한 고위험을 더 많이 떠안습니다.`;
+  else msg=`억울한 고위험 비율을 ${pc(A.fpr)}로 맞추려고 집단 나의 기준선을 ${tb.toFixed(2)}로 옮겼습니다. 이제 같은 점수인데 집단에 따라 판정이 달라지고, 고위험 판정의 적중률(${pc(A.ppv)} 대 ${pc(B.ppv)})${fnrOK?'':'과 놓친 비율'}이 어긋납니다.`;
+  $('status2').textContent=msg;
+}
+for(const id of['pa','pb','sh','th'])$(id).addEventListener('input',draw);
+document.querySelectorAll('input[name=mode]').forEach(e=>e.addEventListener('change',draw));
+const ro=new ResizeObserver(draw);ro.observe($('pfig'));
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+draw();
+})();
+</script>
+<script>/* :has() fallback */(function(){function u(){document.querySelectorAll('.seg label').forEach(function(l){var x=l.querySelector('input');if(x)l.classList.toggle('on',x.checked)})}document.addEventListener('change',u);document.addEventListener('click',function(){setTimeout(u,0)});document.addEventListener('focusin',function(e){var l=e.target.closest&&e.target.closest('.seg label');if(l)l.classList.add('kf')});document.addEventListener('focusout',function(e){var l=e.target.closest&&e.target.closest('.seg label');if(l)l.classList.remove('kf')});if(document.readyState!='loading')u();else document.addEventListener('DOMContentLoaded',u)})();</script>
+<!-- XP-NAV v2: 실험마다 고유 주소(#expN)와 한 실험만 보기(?only=N) -->
+<style>
+.xp-tool{display:flex;flex-wrap:wrap;gap:8px;margin:-2px 0 8px}
+.xp-tool button,.xp-bar button{min-height:34px;padding:0 12px;font:inherit;font-size:13.5px;border-radius:8px;border:1px solid var(--rule,#d9dee5);background:var(--panel,#f6f7f9);color:var(--navy,#1F4E79);cursor:pointer}
+.xp-tool button:hover,.xp-bar button:hover{border-color:var(--navy,#1F4E79)}
+.xp-tool button:focus-visible,.xp-bar button:focus-visible{outline:3px solid var(--blue,#2E74B5);outline-offset:2px}
+.xp-bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 4px;padding:8px 10px;border:1px solid var(--rule,#d9dee5);border-radius:10px;background:var(--panel,#f6f7f9);font-size:14px}
+.xp-bar>*{margin-top:0!important;margin-bottom:0!important}.xp-bar b{display:inline;align-self:center;color:var(--navy,#1F4E79);margin-right:auto}
+.xp-hide{display:none!important}
+@media print{.xp-tool,.xp-bar{display:none!important}}
+</style>
+<script>
+(()=>{
+  const main=document.querySelector('main');if(!main)return;
+  const secs=[...main.children].filter(e=>e.matches('section.exp')&&e.querySelector('h2'));
+  let hs,segs;
+  if(secs.length>1){hs=secs.map(x=>x.querySelector('h2'));segs=secs.map(x=>[x])}
+  else{hs=[...main.children].filter(e=>e.matches('h2.sec'));segs=hs.map(h=>{const els=[h];let n=h.nextElementSibling;while(n&&!n.matches('h2.sec,p.note,.xlink')){els.push(n);n=n.nextElementSibling}return els})}
+  if(hs.length<2)return;
+  const name=h=>h.textContent.replace(/\s*\(.*?\)\s*$/,'').trim();
+  const rest=[...main.children].filter(e=>!e.matches('h1')&&!segs.some(s=>s.includes(e)));
+  let cur=0;
+  const bar=document.createElement('div');bar.className='xp-bar xp-hide';bar.setAttribute('role','navigation');bar.setAttribute('aria-label','실험 이동');
+  main.querySelector('h1').after(bar);
+  const setURL=k=>{try{const u=new URL(location.href);if(k){u.searchParams.set('only',k);u.hash=''}else{u.searchParams.delete('only');u.hash=''}history.replaceState(null,'',u)}catch(e){}};
+  function show(k,push){cur=k;
+    segs.forEach((s,i)=>s.forEach(e=>e.classList.toggle('xp-hide',!!k&&i!==k-1)));
+    rest.forEach(e=>e.classList.toggle('xp-hide',!!k));
+    hs.forEach(h=>{const t=h.nextElementSibling;if(t&&t.classList.contains('xp-tool'))t.classList.toggle('xp-hide',!!k)});
+    bar.classList.toggle('xp-hide',!k);
+    if(k){bar.innerHTML=`<b>${k} / ${hs.length}</b>`+(k>1?`<button type="button" data-g="${k-1}">← 이전</button>`:'')+(k<hs.length?`<button type="button" data-g="${k+1}">다음 →</button>`:'')+`<button type="button" data-g="0">모든 실험 보기</button>`;
+      bar.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.g,true)))}
+    if(push)setURL(k);
+    window.dispatchEvent(new Event('resize'));
+    if(k)window.scrollTo(0,0);
+  }
+  hs.forEach((h,i)=>{h.id='exp'+(i+1);const t=document.createElement('div');t.className='xp-tool';
+    t.innerHTML=`<button type="button" aria-label="${name(h)}만 보기">이 실험만 보기</button>`;
+    t.querySelector('button').addEventListener('click',()=>show(i+1,true));
+    h.after(t);if(segs[i][0]===h)segs[i].splice(1,0,t)});
+  let k=0;try{k=parseInt(new URLSearchParams(location.search).get('only'))||0}catch(e){}
+  if(k>=1&&k<=hs.length)show(k,false);
+  else{const m=(location.hash||'').match(/^#exp(\d+)$/);if(m){const h=document.getElementById('exp'+m[1]);if(h)setTimeout(()=>h.scrollIntoView(),0)}}
+})();
+</script>
+</body>
+</html>
