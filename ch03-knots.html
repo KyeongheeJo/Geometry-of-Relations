@@ -51,7 +51,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
 @media(max-width:820px){.kn{height:360px}}
 </style>
 </head>
-<body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
+<body>
+<a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
 <main class="band">
 <h1>경계를 넘어서</h1>
 <p class="lede">『관계의 기하학』 3장의 실험대입니다. 평면에서는 완벽한 감옥인 원이 한 차원 위에서는 선 하나에 불과한 것, 세 가지 색으로 칠해 보아 매듭이 풀린 매듭과 다르다는 것을 가리는 법, 그리고 교차 하나를 네 번째 방향으로 들어 올려 바꾸면 세잎매듭이 풀리는 것을 확인합니다.</p>
@@ -73,11 +74,20 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
   <div class="card">
     <div class="pres" id="ks"><button data-k="u8">풀린 매듭 (8자로 비튼 고리)</button><button data-k="tre">세잎매듭</button><button data-k="fig8">8자 매듭</button><button data-k="t25">다섯잎 매듭</button></div>
     <div class="btns"><button class="main" id="count">올바른 색칠 모두 세기</button><button id="ex">세 색 칠하기 예 보기</button><button id="clr">색 지우기</button></div>
-    <h3 style="margin-top:16px">실험 3 · 네 번째 방향으로 교차 바꾸기</h3>
-    <p>켜면 교차점을 눌러 위아래를 맞바꿉니다. 3차원에서는 가닥이 가닥을 뚫어야 하는 일이지만, 네 번째 방향으로 한 가닥을 잠깐 들어 올리면(보라색) 아무것도 뚫지 않고 지나갑니다.</p>
-    <div class="btns" style="margin-top:6px"><button id="flipm">교차 바꾸기 끄기</button><button id="unflip">원래 매듭으로</button></div>
     <table class="tbl" id="tk"></table>
     <div class="status" id="st2" aria-live="polite"></div>
+  </div>
+</div>
+
+<h2 class="sec">실험 3 · 네 번째 방향으로 교차 바꾸기</h2>
+<p class="lede">교차점(보라색 점선 원)을 눌러 위아래를 맞바꿉니다. 3차원에서는 가닥이 가닥을 뚫어야 하는 일이지만, 네 번째 방향으로 한 가닥을 잠깐 들어 올리면(보라색) 아무것도 뚫지 않고 지나갑니다.</p>
+<div class="two">
+  <div class="card"><div class="kn" id="kn3"></div></div>
+  <div class="card">
+    <div class="pres" id="ks3"><button data-k="u8">풀린 매듭 (8자로 비튼 고리)</button><button data-k="tre">세잎매듭</button><button data-k="fig8">8자 매듭</button><button data-k="t25">다섯잎 매듭</button></div>
+    <div class="btns"><button id="unflip">원래 매듭으로</button></div>
+    <table class="tbl" id="tk3"></table>
+    <div class="status" id="st3" aria-live="polite"></div>
   </div>
 </div>
 
@@ -115,7 +125,7 @@ $('e0').addEventListener('click',()=>{stopE();E.x=0.15;E.y=0.1;E.h=0;E.msg='';dr
 /* 매듭 */
 const CURVE={u8:t=>[Math.cos(t),Math.sin(2*t)/2,Math.sin(t)],tre:t=>[Math.sin(t)+2*Math.sin(2*t),Math.cos(t)-2*Math.cos(2*t),-Math.sin(3*t)],fig8:t=>{const r=2+Math.cos(2*t);return[r*Math.cos(3*t),r*Math.sin(3*t),Math.sin(4*t)]},t25:t=>{const r=2+Math.cos(5*t);return[r*Math.cos(2*t),r*Math.sin(2*t),-Math.sin(5*t)]}};
 const NAME={u8:'풀린 매듭',tre:'세잎매듭',fig8:'8자 매듭',t25:'다섯잎 매듭'};
-const N=720;let KN='tre',PTS=[],CR=[],ARCS=0,COL=[],MODE=false,AN=null,MSG='';
+const N=720;let KN='tre',PTS=[],CR=[],ARCS=0,COL=[],MODE=false,AN=null,MSG2='',MSG3='';
 function build(){PTS=[];for(let i=0;i<N;i++)PTS.push(CURVE[KN](2*Math.PI*i/N));CR=[];
   for(let i=0;i<N;i++){const a=PTS[i],b=PTS[(i+1)%N];for(let j=i+2;j<N;j++){if((j+1)%N===i)continue;const c=PTS[j],d=PTS[(j+1)%N];const rx=b[0]-a[0],ry=b[1]-a[1],sx=d[0]-c[0],sy=d[1]-c[1],den=rx*sy-ry*sx;if(Math.abs(den)<1e-12)continue;
     const u=((c[0]-a[0])*sy-(c[1]-a[1])*sx)/den,v=((c[0]-a[0])*ry-(c[1]-a[1])*rx)/den;if(u>=0&&u<1&&v>=0&&v<1){const za=a[2]+(b[2]-a[2])*u,zb=c[2]+(d[2]-c[2])*v;CR.push({ta:(i+u)/N,tb:(j+v)/N,x:a[0]+rx*u,y:a[1]+ry*u,aOver:za>zb,flip:false})}}}
@@ -130,7 +140,8 @@ function knotName(){const f=CR.filter(c=>c.flip).length;if(KN==='u8')return '풀
   if(KN==='tre'||KN==='t25'){const n=KN==='tre'?3:5,e=n-2*f;if(Math.abs(e)<=1)return '풀린 매듭';const nm=Math.abs(e)===3?'세잎매듭':'다섯잎 매듭';return e>0?nm:nm+' (거울상)'}
   if(f===0||f===4)return '8자 매듭';if(f%2)return '풀린 매듭';return '바꾼 교차에 따라 다름'}
 const CC=['--rule','--red','--blue','--gold'];
-function drawK(){const el=$('kn'),[W,H]=size(el);let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;PTS.forEach(p=>{mnx=Math.min(mnx,p[0]);mxx=Math.max(mxx,p[0]);mny=Math.min(mny,p[1]);mxy=Math.max(mxy,p[1])});
+function drawK(){drawV($('kn'),false);drawV($('kn3'),true);info()}
+function drawV(el,MODE){const [W,H]=size(el);let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;PTS.forEach(p=>{mnx=Math.min(mnx,p[0]);mxx=Math.max(mxx,p[0]);mny=Math.min(mny,p[1]);mxy=Math.max(mxy,p[1])});
   const sc=Math.min((W-60)/(mxx-mnx),(H-60)/(mxy-mny)),X=x=>W/2+(x-(mnx+mxx)/2)*sc,Y=y=>H/2-(y-(mny+mxy)/2)*sc;
   const scr=PTS.map(p=>[X(p[0]),Y(p[1])]);const near=(t1,t2)=>{const d=Math.abs(t1-t2);return Math.min(d,1-d)};
   const skip=new Array(N).fill(false),lift=new Array(N).fill(false);
@@ -143,25 +154,27 @@ function drawK(){const el=$('kn'),[W,H]=size(el);let mnx=1e9,mxx=-1e9,mny=1e9,mx
   CR.forEach((c,ci)=>{const px=X(c.x),py=Y(c.y);if(MODE)h+=`<circle class="arc" data-c="${ci}" cx="${px}" cy="${py}" r="15" fill="transparent" stroke="${css('--vio')}" stroke-width="2.5" stroke-dasharray="4 3"/>`;
     else if(all){const ok=okC(c,COL);h+=`<circle cx="${px}" cy="${py}" r="4.5" fill="${ok?css("--grn"):css("--red")}"/>`}});
   el.innerHTML=h+'</svg>';
-  el.querySelectorAll('[data-a]').forEach(g=>g.addEventListener('click',()=>{if(MODE)return;const k=+g.dataset.a;COL[k]=COL[k]%3+1;MSG='';drawK()}));
+  el.querySelectorAll('[data-a]').forEach(g=>g.addEventListener('click',()=>{if(MODE)return;const k=+g.dataset.a;COL[k]=COL[k]%3+1;MSG2='';drawK()}));
   el.querySelectorAll('[data-c]').forEach(g=>g.addEventListener('click',()=>flipC(+g.dataset.c)));
-  document.querySelectorAll('#ks button').forEach(b=>b.classList.toggle('on',b.dataset.k===KN));
-  $('flipm').textContent=MODE?'교차 바꾸기 끄기':'교차 바꾸기 켜기';$('flipm').classList.toggle('on',MODE);
+}
+function info(){const all=COL.every(x=>x>0);
+  document.querySelectorAll('#ks button,#ks3 button').forEach(b=>b.classList.toggle('on',b.dataset.k===KN));
   const {v}=enumerate(),f=CR.filter(c=>c.flip).length;
   $('tk').innerHTML=`<tbody><tr><td style="text-align:left">교차</td><td>${CR.length}개${f?` (바꾼 교차 ${f}개)`:''}</td></tr><tr><td style="text-align:left">구간</td><td>${ARCS}개</td></tr><tr><td style="text-align:left">올바른 색칠</td><td>${v}가지 (한 색만 3가지${v>3?`, 세 색 ${v-3}가지`:''})</td></tr><tr><td style="text-align:left">삼색칠하기</td><td>${v>3?'된다':'안 된다'}</td></tr><tr><td style="text-align:left">지금 그림의 매듭</td><td>${knotName()}</td></tr></tbody>`;
-  let t=MSG;
+  $('tk3').innerHTML=`<tbody><tr><td style="text-align:left">교차</td><td>${CR.length}개</td></tr><tr><td style="text-align:left">바꾼 교차</td><td>${f}개</td></tr><tr><td style="text-align:left">삼색칠하기</td><td>${v>3?'된다':'안 된다'}</td></tr><tr><td style="text-align:left">지금 그림의 매듭</td><td>${knotName()}</td></tr></tbody>`;
+  let t=MSG2;
   if(!t){if(all){const ok=CR.every(c=>okC(c,COL)),many=new Set(COL).size>1;t=!ok?'붉은 교차점에서 규칙이 깨졌습니다. 세 구간의 색이 전부 같거나 전부 달라야 합니다.':many?'<b>삼색칠하기 성공</b>입니다. 이 성질은 아무리 비틀어도 바뀌지 않으므로, 이 매듭은 풀린 매듭과 결코 같을 수 없습니다.':'모든 구간이 한 색입니다. 규칙은 지켰지만 두 가지 이상의 색을 써야 합니다.'}
-    else t=MODE?'보라색 점선 원(교차점)을 눌러 위아래를 맞바꿔 보세요.':`${NAME[KN]} 그림입니다. 구간 ${ARCS}개를 눌러 칠해 보세요.`}
-  $('st2').innerHTML=t}
-function flipC(ci){if(AN)return;const t0=performance.now();const st=n=>{const u=Math.min(1,(n-t0)/1100);AN={c:ci,u};drawK();if(u<1)requestAnimationFrame(st);else{AN=null;CR[ci].flip=!CR[ci].flip;topo();const nm=knotName();MSG=`교차 하나의 위아래를 바꿨습니다. 3차원이라면 가닥이 가닥을 뚫어야 하지만, 아래 가닥을 네 번째 방향으로 잠깐 들어 올리면(보라색) 아무것도 뚫지 않고 지나갑니다. 지금 그림은 <b>${nm}</b>입니다.`+(KN==='tre'&&nm==='풀린 매듭'?' 세잎매듭이 가위 없이 풀렸습니다.':'');drawK()}};requestAnimationFrame(st)}
-$('count').addEventListener('click',()=>{const {v}=enumerate(),nm=knotName();MSG=v>3?`구간마다 세 색을 넣는 ${3**ARCS}가지를 모두 시험했습니다. 올바른 색칠은 ${v}가지: 한 색만 쓴 3가지와 세 색을 다 쓴 ${v-3}가지입니다. <b>삼색칠하기가 되므로 이 매듭은 풀린 매듭과 다릅니다.</b>`:`구간마다 세 색을 넣는 ${3**ARCS}가지를 모두 시험했지만, 올바른 색칠은 한 색만 쓴 3가지뿐입니다. 삼색칠하기가 안 됩니다. `+(nm==='풀린 매듭'?(ARCS===1?'구간이 하나뿐이라 한 색밖에 쓸 수 없습니다.':''):`그런데 ${nm}은 풀린 매듭이 아닙니다. 이 검사는 ‘다르다’를 증명할 수는 있어도, 안 된다고 ‘같다’는 뜻은 아닙니다.`);drawK()});
-$('ex').addEventListener('click',()=>{const {ex}=enumerate();if(ex){COL=ex.slice();MSG=''}else MSG='세 색을 다 쓰는 올바른 색칠이 하나도 없습니다.';drawK()});
-$('clr').addEventListener('click',()=>{COL=new Array(ARCS).fill(0);MSG='';drawK()});
-$('flipm').addEventListener('click',()=>{MODE=!MODE;MSG='';drawK()});
-$('unflip').addEventListener('click',()=>{CR.forEach(c=>c.flip=false);topo();MSG='';drawK()});
-document.querySelectorAll('#ks button').forEach(b=>b.addEventListener('click',()=>{KN=b.dataset.k;MSG='';build();drawK()}));
+    else t=(CR.some(c=>c.flip)?`실험 3에서 교차를 바꾼 그림(지금은 ${knotName()})입니다.`:`${NAME[KN]} 그림입니다.`)+` 구간 ${ARCS}개를 눌러 칠해 보세요.`}
+  $('st2').innerHTML=t;
+  $('st3').innerHTML=MSG3||`${NAME[KN]} 그림입니다. 보라색 점선 원(교차점)을 눌러 위아래를 맞바꿔 보세요.`}
+function flipC(ci){if(AN)return;const t0=performance.now();const st=n=>{const u=Math.min(1,(n-t0)/1100);AN={c:ci,u};drawK();if(u<1)requestAnimationFrame(st);else{AN=null;CR[ci].flip=!CR[ci].flip;topo();MSG2='';const nm=knotName();MSG3=`교차 하나의 위아래를 바꿨습니다. 3차원이라면 가닥이 가닥을 뚫어야 하지만, 아래 가닥을 네 번째 방향으로 잠깐 들어 올리면(보라색) 아무것도 뚫지 않고 지나갑니다. 지금 그림은 <b>${nm}</b>입니다.`+(KN==='tre'&&nm==='풀린 매듭'?' 세잎매듭이 가위 없이 풀렸습니다.':'');drawK()}};requestAnimationFrame(st)}
+$('count').addEventListener('click',()=>{const {v}=enumerate(),nm=knotName();MSG2=v>3?`구간마다 세 색을 넣는 ${3**ARCS}가지를 모두 시험했습니다. 올바른 색칠은 ${v}가지: 한 색만 쓴 3가지와 세 색을 다 쓴 ${v-3}가지입니다. <b>삼색칠하기가 되므로 이 매듭은 풀린 매듭과 다릅니다.</b>`:`구간마다 세 색을 넣는 ${3**ARCS}가지를 모두 시험했지만, 올바른 색칠은 한 색만 쓴 3가지뿐입니다. 삼색칠하기가 안 됩니다. `+(nm==='풀린 매듭'?(ARCS===1?'구간이 하나뿐이라 한 색밖에 쓸 수 없습니다.':''):`그런데 ${nm}은 풀린 매듭이 아닙니다. 이 검사는 ‘다르다’를 증명할 수는 있어도, 안 된다고 ‘같다’는 뜻은 아닙니다.`);drawK()});
+$('ex').addEventListener('click',()=>{const {ex}=enumerate();if(ex){COL=ex.slice();MSG2=''}else MSG2='세 색을 다 쓰는 올바른 색칠이 하나도 없습니다.';drawK()});
+$('clr').addEventListener('click',()=>{COL=new Array(ARCS).fill(0);MSG2='';drawK()});
+$('unflip').addEventListener('click',()=>{CR.forEach(c=>c.flip=false);topo();MSG3='';MSG2='';drawK()});
+document.querySelectorAll('#ks button,#ks3 button').forEach(b=>b.addEventListener('click',()=>{KN=b.dataset.k;MSG2='';MSG3='';build();drawK()}));
 
-const ro=new ResizeObserver(()=>{drawE();drawK()});ro.observe($('esc'));ro.observe($('kn'));
+const ro=new ResizeObserver(()=>{drawE();drawK()});ro.observe($('esc'));ro.observe($('kn'));ro.observe($('kn3'));
 new MutationObserver(()=>{drawE();drawK()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 MODE=false;build();drawE();drawK();
 }
